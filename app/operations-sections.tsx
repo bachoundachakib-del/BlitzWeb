@@ -1,6 +1,5 @@
 import { Building2, ChefHat, Check, ClipboardList, Package, Scale, Smartphone } from "lucide-react";
 import { formatDA } from "./offerings";
-import { PreviewHeader } from "./preview-header";
 
 const locations = [
   { name: "Alger Centre", sales: 86400, potatoesKg: 18.6 },
@@ -26,9 +25,8 @@ export function OperationsSections() {
               <li><Check size={18} aria-hidden="true" /> Comptabilisez les quantités utilisées par recette.</li>
             </ul>
           </div>
-          <div className="operations-visual inventory-visual">
+          <div className="operations-visual">
             <div className="product-preview">
-              <PreviewHeader label="Inventaire BlitzPOS" />
               <div className="preview-content operations-preview">
                 <div className="operations-preview-title">
                   <span className="feature-symbol"><Scale size={21} aria-hidden="true" /></span>
@@ -60,9 +58,8 @@ export function OperationsSections() {
               <li><Check size={18} aria-hidden="true" /> Consultez votre inventaire et les produits à réapprovisionner.</li>
             </ul>
           </div>
-          <div className="operations-visual remote-visual">
+          <div className="operations-visual">
             <div className="product-preview">
-              <PreviewHeader label="Tableau de bord BlitzPOS" />
               <div className="preview-content operations-preview">
                 <div className="operations-preview-title">
                   <span className="feature-symbol"><Smartphone size={21} aria-hidden="true" /></span>
@@ -77,6 +74,7 @@ export function OperationsSections() {
                   <li><ClipboardList size={17} aria-hidden="true" /> Rapport de fin de journée <strong>Veille</strong></li>
                   <li><Package size={17} aria-hidden="true" /> Articles à réapprovisionner <strong>2</strong></li>
                 </ul>
+                <p className="preview-note">Exemple illustratif</p>
               </div>
             </div>
           </div>
@@ -91,10 +89,9 @@ export function OperationsSections() {
             <p>Comparez le chiffre d’affaires de chaque adresse et retrouvez le total de la chaîne. Suivez aussi les quantités utilisées pour chaque produit, par restaurant et pour l’ensemble de vos établissements.</p>
           </div>
           <div className="product-preview network-preview">
-            <PreviewHeader label="Chiffres de la chaîne" />
             <div className="network-table-wrap">
               <table className="network-table">
-                <caption>Aujourd’hui · Ventes et consommation de pommes de terre</caption>
+                <caption>Exemple du jour · Ventes et consommation de pommes de terre</caption>
                 <thead>
                   <tr><th scope="col">Restaurant</th><th scope="col">Chiffre d’affaires</th><th scope="col">Quantité</th></tr>
                 </thead>

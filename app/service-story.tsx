@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { BlitzMark } from "./brand";
 import { useServiceScroll } from "./motion";
 import type { FeatureId } from "./offerings";
@@ -14,6 +14,25 @@ const slides: ReadonlyArray<{
   href: string;
   feature?: FeatureId;
 }> = [
+  {
+    id: "apercu-hors-ligne",
+    title: "Mode hors ligne",
+    description: "Saisissez vos commandes en caisse même pendant une coupure Internet.",
+    caption: "Votre caisse reste utilisable même sans Internet.",
+    image: "/images/cartes/caisse.webp",
+    alt: "Une caisse tactile sur le comptoir d’un restaurant.",
+    href: "#produits",
+    feature: "caisse",
+  },
+  {
+    id: "apercu-assistance",
+    title: "Assistance 24/7",
+    description: "Notre équipe peut intervenir à distance depuis BlitzPOS si vous êtes bloqué.",
+    caption: "Recevez une aide technique à distance, de jour comme de nuit.",
+    image: "/images/blitz-support.webp",
+    alt: "Un agent d’assistance BlitzPOS utilise un casque pendant un appel.",
+    href: "#assistance",
+  },
   {
     id: "apercu-cuisine",
     title: "Écran cuisine",
@@ -83,37 +102,67 @@ export function ServiceIntro({ demoButton }: { demoButton: ReactNode }) {
 
 export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void }) {
   const [active, setActive] = useState(0);
+  const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
-  const visualRef = useRef<HTMLDivElement>(null);
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const slide = slides[active];
+  const { feature } = slide;
+  const selectStep = useServiceScroll(panelRef, listRef, slides.length, setActive);
 
-  useServiceScroll(listRef, visualRef, setActive);
+  function handleKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = slides.length - 1;
+    const destinations: Record<string, number> = {
+      ArrowUp: Math.max(0, index - 1),
+      ArrowDown: Math.min(last, index + 1),
+      Home: 0,
+      End: last,
+    };
+    const next = destinations[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectStep(next);
+    buttonRefs.current[next]?.focus({ preventScroll: true });
+  }
 
   return (
     <section className="container service-story" id="services" aria-labelledby="story-title" tabIndex={-1}>
-      <div className="story-heading" data-scroll-reveal>
-        <p className="eyebrow"><BlitzMark /> LES SERVICES BLITZPOS</p>
-        <h2 id="story-title">Ce qui se passe pendant le rush.</h2>
-      </div>
-      <div className="story-grid">
-        <div className="story-visual" ref={visualRef}>
+      <div className="story-grid" ref={panelRef}>
+        <div className="story-content">
+          <div className="story-heading">
+            <h2 id="story-title">Pensé pour ce qui arrive en plein service.</h2>
+            <p>De la coupure Internet au ticket qui s’accumule, BlitzPOS vous aide à garder le service en mouvement.</p>
+          </div>
+          <div className="story-window">
+            <ol className="story-list" ref={listRef} aria-label="Services à explorer">
+              {slides.map(({ id, title }, index) => (
+                <li className="story-step" key={id} data-active={active === index}>
+                  <button
+                    ref={(node) => { buttonRefs.current[index] = node; }}
+                    type="button"
+                    aria-pressed={active === index}
+                    tabIndex={active === index ? 0 : -1}
+                    onClick={() => selectStep(index)}
+                    onKeyDown={(event) => handleKey(event, index)}
+                  >
+                    <span>{title}</span><BlitzMark />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="story-detail">
+            <p>{slide.description}</p>
+            <a href={slide.href} onClick={feature ? () => onFeature(feature) : undefined}>Voir le service</a>
+          </div>
+        </div>
+        <div className="story-visual">
           {slides.map(({ id, image, alt, caption }, index) => (
             <figure key={id} className="story-frame" data-active={active === index} aria-hidden={active !== index}>
-              <Image src={image} alt={alt} fill sizes="(max-width: 760px) 92vw, 690px" />
+              <Image src={image} alt={alt} fill sizes="(max-width: 899px) 92vw, 690px" />
               <figcaption><BlitzMark /> <span>{caption}</span></figcaption>
             </figure>
           ))}
         </div>
-        <ol className="story-list" ref={listRef}>
-          {slides.map(({ id, title, description, href, feature }, index) => (
-            <li className="story-step" id={id} key={id} data-active={active === index}>
-              <div className="story-step-mark"><BlitzMark /></div>
-              <div>
-                <h3><a href={href} onClick={feature ? () => onFeature(feature) : undefined}>{title}</a></h3>
-                <p>{description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

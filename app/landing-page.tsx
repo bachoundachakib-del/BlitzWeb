@@ -2,23 +2,23 @@
 
 import Image from "next/image";
 import {
-  Check,
+  ArrowRight,
   ChevronDown,
   Menu,
   Play,
-  ShoppingBag,
   Target,
   WifiOff,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { BlitzMark, Brand } from "./brand";
+import { BlitzMark, BlitzOutline, Brand } from "./brand";
+import { ConceptsSection } from "./concepts-section";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
 import { OperationsSections } from "./operations-sections";
-import { PreviewHeader } from "./preview-header";
 import { ServiceCards } from "./service-cards";
 import { SalesSection, ServiceSection } from "./service-sections";
 import { ServiceIntro, ServiceStory } from "./service-story";
+import { SiteFooter, SupportSection } from "./site-footer";
 import {
   categories,
   concepts,
@@ -33,6 +33,21 @@ import {
 type Feature = (typeof features)[number];
 type NavMenu = "restaurants" | "produits";
 type DemoView = (typeof demoViews)[number]["id"];
+
+const featureImages: Record<FeatureId, string> = {
+  caisse: "/images/cartes/caisse.webp",
+  "commande-en-ligne": "/images/cartes/enligne.webp",
+  "click-collect": "/images/service-au-comptoir.webp",
+  livraison: "/images/blitz-livraison.webp",
+  "commande-qr": "/images/cartes/qr.webp",
+  tables: "/images/activites/restaurant.webp",
+  kds: "/images/blitz-cuisine.webp",
+  stocks: "/images/blitz-inventaire.webp",
+  "suivi-caisse": "/images/blitz-pilotage.webp",
+  "avis-qr": "/images/blitz-avis.webp",
+  optimisation: "/images/cartes/optimisation.webp",
+  analytics: "/images/cartes/analytics.webp",
+};
 
 const loginUrl = process.env.NEXT_PUBLIC_BLITZPOS_LOGIN_URL;
 
@@ -259,76 +274,21 @@ function SiteHeader({
 
 function Hero({ onDemo }: { onDemo: () => void }) {
   return (
-    <section className="container hero" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow"><BlitzMark /> LA CAISSE DES RESTAURATEURS</p>
-        <h1 id="hero-title">La caisse qui<br /> tient <span className="hero-highlight">le rush.</span></h1>
-        <p className="hero-description">
-          Gardez le rythme en salle et en cuisine. BlitzPOS réunit les commandes sur place, à emporter et en ligne, jusqu’à l’encaissement.
-        </p>
-        <p className="hero-offline"><WifiOff size={19} aria-hidden="true" /> Votre caisse fonctionne même hors ligne.</p>
-        <div className="hero-actions">
-          <DemoButton onClick={onDemo} />
-          <a className="text-link" href="#offres">Explorer les produits</a>
-        </div>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-photo">
+        <Image src="/images/blitz-hero.webp" alt="" fill preload sizes="100vw" />
       </div>
-      <div className="hero-media">
-        <div className="hero-photo">
-          <Image
-            src="/images/service-au-comptoir.webp"
-            alt="Une restauratrice prépare une commande à emporter près d’une caisse tactile."
-            fill
-            preload
-            sizes="(max-width: 760px) 92vw, (max-width: 1200px) 51vw, 650px"
-          />
-        </div>
-        <div className="order-toast" aria-hidden="true">
-          <span className="order-icon"><ShoppingBag size={21} /></span>
-          <span className="order-copy"><strong>Nouvelle commande</strong><small>Click &amp; collect · #084</small></span>
-          <span className="order-check"><Check size={16} strokeWidth={2.8} /></span>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Concepts({
-  selected,
-  onConcept,
-  onFeature,
-}: {
-  selected: ConceptId;
-  onConcept: (id: ConceptId) => void;
-  onFeature: (id: FeatureId) => void;
-}) {
-  const concept = concepts.find(({ id }) => id === selected) ?? concepts[0];
-  const ConceptIcon = concept.icon;
-  const detailRef = useRef<HTMLDivElement>(null);
-
-  useContentMotion(detailRef, selected, ".concept-symbol, .concept-copy, .concept-links");
-
-  return (
-    <section className="concept-section" id="restaurants" aria-labelledby="concepts-title" tabIndex={-1}>
-      <div className="container">
-        <h2 className="eyebrow concepts-title" id="concepts-title">À CHAQUE RESTAURANT SON SERVICE</h2>
-        <div className="concept-select" aria-label="Types de restaurants" role="group">
-          {concepts.map(({ id, name, icon: Icon }) => (
-            <button key={id} aria-pressed={selected === id} onClick={() => onConcept(id)}>
-              <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
-              <span>{name}</span>
-            </button>
-          ))}
-        </div>
-        <div className="concept-detail" ref={detailRef} aria-live="polite">
-          <div className="concept-symbol"><ConceptIcon size={39} strokeWidth={1.55} aria-hidden="true" /></div>
-          <div className="concept-copy">
-            <h3>{concept.title}</h3>
-            <p>{concept.description}</p>
-          </div>
-          <div className="concept-links">
-            {concept.features.map((id) => (
-              <a key={id} href="#produits" onClick={() => onFeature(id)}>{getFeature(id).name}</a>
-            ))}
+      <BlitzOutline className="hero-wide-outline" />
+      <div className="container hero-layout">
+        <div className="hero-copy">
+          <h1 id="hero-title">La caisse qui tient <span className="hero-highlight"><BlitzOutline className="hero-title-outline" />le rush.</span></h1>
+          <p className="hero-description">
+            Gardez le rythme en salle et en cuisine. BlitzPOS réunit les commandes sur place, à emporter et en ligne, jusqu’à l’encaissement.
+          </p>
+          <p className="hero-offline"><WifiOff size={19} aria-hidden="true" /> Votre caisse fonctionne même hors ligne.</p>
+          <div className="hero-actions">
+            <DemoButton onClick={onDemo} />
+            <a className="text-link" href="#offres">Explorer les produits</a>
           </div>
         </div>
       </div>
@@ -340,7 +300,6 @@ function FeaturePreview({ feature }: { feature: Feature }) {
   const Icon = feature.icon;
   return (
     <div className="product-preview">
-      <PreviewHeader label="BlitzPOS" />
       <div className="preview-content">
         <span className="feature-symbol"><Icon size={23} strokeWidth={1.8} aria-hidden="true" /></span>
         <h3>{feature.example.label}</h3>
@@ -358,13 +317,16 @@ function FeaturePreview({ feature }: { feature: Feature }) {
 }
 
 function Products({ selected, onFeature }: { selected: FeatureId; onFeature: (id: FeatureId) => void }) {
+  const [hovered, setHovered] = useState<FeatureId | null>(null);
+  const [focused, setFocused] = useState<FeatureId | null>(null);
   const feature = getFeature(selected);
   const categoryFeatures = features.filter(({ category }) => category === feature.category);
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useContentMotion(gridRef, selected, ".feature-description, .product-preview");
+  const previewId = hovered ?? focused;
+  const preview = categoryFeatures.find(({ id }) => id === previewId) ?? feature;
 
   function selectCategory(id: CategoryId) {
+    setHovered(null);
+    setFocused(null);
     const first = features.find(({ category }) => category === id);
     if (first) onFeature(first.id);
   }
@@ -383,21 +345,37 @@ function Products({ selected, onFeature }: { selected: FeatureId; onFeature: (id
           </button>
         ))}
       </div>
-      <div className="product-grid" ref={gridRef}>
-        <div className="feature-list" role="group" aria-label="Fonctionnalités">
-          {categoryFeatures.map(({ id, name, description, icon: Icon }) => (
-            <button className="feature-option" key={id} aria-pressed={selected === id} onClick={() => onFeature(id)}>
-              <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
-              <span>
-                <strong>{name}</strong>
-                {selected === id && <span className="feature-description">{description}</span>}
-              </span>
-              <ChevronDown size={17} aria-hidden="true" />
+      <div className="product-grid">
+        <div className="feature-list" role="group" aria-label="Fonctionnalités" data-preview={previewId !== null}>
+          {categoryFeatures.map(({ id, name }) => (
+            <button
+              type="button"
+              className="feature-option"
+              key={id}
+              aria-pressed={selected === id}
+              aria-controls="product-visual"
+              data-preview={previewId === id}
+              onClick={() => onFeature(id)}
+              onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(id); }}
+              onPointerLeave={() => setHovered(null)}
+              onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setFocused(id); }}
+              onBlur={() => setFocused(null)}
+            >
+              <span>{name}</span>
+              <ArrowRight size={22} aria-hidden="true" />
             </button>
           ))}
         </div>
-        <div className="product-stage">
-          <FeaturePreview feature={feature} />
+        <div className="product-visual" id="product-visual">
+          {categoryFeatures.map(({ id, description, example }) => (
+            <figure className="product-frame" key={id} data-active={preview.id === id} aria-hidden={preview.id !== id}>
+              <Image src={featureImages[id]} alt="" fill sizes="(max-width: 760px) 90vw, 700px" />
+              <figcaption>
+                <h3>{example.label}</h3>
+                <p>{description}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -468,7 +446,7 @@ function DemoDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElemen
           <button className="button button-brand" onClick={() => { setOrderStatus(nextStatus); setView(nextView); }}>
             {actionLabel}
           </button>
-          {view !== "analytics" && <p>Données de démonstration</p>}
+          <p>Exemple illustratif</p>
         </div>
       </div>
     </dialog>
@@ -512,14 +490,15 @@ export function LandingPage() {
   useLandingMotion(mainRef);
 
   const openDemo = () => openDialog(dialogRef.current);
+  const openLogin = () => openDialog(loginRef.current);
 
   return (
     <div id="accueil">
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} onLogin={() => openDialog(loginRef.current)} />
+      <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} onLogin={openLogin} />
       <main id="contenu" ref={mainRef}>
         <Hero onDemo={openDemo} />
-        <Concepts selected={concept} onConcept={setConcept} onFeature={setFeature} />
+        <ConceptsSection selected={concept} onConcept={setConcept} onFeature={setFeature} />
         <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
         <ServiceCards onFeature={setFeature} />
         <ServiceStory onFeature={setFeature} />
@@ -527,6 +506,7 @@ export function LandingPage() {
         <ServiceSection onFeature={setFeature} />
         <OperationsSections />
         <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
+        <SupportSection demoButton={<DemoButton onClick={openDemo} />} />
         <section className="container pricing-section" id="tarifs" aria-labelledby="pricing-title" tabIndex={-1}>
           <div className="pricing-panel">
             <div>
@@ -539,17 +519,7 @@ export function LandingPage() {
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <Brand />
-          <nav aria-label="Navigation de pied de page">
-            <a href="#restaurants">Restaurants</a>
-            <a href="#offres">Produits</a>
-            <a href="#tarifs">Tarifs</a>
-          </nav>
-          <a className="back-top" href="#accueil">Haut de page</a>
-        </div>
-      </footer>
+      <SiteFooter onConcept={setConcept} onFeature={setFeature} demoButton={<DemoButton onClick={openDemo} />} loginButton={<LoginButton onOpen={openLogin} />} />
       <DemoDialog dialogRef={dialogRef} />
       {!loginUrl && <LoginDialog dialogRef={loginRef} />}
     </div>

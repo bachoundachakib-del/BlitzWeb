@@ -2,7 +2,6 @@ import { Check, ChefHat, LayoutGrid, ShieldCheck, ShoppingBag, Target } from "lu
 import { useRef, useState, type ReactNode } from "react";
 import { useContentMotion } from "./motion";
 import type { FeatureId } from "./offerings";
-import { PreviewHeader } from "./preview-header";
 
 const kitchenCategories = ["Grill", "Accompagnements", "Boissons"] as const;
 type KitchenCategory = (typeof kitchenCategories)[number];
@@ -51,11 +50,10 @@ function KitchenPreview() {
 
   return (
     <div className="product-preview">
-      <PreviewHeader label="Écran cuisine BlitzPOS" />
       <div className="preview-content operations-preview">
         <div className="operations-preview-title">
           <span className="feature-symbol"><ChefHat size={21} aria-hidden="true" /></span>
-          <div><h3>Articles à préparer</h3><p>Commandes sur place et à retirer</p></div>
+          <div><h3>Articles à préparer</h3><p>Exemple de commandes sur place et à retirer</p></div>
         </div>
         <div className="category-select kitchen-tabs" role="group" aria-label="Catégories à préparer">
           {(["Toutes", ...kitchenCategories] as const).map((category) => (
@@ -91,7 +89,7 @@ export function ServiceSection({ onFeature }: { onFeature: (id: FeatureId) => vo
             <h2 id="service-title">En cuisine, gardez le fil du rush.</h2>
             <p>Les tickets du comptoir, des tables et du site arrivent sur l’écran cuisine (KDS). Organisez les articles par catégorie, du grill aux boissons, pour que chaque cuisinier voie d’un coup d’œil ce qu’il doit préparer.</p>
           </div>
-          <div className="operations-visual kitchen-visual"><KitchenPreview /></div>
+          <div className="operations-visual"><KitchenPreview /></div>
         </div>
         <div className="service-features" data-scroll-reveal>
           {serviceFeatures.map(({ id, name, description, icon: Icon }) => (
@@ -125,7 +123,6 @@ export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
           {demoButton}
         </div>
         <div className="product-preview sales-preview">
-          <PreviewHeader label="Conversion publicitaire" />
           <div className="preview-content operations-preview">
             <h3>Le parcours d’une commande web</h3>
             <ol className="sales-steps">

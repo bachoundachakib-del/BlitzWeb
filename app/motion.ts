@@ -21,15 +21,15 @@ export function useLandingMotion(mainRef: RefObject<HTMLElement | null>) {
         .fromTo(".hero-copy > *", { opacity: 0.6, y: 18 }, {
           opacity: 1, y: 0, duration: 0.58, stagger: 0.075, clearProps: "opacity,transform",
         })
-        .fromTo(".hero-photo", { opacity: 0.75, y: 18 }, {
-          opacity: 1, y: 0, duration: 0.66, clearProps: "opacity,transform",
+        .fromTo(".hero-photo", { opacity: 0.75 }, {
+          opacity: 1, duration: 0.66, clearProps: "opacity",
         }, 0.06)
         .fromTo(".hero-highlight", { scale: 0.97, y: 4 }, {
           scale: 1, y: 0, duration: 0.5, clearProps: "transform",
         }, 0.24)
-        .fromTo(".order-toast", { opacity: 0, y: 12, scale: 0.97 }, {
-          opacity: 1, y: 0, scale: 1, duration: 0.46, clearProps: "opacity,transform",
-        }, 0.44);
+        .fromTo(".hero-title-outline path", { strokeDashoffset: 1 }, {
+          strokeDashoffset: 0, duration: 0.72, clearProps: "strokeDashoffset",
+        }, 0.18);
 
       const groups = [
         [".concept-select", ".concept-select button"],
@@ -116,43 +116,59 @@ export function useDropdownMotion(panelRef: RefObject<HTMLDivElement | null>, op
 }
 
 export function useServiceScroll(
+  panelRef: RefObject<HTMLDivElement | null>,
   listRef: RefObject<HTMLOListElement | null>,
-  visualRef: RefObject<HTMLElement | null>,
+  count: number,
   onActive: (index: number) => void,
 ) {
+  const triggerRef = useRef<ScrollTrigger | null>(null);
+
   useLayoutEffect(() => {
+    const panel = panelRef.current;
     const list = listRef.current;
-    const visual = visualRef.current;
-    if (!list || !visual) return;
+    if (!panel || !list || count < 2) return;
 
-    const rows = Array.from(list.children);
-    const compact = window.matchMedia("(max-width: 760px)");
+    const motion = gsap.matchMedia();
+    motion.add(`(min-width: 900px) and (min-height: 620px) and ${motionAllowed}`, () => {
+      panel.dataset.pinned = "true";
+      const last = count - 1;
+      let reveal: gsap.core.Tween | undefined;
+      reveal = gsap.fromTo(list, { y: 0 }, {
+        y: () => -(list.firstElementChild?.getBoundingClientRect().height ?? 0) * last,
+        ease: "none",
+        onUpdate: () => { if (reveal) onActive(Math.round(reveal.progress() * last)); },
+        scrollTrigger: {
+          trigger: panel,
+          start: () => {
+            const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 70;
+            return `top ${header + 13}px`;
+          },
+          end: () => `+=${last * Math.max(145, Math.min(window.innerHeight * 0.21, 215))}`,
+          pin: true,
+          scrub: 0.3,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+      triggerRef.current = reveal.scrollTrigger ?? null;
+      return () => {
+        delete panel.dataset.pinned;
+        triggerRef.current = null;
+      };
+    });
+    return () => motion.revert();
+  }, [panelRef, listRef, count, onActive]);
 
-    function syncActive() {
-      if (!visual) return;
-      const height = window.innerHeight;
-      const focusLine = compact.matches
-        ? Math.min(height - 32, parseFloat(getComputedStyle(visual).top) + visual.offsetHeight + 62)
-        : Math.min(400, height * 0.43);
-
-      let active = 0;
-      for (const [index, row] of rows.entries()) {
-        if (row.getBoundingClientRect().top > focusLine) break;
-        active = index;
-      }
-      onActive(active);
+  return (index: number) => {
+    const trigger = triggerRef.current;
+    if (!trigger) {
+      onActive(index);
+      return;
     }
 
-    const trigger = ScrollTrigger.create({
-      trigger: list,
-      start: "top bottom",
-      end: "bottom top",
-      onUpdate: syncActive,
-      onRefresh: syncActive,
-    });
-    syncActive();
-    return () => trigger.kill();
-  }, [listRef, visualRef, onActive]);
+    const target = trigger.start + (trigger.end - trigger.start) * (index / (count - 1));
+    window.scrollTo({ top: target, behavior: "smooth" });
+  };
 }
 
 export function useContentMotion(

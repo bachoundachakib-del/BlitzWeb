@@ -5,17 +5,21 @@ import {
   ChefHat,
   Coffee,
   Croissant,
+  Fish,
+  Flame,
   Globe2,
   Hamburger,
   LayoutGrid,
   MessageSquareText,
   Package,
+  Pizza,
   QrCode,
   ScanLine,
   ShieldCheck,
   ShoppingBag,
   Target,
   Truck,
+  Utensils,
   Wallet,
 } from "lucide-react";
 
@@ -32,12 +36,14 @@ export const productSectionLinks = [
   { category: "croissance", id: "module-ventes", label: "Module ventes et publicité" },
   { category: "croissance", id: "pilotage", label: "Pilotage à distance" },
   { category: "croissance", id: "multi-etablissements", label: "Suivi multi-établissements" },
+  { category: "croissance", id: "assistance", label: "Assistance 24/7" },
 ] as const;
 
 export const concepts = [
   {
     id: "coffee-shop",
     name: "Coffee shops",
+    image: "/images/activites/cafe.webp",
     icon: Coffee,
     title: "Du premier café au dernier service.",
     description: "Gérez la file au comptoir, préparez les retraits et gardez une vue sur vos produits les plus demandés.",
@@ -46,6 +52,7 @@ export const concepts = [
   {
     id: "fast-food",
     name: "Fast-foods",
+    image: "/images/blitz-cuisine.webp",
     icon: Hamburger,
     title: "Gardez le rythme quand les tickets s’enchaînent.",
     description: "Les commandes du comptoir, du site et de la livraison se retrouvent dans la caisse et s’affichent sur l’écran de cuisine.",
@@ -54,6 +61,7 @@ export const concepts = [
   {
     id: "chains",
     name: "Chaînes de restaurants",
+    image: "/images/cartes/chaines.webp",
     icon: Building2,
     title: "Gardez une vue d’ensemble sur vos restaurants.",
     description: "Comparez le chiffre d’affaires par établissement et suivez la consommation des produits à l’échelle de toute votre chaîne.",
@@ -62,6 +70,7 @@ export const concepts = [
   {
     id: "patisseries",
     name: "Pâtisseries & salons de thé",
+    image: "/images/activites/patisserie.webp",
     icon: Croissant,
     title: "De la vitrine à la table.",
     description: "Suivez ce qu’il reste en vitrine, encaissez les achats à emporter et gérez les commandes des clients installés en salle.",
@@ -70,6 +79,7 @@ export const concepts = [
   {
     id: "takeaway",
     name: "Vente à emporter",
+    image: "/images/service-au-comptoir.webp",
     icon: ShoppingBag,
     title: "Des commandes prêtes à retirer.",
     description: "Regroupez les commandes du comptoir et du site sur un seul écran pour préparer chaque retrait dans le bon ordre.",
@@ -78,10 +88,56 @@ export const concepts = [
   {
     id: "food-truck",
     name: "Food trucks",
+    image: "/images/activites/food-truck.webp",
     icon: Truck,
     title: "Emportez votre caisse avec vous.",
     description: "Prenez les commandes au comptoir, organisez les retraits et retrouvez les chiffres de chaque service.",
     features: ["caisse", "click-collect", "analytics"],
+  },
+  {
+    id: "pizzeria",
+    name: "Pizzerias",
+    image: "/images/activites/pizzeria.webp",
+    icon: Pizza,
+    title: "Du four à la dernière boîte.",
+    description: "Regroupez les commandes sur place, les retraits et les livraisons pour organiser la cuisson depuis un même écran.",
+    features: ["kds", "click-collect", "livraison"],
+  },
+  {
+    id: "restaurant",
+    name: "Restaurants traditionnels",
+    image: "/images/activites/restaurant.webp",
+    icon: Utensils,
+    title: "Gardez la salle et la cuisine en phase.",
+    description: "Suivez les tables, transmettez les commandes à la cuisine et retrouvez les additions au même endroit.",
+    features: ["tables", "kds", "caisse"],
+  },
+  {
+    id: "sushi",
+    name: "Restaurants de sushi",
+    image: "/images/activites/sushi.webp",
+    icon: Fish,
+    title: "Organisez la préparation par catégorie.",
+    description: "Regroupez les plateaux et les plats chauds sur l’écran cuisine, tout en suivant vos stocks d’ingrédients.",
+    features: ["kds", "stocks", "commande-en-ligne"],
+  },
+  {
+    id: "grillades",
+    name: "Grillades",
+    image: "/images/activites/grillades.webp",
+    icon: Flame,
+    title: "Gardez le rythme au grill.",
+    description: "Séparez les viandes et les accompagnements à l’écran, suivez les tables et comptabilisez les pertes à la cuisson.",
+    features: ["kds", "tables", "stocks"],
+  },
+  {
+    id: "gastronomie",
+    name: "Restaurants gastronomiques",
+    image: "/images/activites/gastronomie.webp",
+    icon: ChefHat,
+    title: "Gardez la maîtrise de chaque service.",
+    description: "Suivez les tables et les plats en préparation, puis comparez les marges de vos créations après le service.",
+    features: ["tables", "kds", "analytics"],
   },
 ] as const;
 

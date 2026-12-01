@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CircleCheck, Headphones, Wrench } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { BlitzMark, BlitzOutline, Brand } from "./brand";
 import { concepts, type ConceptId, type FeatureId } from "./offerings";
@@ -10,27 +10,6 @@ const footerBenefits = [
   "Vos commandes réunies du site à la cuisine.",
   "Une assistance 24/7 capable d’intervenir à distance.",
 ];
-
-export function SupportSection({ demoButton }: { demoButton: ReactNode }) {
-  return (
-    <section className="container support-section" id="assistance" aria-labelledby="support-title" tabIndex={-1}>
-      <div className="operations-row support-panel" data-scroll-reveal>
-        <div className="operations-copy">
-          <h2 id="support-title">Un problème en plein service ? On intervient à distance.</h2>
-          <p>Si une opération vous bloque, l’équipe BlitzPOS est joignable 24 heures sur 24, 7 jours sur 7. Depuis notre plateforme en ligne, nous pouvons diagnostiquer le problème technique et intervenir à distance avec vous pour vous aider à reprendre le service.</p>
-          <ul className="operations-points support-points">
-            <li><Headphones size={19} aria-hidden="true" /> Une équipe disponible de jour comme de nuit.</li>
-            <li><Wrench size={19} aria-hidden="true" /> Diagnostic et dépannage à distance depuis BlitzPOS.</li>
-          </ul>
-          {demoButton}
-        </div>
-        <div className="support-photo">
-          <Image src="/images/blitz-support.webp" alt="Un membre de l’équipe d’assistance répond à un appel." fill sizes="(max-width: 760px) 87vw, 570px" />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function SiteFooter({
   onConcept,

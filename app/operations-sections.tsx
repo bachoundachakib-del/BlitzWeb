@@ -1,5 +1,21 @@
-import { Building2, ChefHat, Check, ClipboardList, Package, Scale, Smartphone } from "lucide-react";
+import Image from "next/image";
+import { Building2, ChefHat, Check, ClipboardList, Headphones, Package, Scale, Smartphone, Wrench } from "lucide-react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useContentMotion } from "./motion";
 import { formatDA } from "./offerings";
+
+const tabs = [
+  { id: "inventaire", label: "Inventaire", icon: Package },
+  { id: "pilotage", label: "Pilotage", icon: Smartphone },
+  { id: "multi-etablissements", label: "Chaînes", icon: Building2 },
+  { id: "assistance", label: "Assistance", icon: Headphones },
+] as const;
+
+type OperationsTab = (typeof tabs)[number]["id"];
+
+function tabFromHash(hash: string) {
+  return tabs.find(({ id }) => hash === `#${id}`)?.id;
+}
 
 const locations = [
   { name: "Alger Centre", sales: 86400, potatoesKg: 18.6 },
@@ -11,11 +27,79 @@ const networkSales = locations.reduce((total, location) => total + location.sale
 const networkPotatoes = locations.reduce((total, location) => total + location.potatoesKg, 0);
 const kilos = new Intl.NumberFormat("fr-DZ", { style: "unit", unit: "kilogram" });
 
-export function OperationsSections() {
+export function OperationsTabs({ demoButton }: { demoButton: ReactNode }) {
+  const [active, setActive] = useState<OperationsTab>("inventaire");
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const panelsRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    function syncHash() {
+      const tab = tabFromHash(window.location.hash);
+      if (tab) setActive(tab);
+    }
+
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  useContentMotion(panelsRef, active, ".operations-tab-panel:not([hidden]) > *");
+
+  function selectTab(tab: OperationsTab) {
+    setActive(tab);
+    if (tabFromHash(window.location.hash)) {
+      window.history.replaceState(window.history.state, "", `#${tab}`);
+    }
+  }
+
+  function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const destinations: Record<string, number> = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    };
+    const next = destinations[event.key];
+    if (next === undefined) return;
+
+    event.preventDefault();
+    selectTab(tabs[next].id);
+    tabListRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus({ preventScroll: true });
+  }
+
+  function panelProps(tab: OperationsTab) {
+    return {
+      className: "operations-tab-panel",
+      id: `${tab}-panel`,
+      role: "tabpanel",
+      "aria-labelledby": tab,
+      hidden: active !== tab,
+      tabIndex: 0,
+    };
+  }
+
   return (
-    <div className="operations-sections">
-      <section className="operations-band" id="inventaire" aria-labelledby="inventory-title" tabIndex={-1}>
-        <div className="container operations-row" data-scroll-reveal>
+    <section className="container operations-tabs" aria-label="Gestion de votre restaurant">
+      <div className="operations-tab-list" role="tablist" aria-label="Modules de gestion BlitzPOS" ref={tabListRef}>
+        {tabs.map(({ id, label, icon: Icon }, index) => (
+          <button
+            key={id}
+            id={id}
+            type="button"
+            role="tab"
+            aria-controls={`${id}-panel`}
+            aria-selected={active === id}
+            tabIndex={active === id ? 0 : -1}
+            onClick={() => selectTab(id)}
+            onKeyDown={(event) => handleTabKey(event, index)}
+          >
+            <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="operations-tab-panels" ref={panelsRef}>
+        <div {...panelProps("inventaire")}>
           <div className="operations-copy">
             <h2 id="inventory-title">Vos stocks, au gramme près.</h2>
             <p>Maîtrisez vos pertes de la réception à l’assiette. BlitzPOS comptabilise les variations de poids à la cuisson pour vous aider à distinguer la perte de cuisson d’un écart de stock.</p>
@@ -44,10 +128,7 @@ export function OperationsSections() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="operations-band remote-band" id="pilotage" aria-labelledby="remote-title" tabIndex={-1}>
-        <div className="container operations-row operations-row-reverse" data-scroll-reveal>
+        <div {...panelProps("pilotage")}>
           <div className="operations-copy">
             <h2 id="remote-title">Gardez un œil sur votre restaurant, où que vous soyez.</h2>
             <p>Où que vous soyez dans le monde, consultez votre chiffre d’affaires, vos commandes et vos opérations de caisse depuis le tableau de bord BlitzPOS, sur téléphone ou ordinateur.</p>
@@ -77,37 +158,52 @@ export function OperationsSections() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="container network-section" id="multi-etablissements" aria-labelledby="network-title" tabIndex={-1}>
-        <div className="network-panel" data-scroll-reveal>
+        <div {...panelProps("multi-etablissements")}>
           <div className="operations-copy">
             <h2 id="network-title">Toute votre chaîne, dans une seule vue.</h2>
             <p>Comparez le chiffre d’affaires de chaque adresse et retrouvez le total de la chaîne. Suivez aussi les quantités utilisées pour chaque produit, par restaurant et pour l’ensemble de vos établissements.</p>
           </div>
-          <div className="product-preview network-preview">
-            <div className="network-table-wrap">
-              <table className="network-table">
-                <caption>Exemple du jour · Ventes et consommation de pommes de terre</caption>
-                <thead>
-                  <tr><th scope="col">Restaurant</th><th scope="col">Chiffre d’affaires</th><th scope="col">Quantité</th></tr>
-                </thead>
-                <tbody>
-                  {locations.map(({ name, sales, potatoesKg }) => (
-                    <tr key={name}>
-                      <th scope="row"><span><Building2 size={15} aria-hidden="true" /> {name}</span></th>
-                      <td>{formatDA(sales)}</td><td>{kilos.format(potatoesKg)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr><th scope="row">Total chaîne</th><td>{formatDA(networkSales)}</td><td>{kilos.format(networkPotatoes)}</td></tr>
-                </tfoot>
-              </table>
+          <div className="operations-visual">
+            <div className="product-preview network-preview">
+              <div className="network-table-wrap">
+                <table className="network-table">
+                  <caption>Exemple du jour · Ventes et consommation de pommes de terre</caption>
+                  <thead>
+                    <tr><th scope="col">Restaurant</th><th scope="col">Chiffre d’affaires</th><th scope="col">Quantité</th></tr>
+                  </thead>
+                  <tbody>
+                    {locations.map(({ name, sales, potatoesKg }) => (
+                      <tr key={name}>
+                        <th scope="row"><span><Building2 size={15} aria-hidden="true" /> {name}</span></th>
+                        <td>{formatDA(sales)}</td><td>{kilos.format(potatoesKg)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr><th scope="row">Total chaîne</th><td>{formatDA(networkSales)}</td><td>{kilos.format(networkPotatoes)}</td></tr>
+                  </tfoot>
+                </table>
+              </div>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+        <div {...panelProps("assistance")}>
+          <div className="operations-copy">
+            <h2 id="support-title">Un problème en plein service ? On intervient à distance.</h2>
+            <p>Si une opération vous bloque, l’équipe BlitzPOS est joignable 24 heures sur 24, 7 jours sur 7. Depuis notre plateforme en ligne, nous pouvons diagnostiquer le problème technique et intervenir à distance avec vous pour vous aider à reprendre le service.</p>
+            <ul className="operations-points">
+              <li><Headphones size={19} aria-hidden="true" /> Une équipe disponible de jour comme de nuit.</li>
+              <li><Wrench size={19} aria-hidden="true" /> Diagnostic et dépannage à distance depuis BlitzPOS.</li>
+            </ul>
+            {demoButton}
+          </div>
+          <div className="operations-visual">
+            <div className="support-photo">
+              <Image src="/images/blitz-support.webp" alt="Un membre de l’équipe d’assistance répond à un appel." fill sizes="(max-width: 760px) 90vw, 570px" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

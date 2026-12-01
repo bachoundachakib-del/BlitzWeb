@@ -14,12 +14,12 @@ import { useEffect, useRef, useState } from "react";
 import { BlitzMark, BlitzOutline, Brand } from "./brand";
 import { ConceptsSection } from "./concepts-section";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
-import { OperationsSections } from "./operations-sections";
+import { OperationsTabs } from "./operations-sections";
 import { SaasShowcase, TestimonialsSection } from "./saas-showcase";
 import { ServiceCards } from "./service-cards";
 import { SalesSection, ServiceSection } from "./service-sections";
 import { ServiceIntro, ServiceStory } from "./service-story";
-import { SiteFooter, SupportSection } from "./site-footer";
+import { SiteFooter } from "./site-footer";
 import {
   categories,
   concepts,
@@ -513,9 +513,8 @@ export function LandingPage() {
           </section>
         </div>
         <SaasShowcase onFeature={setFeature}>
-          <OperationsSections />
+          <OperationsTabs demoButton={<DemoButton onClick={openDemo} />} />
           <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
-          <SupportSection demoButton={<DemoButton onClick={openDemo} />} />
         </SaasShowcase>
         <ServiceStory onFeature={setFeature} />
         <TestimonialsSection onFeature={setFeature} />

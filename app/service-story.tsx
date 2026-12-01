@@ -17,7 +17,7 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-assistance",
     title: "Support à distance",
-    caption: "Notre équipe peut intervenir à distance sur BlitzPOS, 24 h/24 et 7 j/7.",
+    caption: "Assistance technique à distance, 24 h/24 et 7 j/7.",
     image: "/images/blitz-support.webp",
     alt: "Un agent d’assistance BlitzPOS utilise un casque pendant un appel.",
     href: "#assistance",
@@ -25,7 +25,7 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-inventaire",
     title: "Gestion de l’inventaire",
-    caption: "Suivez vos stocks au gramme près, du poids cru au poids après cuisson.",
+    caption: "Suivez vos stocks au gramme près, avant et après cuisson.",
     image: "/images/blitz-inventaire.webp",
     alt: "Une balance de cuisine mesure des ingrédients en préparation.",
     href: "#inventaire",
@@ -33,7 +33,7 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-retraits",
     title: "Click & collect",
-    caption: "Préparez chaque commande à emporter pour l’heure de retrait choisie par le client.",
+    caption: "Préparez les retraits à l’heure choisie par vos clients.",
     image: "/images/service-au-comptoir.webp",
     alt: "Une restauratrice prépare un repas à retirer près de sa caisse tactile.",
     href: "#produits",
@@ -42,7 +42,7 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-commande-en-ligne",
     title: "Commande en ligne",
-    caption: "Recevez les commandes du site dans le même outil que vos commandes en salle.",
+    caption: "Recevez vos commandes en ligne directement en caisse.",
     image: "/images/cartes/enligne.webp",
     alt: "Une commande en ligne affichée sur un téléphone près d’un sac à emporter.",
     href: "#produits",
@@ -51,7 +51,7 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-pilotage",
     title: "Gestion à distance",
-    caption: "Consultez vos ventes, vos stocks et vos rapports de clôture où que vous soyez.",
+    caption: "Consultez vos ventes, clôtures et stocks où que vous soyez.",
     image: "/images/blitz-pilotage.webp",
     alt: "Un restaurateur consulte un tableau de bord sur son ordinateur.",
     href: "#pilotage",
@@ -68,7 +68,7 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-acquisition",
     title: "Acquisition client",
-    caption: "Utilisez vos achats confirmés pour trouver de nouveaux clients sur Facebook Ads et Instagram Ads.",
+    caption: "Vos achats confirmés orientent Facebook Ads et Instagram Ads.",
     image: "/images/cartes/optimisation.webp",
     alt: "Une commande confirmée reliée aux logos Facebook et Instagram.",
     href: "#module-ventes",
@@ -106,7 +106,7 @@ export function ServiceIntro({ demoButton }: { demoButton: ReactNode }) {
 export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void }) {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const shown = hovered ?? active;
@@ -116,7 +116,7 @@ export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void
     setHovered(null);
     setActive(index);
   }, []);
-  const selectStep = useServiceScroll(panelRef, listRef, slides.length, syncActive);
+  const selectStep = useServiceScroll(stageRef, listRef, slides.length, syncActive);
 
   function handleKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const last = slides.length - 1;
@@ -135,43 +135,47 @@ export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void
 
   return (
     <section className="service-story" id="services" aria-labelledby="story-title" tabIndex={-1}>
-      <div className="story-grid" ref={panelRef} onPointerLeave={() => setHovered(null)}>
-        <div className="story-content">
-          <div className="story-heading">
-            <h2 id="story-title">Pensé pour ce qui arrive en plein service.</h2>
-            <p>De la première commande aux clients qui reviennent, retrouvez les outils qui vous accompagnent pendant le service.</p>
-          </div>
-          <div className="story-window">
-            <ol className="story-list" ref={listRef} aria-label="Services à explorer">
-              {slides.map(({ id, title }, index) => (
-                <li className="story-step" key={id} data-active={shown === index}>
-                  <button
-                    ref={(node) => { buttonRefs.current[index] = node; }}
-                    type="button"
-                    aria-pressed={active === index}
-                    tabIndex={active === index ? 0 : -1}
-                    onClick={() => selectStep(index)}
-                    onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(index); }}
-                    onKeyDown={(event) => handleKey(event, index)}
-                  >
-                    <span>{title}</span><ArrowRight aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-        <figure className="story-visual">
-          {slides.map(({ id, image, alt }, index) => (
-            <div key={id} className="story-frame" data-active={shown === index} aria-hidden={shown !== index}>
-              <Image src={image} alt={alt} fill sizes="(max-width: 899px) 96vw, 53vw" />
+      <div className="story-stage" ref={stageRef}>
+        <div className="story-grid" onPointerLeave={() => setHovered(null)}>
+          <div className="story-content">
+            <div className="story-heading">
+              <h2 id="story-title">Pensé pour ce qui arrive en plein service.</h2>
+              <p>Du premier ticket aux clients qui reviennent, gardez le service sous contrôle.</p>
             </div>
-          ))}
-          <figcaption className="story-caption">
-            <span>{slide.caption}</span>
-            <a href={slide.href} onClick={feature ? () => onFeature(feature) : undefined}>Voir le service</a>
-          </figcaption>
-        </figure>
+            <div className="story-window">
+              <ol className="story-list" ref={listRef} aria-label="Services à explorer">
+                {slides.map(({ id, title }, index) => (
+                  <li className="story-step" key={id} data-active={shown === index}>
+                    <button
+                      ref={(node) => { buttonRefs.current[index] = node; }}
+                      type="button"
+                      aria-pressed={active === index}
+                      tabIndex={active === index ? 0 : -1}
+                      onClick={() => selectStep(index)}
+                      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(index); }}
+                      onKeyDown={(event) => handleKey(event, index)}
+                    >
+                      <span>{title}</span><ArrowRight aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <figure className="story-visual">
+            {slides.map(({ id, image, alt }, index) => (
+              <div key={id} className="story-frame" data-active={shown === index} aria-hidden={shown !== index}>
+                <Image src={image} alt={alt} fill sizes="(max-width: 899px) 96vw, 42vw" />
+              </div>
+            ))}
+            <figcaption className="story-caption">
+              <a href={slide.href} onClick={feature ? () => onFeature(feature) : undefined}>
+                <BlitzMark />
+                <span>{slide.caption}</span>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );

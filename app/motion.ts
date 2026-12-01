@@ -115,7 +115,7 @@ export function useDropdownMotion(panelRef: RefObject<HTMLDivElement | null>, op
 }
 
 export function useServiceScroll(
-  panelRef: RefObject<HTMLDivElement | null>,
+  stageRef: RefObject<HTMLDivElement | null>,
   listRef: RefObject<HTMLOListElement | null>,
   count: number,
   onActive: (index: number) => void,
@@ -123,47 +123,49 @@ export function useServiceScroll(
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
   useLayoutEffect(() => {
-    const panel = panelRef.current;
+    const stage = stageRef.current;
     const list = listRef.current;
-    if (!panel || !list || count < 2) return;
+    if (!stage || !list || count < 3) return;
 
     const motion = gsap.matchMedia();
-    motion.add(`(min-width: 900px) and (min-height: 620px) and ${motionAllowed}`, () => {
-      panel.dataset.pinned = "true";
+    motion.add(`(min-width: 900px) and (min-height: 450px) and ${motionAllowed}`, () => {
+      stage.dataset.pinned = "true";
       const last = count - 1;
       let active = -1;
-      let reveal: gsap.core.Tween | undefined;
-      reveal = gsap.fromTo(list, { y: 0 }, {
-        y: () => -(list.firstElementChild?.getBoundingClientRect().height ?? 0) * last,
-        ease: "none",
-        onUpdate: () => {
-          if (!reveal) return;
-          const index = Math.round(reveal.progress() * last);
+      const reveal = gsap.timeline({
+        defaults: { ease: "none" },
+        onUpdate(this: gsap.core.Timeline) {
+          const index = Math.round(this.progress() * last);
           if (index === active) return;
           active = index;
           onActive(index);
         },
         scrollTrigger: {
-          trigger: panel,
+          trigger: stage,
           start: () => {
             const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 70;
             return `top ${header}px`;
           },
-          end: () => `+=${last * Math.max(145, Math.min(window.innerHeight * 0.21, 215))}`,
+          end: () => `+=${last * gsap.utils.clamp(105, 180, window.innerHeight * 0.21)}`,
           pin: true,
           scrub: 0.3,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
-      });
+      })
+        .fromTo(list, { y: 0 }, { y: 0, duration: 1 })
+        .to(list, {
+          y: () => -(list.firstElementChild?.getBoundingClientRect().height ?? 0) * (last - 1),
+          duration: last - 1,
+        });
       triggerRef.current = reveal.scrollTrigger ?? null;
       return () => {
-        delete panel.dataset.pinned;
+        delete stage.dataset.pinned;
         triggerRef.current = null;
       };
     });
     return () => motion.revert();
-  }, [panelRef, listRef, count, onActive]);
+  }, [stageRef, listRef, count, onActive]);
 
   return (index: number) => {
     const trigger = triggerRef.current;
@@ -173,7 +175,7 @@ export function useServiceScroll(
     }
 
     const target = trigger.start + (trigger.end - trigger.start) * (index / (count - 1));
-    window.scrollTo({ top: target, behavior: "smooth" });
+    window.scrollTo({ top: Math.min(target, trigger.end - 1), behavior: "smooth" });
   };
 }
 

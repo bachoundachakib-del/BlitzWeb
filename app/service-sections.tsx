@@ -1,7 +1,7 @@
 import { Check, ChefHat, LayoutGrid, ShieldCheck, ShoppingBag, Target } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useContentMotion } from "./motion";
-import type { FeatureId } from "./offerings";
+import type { OpenFeature } from "./offerings";
 
 const kitchenCategories = ["Grill", "Accompagnements", "Boissons"] as const;
 type KitchenCategory = (typeof kitchenCategories)[number];
@@ -79,7 +79,7 @@ function KitchenPreview() {
   );
 }
 
-export function ServiceSection({ onFeature }: { onFeature: (id: FeatureId) => void }) {
+export function ServiceSection({ onFeature }: { onFeature: OpenFeature }) {
   return (
     <section className="operations-band service-section" id="service" aria-labelledby="service-title" tabIndex={-1}>
       <div className="container service-content">
@@ -94,7 +94,7 @@ export function ServiceSection({ onFeature }: { onFeature: (id: FeatureId) => vo
           {serviceFeatures.map(({ id, name, description, icon: Icon }) => (
             <article key={id} className="service-feature">
               <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
-              <h3><a href="#produits" onClick={() => onFeature(id)}>{name}</a></h3>
+              <h3><a href="#produits" aria-haspopup="dialog" onClick={(event) => onFeature(id, event)}>{name}</a></h3>
               <p>{description}</p>
             </article>
           ))}

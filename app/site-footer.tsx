@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CircleCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { BlitzMark, BlitzOutline, Brand } from "./brand";
-import { concepts, type ConceptId, type FeatureId } from "./offerings";
+import { concepts, type ConceptId, type OpenFeature } from "./offerings";
 
 const footerConcepts: ConceptId[] = ["restaurant", "pizzeria", "fast-food", "sushi", "grillades", "gastronomie"];
 const footerBenefits = [
@@ -18,7 +18,7 @@ export function SiteFooter({
   loginButton,
 }: {
   onConcept: (id: ConceptId) => void;
-  onFeature: (id: FeatureId) => void;
+  onFeature: OpenFeature;
   demoButton: ReactNode;
   loginButton: ReactNode;
 }) {
@@ -58,9 +58,9 @@ export function SiteFooter({
               <h2>Produits</h2>
               <ul>
                 <li><a href="#offres">Galerie des services</a></li>
-                <li><a href="#produits" onClick={() => onFeature("caisse")}>Caisse hors ligne</a></li>
+                <li><a href="#produits" aria-haspopup="dialog" onClick={(event) => onFeature("caisse", event)}>Caisse hors ligne</a></li>
                 <li><a href="#service">Écran cuisine (KDS)</a></li>
-                <li><a href="#produits" onClick={() => onFeature("commande-en-ligne")}>Commandes en ligne</a></li>
+                <li><a href="#produits" aria-haspopup="dialog" onClick={(event) => onFeature("commande-en-ligne", event)}>Commandes en ligne</a></li>
                 <li><a href="#inventaire">Gestion de l’inventaire</a></li>
               </ul>
             </div>
@@ -79,7 +79,6 @@ export function SiteFooter({
                 <li>{loginButton}</li>
                 <li><a href="#assistance">Assistance 24/7</a></li>
               <li><a href="#temoignages">Témoignages</a></li>
-                <li><a href="#tarifs">Tarifs</a></li>
               </ul>
             </div>
           </nav>

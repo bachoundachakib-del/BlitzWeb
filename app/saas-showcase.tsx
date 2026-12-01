@@ -15,7 +15,7 @@ import {
 import { useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { BlitzMark } from "./brand";
 import { useShowcaseProgress } from "./motion";
-import { formatDA, type FeatureId } from "./offerings";
+import { formatDA, type FeatureId, type OpenFeature } from "./offerings";
 
 const steps = [
   {
@@ -138,7 +138,7 @@ function SaasPreview({ step }: { step: StepId }) {
   }
 }
 
-export function SaasShowcase({ children, onFeature }: { children: ReactNode; onFeature: (id: FeatureId) => void }) {
+export function SaasShowcase({ children, onFeature }: { children: ReactNode; onFeature: OpenFeature }) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -173,7 +173,7 @@ export function SaasShowcase({ children, onFeature }: { children: ReactNode; onF
     <section className="saas-showcase" id="saas" aria-labelledby="saas-title" tabIndex={-1}>
       <div className="container saas-overview">
         <div className="saas-heading" data-scroll-reveal>
-          <BlitzMark className="saas-heading-mark" />
+          <span className="saas-heading-mark" aria-hidden="true"><BlitzMark /></span>
           <h2 id="saas-title">Le SaaS pensé pour les restaurants en Algérie.</h2>
           <p>Vos commandes, vos avis et vos chiffres pour développer votre restaurant et le gérer où que vous soyez.</p>
         </div>
@@ -224,7 +224,7 @@ export function SaasShowcase({ children, onFeature }: { children: ReactNode; onF
               ))}
             </ol>
             <p className="saas-step-description">{step.description}</p>
-            <a className="text-link" href={step.href} onClick={feature ? () => onFeature(feature) : undefined}>Voir le module</a>
+            <a className="text-link" href={step.href} aria-haspopup={feature ? "dialog" : undefined} onClick={feature ? (event) => onFeature(feature, event) : undefined}>Voir le module</a>
           </div>
         </div>
       </div>
@@ -233,7 +233,7 @@ export function SaasShowcase({ children, onFeature }: { children: ReactNode; onF
   );
 }
 
-export function TestimonialsSection({ onFeature }: { onFeature: (id: FeatureId) => void }) {
+export function TestimonialsSection({ onFeature }: { onFeature: OpenFeature }) {
   return (
     <section className="container testimonials-section" id="temoignages" aria-labelledby="testimonials-title" tabIndex={-1}>
       <div className="testimonials-panel" data-scroll-reveal>
@@ -243,7 +243,7 @@ export function TestimonialsSection({ onFeature }: { onFeature: (id: FeatureId) 
         </div>
         <div className="testimonials-action">
           <MessageSquareQuote size={29} strokeWidth={1.6} aria-hidden="true" />
-          <a className="text-link" href="#produits" onClick={() => onFeature("avis-qr")}>Découvrir les avis clients par QR code</a>
+          <a className="text-link" href="#produits" aria-haspopup="dialog" onClick={(event) => onFeature("avis-qr", event)}>Découvrir les avis clients par QR code</a>
         </div>
       </div>
     </section>

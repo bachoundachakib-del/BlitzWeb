@@ -33,9 +33,6 @@ export function useLandingMotion(mainRef: RefObject<HTMLElement | null>) {
 
       const groups = [
         [".concept-select", ".concept-select button"],
-        [".section-heading", ".section-heading > *"],
-        [".product-grid", ".product-grid > *"],
-        [".pricing-panel", ".pricing-panel"],
         ...Array.from(main.querySelectorAll("[data-scroll-reveal]"), (group) => [
           group,
           Array.from(group.children).filter((child) => child.getAttribute("aria-hidden") !== "true"),

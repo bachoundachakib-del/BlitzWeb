@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import {
-  ArrowRight,
   ChevronDown,
   Menu,
   Play,
@@ -10,7 +9,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BlitzMark, BlitzOutline, Brand } from "./brand";
 import { ConceptsSection } from "./concepts-section";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
@@ -26,30 +25,14 @@ import {
   demoViews,
   features,
   productSectionLinks,
-  type CategoryId,
   type ConceptId,
   type FeatureId,
+  type OpenFeature,
 } from "./offerings";
 
 type Feature = (typeof features)[number];
 type NavMenu = "restaurants" | "produits";
 type DemoView = (typeof demoViews)[number]["id"];
-
-const featureImages: Record<FeatureId, string> = {
-  caisse: "/images/cartes/caisse.webp",
-  "commande-en-ligne": "/images/cartes/enligne.webp",
-  "click-collect": "/images/service-au-comptoir.webp",
-  livraison: "/images/blitz-livraison.webp",
-  "commande-qr": "/images/cartes/qr.webp",
-  tables: "/images/activites/restaurant.webp",
-  kds: "/images/blitz-cuisine.webp",
-  stocks: "/images/blitz-inventaire.webp",
-  "suivi-caisse": "/images/blitz-pilotage.webp",
-  "avis-qr": "/images/blitz-avis.webp",
-  optimisation: "/images/cartes/optimisation.webp",
-  fidelite: "/images/blitz-fidelite.webp",
-  analytics: "/images/cartes/analytics.webp",
-};
 
 const loginUrl = process.env.NEXT_PUBLIC_BLITZPOS_LOGIN_URL;
 
@@ -96,7 +79,7 @@ function SiteHeader({
   onLogin,
 }: {
   onConcept: (id: ConceptId) => void;
-  onFeature: (id: FeatureId) => void;
+  onFeature: OpenFeature;
   onDemo: () => void;
   onLogin: () => void;
 }) {
@@ -242,7 +225,14 @@ function SiteHeader({
                   <div className="mega-column" key={id}>
                     <strong>{name}</strong>
                     {features.filter((feature) => feature.category === id).map((feature) => (
-                      <a key={feature.id} href="#produits" onClick={() => { onFeature(feature.id); closeNavigation(); }}>
+                      <a key={feature.id} href="#produits" aria-haspopup="dialog" onClick={(event) => {
+                        onFeature(feature.id, event);
+                        if (event.defaultPrevented) {
+                          const trigger = mobileOpen ? mobileTrigger.current : menuTriggers.current.produits;
+                          trigger?.focus({ preventScroll: true });
+                          closeNavigation();
+                        }
+                      }}>
                         {feature.name}
                       </a>
                     ))}
@@ -254,7 +244,6 @@ function SiteHeader({
               </div>
             </div>
           </div>
-          <a className="nav-link" href="#tarifs" onClick={closeNavigation}>Tarifs</a>
           <div className="mobile-demo">
             <DemoButton
               onClick={() => {
@@ -318,68 +307,32 @@ function FeaturePreview({ feature }: { feature: Feature }) {
   );
 }
 
-function Products({ selected, onFeature }: { selected: FeatureId; onFeature: (id: FeatureId) => void }) {
-  const [hovered, setHovered] = useState<FeatureId | null>(null);
-  const [focused, setFocused] = useState<FeatureId | null>(null);
-  const feature = getFeature(selected);
-  const categoryFeatures = features.filter(({ category }) => category === feature.category);
-  const previewId = hovered ?? focused;
-  const preview = categoryFeatures.find(({ id }) => id === previewId) ?? feature;
+function FeatureDialog({ feature, onClose }: { feature: Feature | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
 
-  function selectCategory(id: CategoryId) {
-    setHovered(null);
-    setFocused(null);
-    const first = features.find(({ category }) => category === id);
-    if (first) onFeature(first.id);
-  }
+  useLayoutEffect(() => {
+    if (feature) openDialog(ref.current);
+  }, [feature]);
 
   return (
-    <section className="container products-section" id="produits" aria-labelledby="products-title" tabIndex={-1}>
-      <div className="section-heading">
-        <h2 id="products-title">Le service, de bout en bout.</h2>
-        <p>Retrouvez les commandes, le suivi du service et vos chiffres au même endroit.</p>
-      </div>
-      <div className="category-select" role="group" aria-label="Catégories de produits">
-        {categories.map(({ id, name, icon: Icon }) => (
-          <button key={id} aria-pressed={feature.category === id} onClick={() => selectCategory(id)}>
-            <Icon size={19} strokeWidth={1.9} aria-hidden="true" /> {name}
-          </button>
-        ))}
-      </div>
-      <div className="product-grid">
-        <div className="feature-list" role="group" aria-label="Fonctionnalités" data-preview={previewId !== null}>
-          {categoryFeatures.map(({ id, name }) => (
-            <button
-              type="button"
-              className="feature-option"
-              key={id}
-              aria-pressed={selected === id}
-              aria-controls="product-visual"
-              data-preview={previewId === id}
-              onClick={() => onFeature(id)}
-              onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(id); }}
-              onPointerLeave={() => setHovered(null)}
-              onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setFocused(id); }}
-              onBlur={() => setFocused(null)}
-            >
-              <span>{name}</span>
-              <ArrowRight size={22} aria-hidden="true" />
-            </button>
-          ))}
+    <dialog
+      className="demo-dialog"
+      ref={ref}
+      aria-labelledby={feature ? "feature-title" : undefined}
+      onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
+      onClose={onClose}
+    >
+      {feature && (
+        <div className="demo-shell">
+          <div className="demo-heading">
+            <h2 id="feature-title">{feature.name}</h2>
+            <button type="button" className="icon-button demo-close" aria-label="Fermer la fiche produit" onClick={() => ref.current?.close()}><X size={23} /></button>
+          </div>
+          <p className="feature-description">{feature.description}</p>
+          <FeaturePreview feature={feature} />
         </div>
-        <div className="product-visual" id="product-visual">
-          {categoryFeatures.map(({ id, description, example }) => (
-            <figure className="product-frame" key={id} data-active={preview.id === id} aria-hidden={preview.id !== id}>
-              <Image src={featureImages[id]} alt="" fill sizes="(max-width: 760px) 90vw, 700px" />
-              <figcaption>
-                <h3>{example.label}</h3>
-                <p>{description}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
+      )}
+    </dialog>
   );
 }
 
@@ -480,7 +433,7 @@ function openDialog(dialog: HTMLDialogElement | null) {
 
 export function LandingPage() {
   const [concept, setConcept] = useState<ConceptId>("coffee-shop");
-  const [feature, setFeature] = useState<FeatureId>("caisse");
+  const [featureId, setFeatureId] = useState<FeatureId | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const loginRef = useRef<HTMLDialogElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -489,38 +442,34 @@ export function LandingPage() {
 
   const openDemo = () => openDialog(dialogRef.current);
   const openLogin = () => openDialog(loginRef.current);
+  const openFeature: OpenFeature = (id, event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    setFeatureId(id);
+  };
 
   return (
     <div id="accueil">
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} onLogin={openLogin} />
+      <SiteHeader onConcept={setConcept} onFeature={openFeature} onDemo={openDemo} onLogin={openLogin} />
       <main id="contenu" ref={mainRef}>
         <Hero onDemo={openDemo} />
-        <div className="product-suite">
-          <ServiceCards onFeature={setFeature} />
-          <Products selected={feature} onFeature={setFeature} />
-          <ServiceSection onFeature={setFeature} />
+        <div className="product-suite" id="produits">
+          <ServiceCards onFeature={openFeature} />
+          <ServiceSection onFeature={openFeature} />
           <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
-          <section className="container pricing-section" id="tarifs" aria-labelledby="pricing-title" tabIndex={-1}>
-            <div className="pricing-panel">
-              <div>
-                <h2 id="pricing-title">Votre établissement,<br /> vos besoins.</h2>
-                <p>Explorez les modules qui vous intéressent, de la caisse du comptoir au suivi de plusieurs restaurants.</p>
-                <DemoButton onClick={openDemo} />
-              </div>
-              <div className="pricing-motif" aria-hidden="true"><BlitzMark /></div>
-            </div>
-          </section>
         </div>
-        <SaasShowcase onFeature={setFeature}>
+        <SaasShowcase onFeature={openFeature}>
           <OperationsTabs demoButton={<DemoButton onClick={openDemo} />} />
           <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
         </SaasShowcase>
-        <ServiceStory onFeature={setFeature} />
-        <TestimonialsSection onFeature={setFeature} />
+        <ServiceStory onFeature={openFeature} />
+        <TestimonialsSection onFeature={openFeature} />
         <ConceptsSection selected={concept} onConcept={setConcept} />
       </main>
-      <SiteFooter onConcept={setConcept} onFeature={setFeature} demoButton={<DemoButton onClick={openDemo} />} loginButton={<LoginButton onOpen={openLogin} />} />
+      <SiteFooter onConcept={setConcept} onFeature={openFeature} demoButton={<DemoButton onClick={openDemo} />} loginButton={<LoginButton onOpen={openLogin} />} />
+      <FeatureDialog feature={featureId ? getFeature(featureId) : null} onClose={() => setFeatureId(null)} />
       <DemoDialog dialogRef={dialogRef} />
       {!loginUrl && <LoginDialog dialogRef={loginRef} />}
     </div>

@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { BlitzMark } from "./brand";
 import { useServiceScroll } from "./motion";
-import type { FeatureId } from "./offerings";
+import type { FeatureId, OpenFeature } from "./offerings";
 
 const slides: ReadonlyArray<{
   id: string;
@@ -51,6 +51,26 @@ const slides: ReadonlyArray<{
     alt: "Une commande en ligne affichée sur un téléphone près d’un sac à emporter.",
     href: "#produits",
     feature: "commande-en-ligne",
+  },
+  {
+    id: "apercu-commande-qr",
+    title: "Commande par QR code",
+    caption: "Vos clients scannent le QR code de leur table et commandent depuis leur téléphone.",
+    image: "/images/cartes/qr.webp",
+    alt: "Un menu de restaurant affiché sur un téléphone près du QR code de la table.",
+    objectPosition: "center 32%",
+    href: "#produits",
+    feature: "commande-qr",
+  },
+  {
+    id: "apercu-remote-order",
+    title: "Remote order",
+    caption: "Le serveur envoie la commande à la cuisine depuis une tablette fixée au mur de la salle.",
+    image: "/images/blitz-remote-order.webp",
+    alt: "Un serveur envoie la commande d’une table depuis une tablette fixée au mur.",
+    objectPosition: "76% 38%",
+    href: "#produits",
+    feature: "remote-order",
   },
   {
     id: "apercu-pilotage",
@@ -107,7 +127,7 @@ export function ServiceIntro({ demoButton }: { demoButton: ReactNode }) {
   );
 }
 
-export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void }) {
+export function ServiceStory({ onFeature }: { onFeature: OpenFeature }) {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -173,7 +193,7 @@ export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void
               </div>
             ))}
             <figcaption className="story-caption">
-              <a href={slide.href} onClick={feature ? () => onFeature(feature) : undefined}>
+              <a href={slide.href} aria-haspopup={feature ? "dialog" : undefined} onClick={feature ? (event) => onFeature(feature, event) : undefined}>
                 <BlitzMark />
                 <span>{slide.caption}</span>
               </a>

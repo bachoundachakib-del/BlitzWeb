@@ -18,11 +18,13 @@ import {
   ScanLine,
   ShieldCheck,
   ShoppingBag,
+  Tablet,
   Target,
   Truck,
   Utensils,
   Wallet,
 } from "lucide-react";
+import type { MouseEvent } from "react";
 
 const dinarAmount = new Intl.NumberFormat("fr-DZ");
 
@@ -191,6 +193,14 @@ export const features = [
     example: { label: "Commandes à table", rows: [["#091 · Table 03", "Nouvelle"], ["#087 · Table 07", "En cuisine"], ["#080 · Table 02", "Servie"]] },
   },
   {
+    id: "remote-order",
+    name: "Remote order",
+    category: "commandes",
+    icon: Tablet,
+    description: "Votre équipe saisit la commande d’une table sur la tablette murale de la salle, puis l’envoie en cuisine depuis le même écran.",
+    example: { label: "Commandes saisies en salle", rows: [["Table 06 · Commande saisie", "À envoyer"], ["Table 03 · Commande envoyée", "En cuisine"]] },
+  },
+  {
     id: "tables",
     name: "Gestion des tables",
     category: "operations",
@@ -264,4 +274,4 @@ export const demoViews = [
 
 export type FeatureId = (typeof features)[number]["id"];
 export type ConceptId = (typeof concepts)[number]["id"];
-export type CategoryId = (typeof categories)[number]["id"];
+export type OpenFeature = (id: FeatureId, event: MouseEvent<HTMLAnchorElement>) => void;

@@ -1,4 +1,4 @@
-import { Check, ChefHat, LayoutGrid, ShieldCheck, ShoppingBag, Target } from "lucide-react";
+import { Check, ChefHat, LayoutGrid, ShieldCheck, ShoppingBag, Target, TrendingUp } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useContentMotion } from "./motion";
 import type { OpenFeature } from "./offerings";
@@ -105,9 +105,10 @@ export function ServiceSection({ onFeature }: { onFeature: OpenFeature }) {
 }
 
 const salesSteps = [
-  { icon: ShoppingBag, label: "Commande reçue en ligne", description: "La commande du site arrive directement dans votre caisse." },
-  { icon: Check, label: "Achat confirmé en caisse", description: "Votre équipe valide la commande." },
-  { icon: Target, label: "Signal d’achat pour Meta Ads", description: "Facebook Ads et Instagram Ads peuvent utiliser l’achat confirmé pour ajuster la diffusion." },
+  { icon: ShoppingBag, label: "Commande en ligne", description: "BlitzPOS suit la commande depuis votre site jusqu’à la caisse." },
+  { icon: Check, label: "Achat confirmé en caisse", description: "Votre équipe valide la commande et BlitzPOS enregistre l’achat." },
+  { icon: Target, label: "Signal envoyé à Meta Ads", description: "Le module transmet la confirmation de l’achat à Meta." },
+  { icon: TrendingUp, label: "Diffusion optimisée pour les ventes", description: "Facebook et Instagram s’appuient sur ces signaux pour ajuster la diffusion de vos annonces." },
 ];
 
 export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
@@ -116,8 +117,8 @@ export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
       <div className="operations-row sales-panel" data-scroll-reveal>
         <div className="operations-copy sales-copy">
           <h2 id="sales-title">Donnez à vos campagnes un signal d’achat.</h2>
-          <p>Une zone géographique et des centres d’intérêt donnent un point de départ. Une commande confirmée vous indique qu’un client a réellement acheté.</p>
-          <p>BlitzPOS suit les commandes en ligne jusqu’à leur validation en caisse. Ces achats envoient un signal de conversion à Meta Ads pour aider vos campagnes Facebook et Instagram à toucher des personnes plus susceptibles de commander.</p>
+          <p>BlitzPOS suit vos commandes en ligne, de votre site jusqu’à leur validation en caisse. Lorsqu’une commande est confirmée, le module transmet un signal d’achat à Meta Ads.</p>
+          <p>Les algorithmes publicitaires de Facebook et Instagram utilisent ces achats réels pour diffuser vos annonces auprès de personnes plus susceptibles de commander. L’objectif est de générer plus de ventes avec votre budget publicitaire.</p>
           {demoButton}
         </div>
         <div className="product-preview sales-preview">

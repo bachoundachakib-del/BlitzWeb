@@ -736,15 +736,24 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 
 .support-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 14px 21px 16px 18px; background: var(--sand); box-shadow: var(--panel-shadow); }
 .support-photo img { object-fit: cover; object-position: center 38%; }
-.site-footer { overflow: hidden; }
-.footer-banner { position: relative; isolation: isolate; display: grid; min-height: clamp(420px, 38vw, 560px); align-items: center; overflow: hidden; border-radius: clamp(24px, 3.7vw, 50px) clamp(27px, 4.3vw, 58px) 0 0; color: var(--white); background: #a52d07; }
-.footer-banner-media { position: absolute; z-index: -1; inset: 0; }
+.site-footer {
+  overflow: hidden;
+  border-radius: clamp(24px, 3.7vw, 50px) clamp(27px, 4.3vw, 58px) 0 0;
+  background: linear-gradient(180deg, #8f2207, var(--brand-action) 73%, var(--brand));
+}
+.footer-banner { position: relative; isolation: isolate; display: grid; min-height: clamp(420px, 38vw, 560px); align-items: center; color: var(--white); }
+.footer-banner-media {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 96%);
+}
 .footer-banner-media img { object-fit: cover; object-position: center 54%; }
 .footer-banner-media::after {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, #8f2207e8, #9d2906c7 41%, #b838090c 76%), linear-gradient(0deg, #a52d07 1%, #a52d0700 30%);
+  background: linear-gradient(90deg, #8f2207e8, #9d2906c7 41%, #b838090c 76%);
 }
 .footer-banner-layout { padding-block: clamp(46px, 6vw, 82px); }
 .footer-banner-copy { width: min(615px, 63%); }
@@ -756,7 +765,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 .footer-banner-benefits svg { flex: none; }
 .footer-banner .button { border-color: var(--white); border-radius: 45px; }
 .footer-banner .button:focus-visible { outline-color: var(--white); }
-.footer-tail { position: relative; isolation: isolate; overflow: hidden; padding: clamp(22px, 4vw, 55px) 0 28px; background: linear-gradient(162deg, #a52d07, var(--brand-action) 46%, var(--brand) 100%); }
+.footer-tail { position: relative; isolation: isolate; padding: clamp(22px, 4vw, 55px) 0 28px; }
 .footer-panel { position: relative; z-index: 1; padding: clamp(23px, 4.45vw, 64px); border-radius: 34px 53px 40px 43px; background: var(--white); box-shadow: 0 24px 50px #84300837; }
 .footer-nav { display: grid; grid-template-columns: minmax(147px, 1.2fr) repeat(4, minmax(0, 1fr)); gap: clamp(13px, 2vw, 30px); }
 .footer-brand p { max-width: 18ch; margin-top: 6px; color: var(--muted); font-size: .875rem; }
@@ -776,7 +785,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 .footer-end .brand img { width: clamp(120px, 13vw, 184px); filter: brightness(0) invert(1); }
 .footer-end .brand:focus-visible { outline-color: var(--white); }
 .footer-motif { position: absolute; z-index: -1; width: clamp(215px, 35vw, 480px); color: var(--white); opacity: .09; }
-.footer-motif-top { top: 13px; left: -14%; transform: rotate(-20deg); }
+.footer-motif-top { top: clamp(-90px, -6vw, -50px); left: -14%; transform: rotate(-20deg); }
 .footer-motif-bottom { right: -13%; bottom: -32%; transform: rotate(15deg); }
 
 .demo-dialog {
@@ -895,7 +904,7 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .footer-banner-layout { padding-block: clamp(160px, 46vw, 260px) 33px; }
   .footer-banner-copy { width: 100%; }
   .footer-banner-media img { object-position: 72% 38%; }
-  .footer-banner-media::after { background: linear-gradient(0deg, #a52d07 0%, #8f2207ed 43%, #a92d0673 71%, transparent 100%); }
+  .footer-banner-media::after { background: linear-gradient(0deg, #8f2207f5, #8f2207ed 43%, #a92d0673 71%, transparent 100%); }
   .testimonials-panel { grid-template-columns: 1fr; gap: 8px; }
 }
 

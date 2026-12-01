@@ -115,8 +115,9 @@ export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
   return (
     <section className="container sales-section" id="module-ventes" aria-labelledby="sales-title" tabIndex={-1}>
       <div className="operations-row sales-panel" data-scroll-reveal>
+        <span className="sales-instagram" aria-hidden="true" />
         <div className="operations-copy sales-copy">
-          <h2 id="sales-title">Donnez à vos campagnes un signal d’achat.</h2>
+          <h2 id="sales-title">Ne sponsorisez plus au hasard</h2>
           <p>BlitzPOS suit vos commandes en ligne, de votre site jusqu’à leur validation en caisse. Lorsqu’une commande est confirmée, le module transmet un signal d’achat à Meta Ads.</p>
           <p>Les algorithmes publicitaires de Facebook et Instagram utilisent ces achats réels pour diffuser vos annonces auprès de personnes plus susceptibles de commander. L’objectif est de générer plus de ventes avec votre budget publicitaire.</p>
           {demoButton}

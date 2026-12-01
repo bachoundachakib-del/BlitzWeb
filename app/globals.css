@@ -717,10 +717,46 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 
 .sales-section { padding-bottom: clamp(46px, 6.2vw, 87px); }
 .sales-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(18px, 4vw, 58px);
   border-radius: 16px;
   color: var(--white);
-  background: var(--brand-action);
+  background: #c63800;
+}
+.sales-instagram {
+  --instagram-stroke: clamp(9px, 1.55vw, 20px);
+  position: absolute;
+  z-index: -1;
+  top: 29%;
+  left: 19%;
+  width: clamp(220px, 34vw, 435px);
+  aspect-ratio: 1;
+  border: var(--instagram-stroke) solid currentColor;
+  border-radius: 27%;
+  color: #ffffff19;
+  transform: rotate(-13deg);
+  pointer-events: none;
+}
+.sales-instagram::before, .sales-instagram::after {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+}
+.sales-instagram::before {
+  top: 50%;
+  left: 50%;
+  width: 53%;
+  border: var(--instagram-stroke) solid currentColor;
+  transform: translate(-50%, -50%);
+}
+.sales-instagram::after {
+  top: 12%;
+  right: 12%;
+  width: 10%;
+  background: currentColor;
 }
 .sales-copy > p { max-width: 48ch; color: inherit; }
 .sales-copy > p + p { margin-top: 11px; }
@@ -892,6 +928,7 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .service-card-affordance svg { width: 18px; height: 18px; }
   .category-select button { padding-inline: 8px; }
   .operations-row { grid-template-columns: 1fr; gap: 21px; }
+  .sales-instagram { top: 12%; right: -22px; left: auto; width: clamp(196px, 62vw, 278px); }
   .operations-tab-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
   .operations-tab-list button { min-height: 46px; gap: 5px; padding-inline: 1px; font-size: clamp(.82rem, 2.9vw, .98rem); }
   .service-features { grid-template-columns: 1fr; }

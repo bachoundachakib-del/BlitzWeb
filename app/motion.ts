@@ -37,7 +37,10 @@ export function useLandingMotion(mainRef: RefObject<HTMLElement | null>) {
         [".section-heading", ".section-heading > *"],
         [".product-grid", ".product-grid > *"],
         [".pricing-panel", ".pricing-panel"],
-        ...Array.from(main.querySelectorAll("[data-scroll-reveal]"), (group) => [group, group.children] as const),
+        ...Array.from(main.querySelectorAll("[data-scroll-reveal]"), (group) => [
+          group,
+          Array.from(group.children).filter((child) => child.getAttribute("aria-hidden") !== "true"),
+        ] as const),
       ] as const;
 
       for (const [trigger, targets] of groups) {
@@ -110,6 +113,46 @@ export function useDropdownMotion(panelRef: RefObject<HTMLDivElement | null>, op
       panel.style.removeProperty("display");
     }
   }, [open, panelRef]);
+}
+
+export function useServiceScroll(
+  listRef: RefObject<HTMLOListElement | null>,
+  visualRef: RefObject<HTMLElement | null>,
+  onActive: (index: number) => void,
+) {
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const visual = visualRef.current;
+    if (!list || !visual) return;
+
+    const rows = Array.from(list.children);
+    const compact = window.matchMedia("(max-width: 760px)");
+
+    function syncActive() {
+      if (!visual) return;
+      const height = window.innerHeight;
+      const focusLine = compact.matches
+        ? Math.min(height - 32, parseFloat(getComputedStyle(visual).top) + visual.offsetHeight + 62)
+        : Math.min(400, height * 0.43);
+
+      let active = 0;
+      for (const [index, row] of rows.entries()) {
+        if (row.getBoundingClientRect().top > focusLine) break;
+        active = index;
+      }
+      onActive(active);
+    }
+
+    const trigger = ScrollTrigger.create({
+      trigger: list,
+      start: "top bottom",
+      end: "bottom top",
+      onUpdate: syncActive,
+      onRefresh: syncActive,
+    });
+    syncActive();
+    return () => trigger.kill();
+  }, [listRef, visualRef, onActive]);
 }
 
 export function useContentMotion(

@@ -8,15 +8,15 @@ import {
   Play,
   ShoppingBag,
   Target,
-  Utensils,
   X,
-  Zap,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { BlitzMark, Brand } from "./brand";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
 import { OperationsSections } from "./operations-sections";
 import { PreviewHeader } from "./preview-header";
 import { SalesSection, ServiceSection } from "./service-sections";
+import { ServiceIntro, ServiceStory } from "./service-story";
 import {
   categories,
   concepts,
@@ -31,6 +31,8 @@ import {
 type Feature = (typeof features)[number];
 type NavMenu = "restaurants" | "produits";
 type DemoView = (typeof demoViews)[number]["id"];
+
+const loginUrl = process.env.NEXT_PUBLIC_BLITZPOS_LOGIN_URL;
 
 const demoActions = {
   caisse: [
@@ -54,15 +56,6 @@ function getFeature(id: FeatureId) {
   return features.find((feature) => feature.id === id) ?? features[0];
 }
 
-function Brand() {
-  return (
-    <a className="brand" href="#accueil" aria-label="BlitzPOS, accueil">
-      <span className="brand-mark"><Zap size={19} strokeWidth={2.7} fill="currentColor" aria-hidden="true" /></span>
-      <span>blitz<span className="brand-pos">pos</span><span className="brand-period">.</span></span>
-    </a>
-  );
-}
-
 function DemoButton({ onClick }: { onClick: () => void }) {
   return (
     <button className="button button-brand" onClick={onClick}>
@@ -72,14 +65,21 @@ function DemoButton({ onClick }: { onClick: () => void }) {
   );
 }
 
+function LoginButton({ onOpen }: { onOpen: () => void }) {
+  if (loginUrl) return <a className="button login-button" href={loginUrl}>Connexion</a>;
+  return <button className="button login-button" onClick={onOpen} aria-haspopup="dialog">Connexion</button>;
+}
+
 function SiteHeader({
   onConcept,
   onFeature,
   onDemo,
+  onLogin,
 }: {
   onConcept: (id: ConceptId) => void;
   onFeature: (id: FeatureId) => void;
   onDemo: () => void;
+  onLogin: () => void;
 }) {
   const [menu, setMenu] = useState<NavMenu | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -169,18 +169,29 @@ function SiteHeader({
               data-open={menu === "restaurants"}
               inert={menu !== "restaurants"}
             >
-              <div className="mega-intro">
-                <span className="mega-icon"><Utensils size={22} /></span>
-                <strong>BlitzPOS pour la restauration</strong>
-                <a href="#restaurants" onClick={closeNavigation}>Découvrir les types de restaurants</a>
-              </div>
-              <div className="mega-concepts">
-                {concepts.map(({ id, name, icon: Icon }) => (
-                  <a key={id} href="#restaurants" onClick={() => { onConcept(id); closeNavigation(); }}>
-                    <Icon size={18} aria-hidden="true" />
-                    {name}
-                  </a>
-                ))}
+              <div className="container mega-content mega-restaurants-content">
+                <div className="mega-intro">
+                  <BlitzMark className="mega-mark" />
+                  <strong>BlitzPOS pour la restauration</strong>
+                  <p>Une caisse pour le comptoir, la salle et les commandes en ligne.</p>
+                  <a href="#restaurants" onClick={closeNavigation}>Voir les types de restaurants</a>
+                </div>
+                <div className="mega-column">
+                  <strong>Types de restaurants</strong>
+                  <div className="mega-concepts">
+                    {concepts.map(({ id, name, icon: Icon }) => (
+                      <a key={id} href="#restaurants" onClick={() => { onConcept(id); closeNavigation(); }}>
+                        <Icon size={18} aria-hidden="true" /> {name}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div className="mega-column">
+                  <strong>Pendant le service</strong>
+                  <a href="#services" onClick={closeNavigation}>Caisse et commandes</a>
+                  <a href="#service" onClick={closeNavigation}>Écran cuisine et gestion des tables</a>
+                  <a href="#multi-etablissements" onClick={closeNavigation}>Pilotage des chaînes</a>
+                </div>
               </div>
             </div>
           </div>
@@ -201,19 +212,27 @@ function SiteHeader({
               data-open={menu === "produits"}
               inert={menu !== "produits"}
             >
-              {categories.map(({ id, name }) => (
-                <div className="mega-column" key={id}>
-                  <strong>{name}</strong>
-                  {features.filter((feature) => feature.category === id).map((feature) => (
-                    <a key={feature.id} href="#produits" onClick={() => { onFeature(feature.id); closeNavigation(); }}>
-                      {feature.name}
-                    </a>
-                  ))}
-                  {productSectionLinks.filter((link) => link.category === id).map((link) => (
-                    <a key={link.id} href={`#${link.id}`} onClick={closeNavigation}>{link.label}</a>
-                  ))}
+              <div className="container mega-content mega-products-content">
+                <div className="mega-intro">
+                  <BlitzMark className="mega-mark" />
+                  <strong>Les produits BlitzPOS</strong>
+                  <p>Suivez le parcours d’une commande, de la caisse à la cuisine.</p>
+                  <a href="#services" onClick={closeNavigation}>Parcourir les services</a>
                 </div>
-              ))}
+                {categories.map(({ id, name }) => (
+                  <div className="mega-column" key={id}>
+                    <strong>{name}</strong>
+                    {features.filter((feature) => feature.category === id).map((feature) => (
+                      <a key={feature.id} href="#produits" onClick={() => { onFeature(feature.id); closeNavigation(); }}>
+                        {feature.name}
+                      </a>
+                    ))}
+                    {productSectionLinks.filter((link) => link.category === id).map((link) => (
+                      <a key={link.id} href={`#${link.id}`} onClick={closeNavigation}>{link.label}</a>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           <a className="nav-link" href="#tarifs" onClick={closeNavigation}>Tarifs</a>
@@ -227,7 +246,10 @@ function SiteHeader({
             />
           </div>
         </nav>
-        <div className="header-demo"><DemoButton onClick={onDemo} /></div>
+        <div className="header-actions">
+          <LoginButton onOpen={onLogin} />
+          <div className="header-demo"><DemoButton onClick={onDemo} /></div>
+        </div>
       </div>
     </header>
   );
@@ -237,7 +259,7 @@ function Hero({ onDemo }: { onDemo: () => void }) {
   return (
     <section className="container hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow"><Zap size={16} fill="currentColor" aria-hidden="true" /> LA CAISSE DES RESTAURATEURS</p>
+        <p className="eyebrow hero-eyebrow"><BlitzMark /> LA CAISSE DES RESTAURATEURS</p>
         <h1 id="hero-title">La caisse qui<br /> tient <span className="hero-highlight">le rush.</span></h1>
         <p className="hero-description">
           Gardez le rythme en salle et en cuisine. BlitzPOS réunit les commandes sur place, à emporter et en ligne, jusqu’à l’encaissement.
@@ -450,29 +472,53 @@ function DemoDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElemen
   );
 }
 
+function LoginDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElement | null> }) {
+  return (
+    <dialog
+      className="demo-dialog login-dialog"
+      ref={dialogRef}
+      id="connexion"
+      aria-labelledby="login-title"
+      onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
+    >
+      <div className="demo-shell">
+        <div className="demo-heading">
+          <h2 id="login-title">Connexion à BlitzPOS</h2>
+          <button className="icon-button demo-close" aria-label="Fermer la connexion" onClick={() => dialogRef.current?.close()}><X size={23} /></button>
+        </div>
+        <p>Pour accéder à votre compte, utilisez le lien de connexion fourni par votre établissement.</p>
+      </div>
+    </dialog>
+  );
+}
+
+function openDialog(dialog: HTMLDialogElement | null) {
+  if (!dialog || dialog.open) return;
+
+  dialog.showModal();
+  animateDialogEntrance(dialog);
+}
+
 export function LandingPage() {
   const [concept, setConcept] = useState<ConceptId>("coffee-shop");
   const [feature, setFeature] = useState<FeatureId>("caisse");
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const loginRef = useRef<HTMLDialogElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
   useLandingMotion(mainRef);
 
-  function openDemo() {
-    const dialog = dialogRef.current;
-    if (!dialog || dialog.open) return;
-
-    dialog.showModal();
-    animateDialogEntrance(dialog);
-  }
+  const openDemo = () => openDialog(dialogRef.current);
 
   return (
     <div id="accueil">
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} />
+      <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} onLogin={() => openDialog(loginRef.current)} />
       <main id="contenu" ref={mainRef}>
         <Hero onDemo={openDemo} />
         <Concepts selected={concept} onConcept={setConcept} onFeature={setFeature} />
+        <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
+        <ServiceStory onFeature={setFeature} />
         <Products selected={feature} onFeature={setFeature} />
         <ServiceSection onFeature={setFeature} />
         <OperationsSections />
@@ -485,7 +531,7 @@ export function LandingPage() {
               <p>Explorez les modules qui vous intéressent, de la caisse du comptoir au suivi de plusieurs restaurants.</p>
               <DemoButton onClick={openDemo} />
             </div>
-            <div className="pricing-motif" aria-hidden="true"><Zap strokeWidth={1} fill="currentColor" /></div>
+            <div className="pricing-motif" aria-hidden="true"><BlitzMark /></div>
           </div>
         </section>
       </main>
@@ -501,6 +547,7 @@ export function LandingPage() {
         </div>
       </footer>
       <DemoDialog dialogRef={dialogRef} />
+      {!loginUrl && <LoginDialog dialogRef={loginRef} />}
     </div>
   );
 }

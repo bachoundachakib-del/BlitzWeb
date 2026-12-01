@@ -26,6 +26,7 @@ export function formatDA(amount: number) {
 }
 
 export const productSectionLinks = [
+  { category: "commandes", id: "offres", label: "Galerie des services" },
   { category: "operations", id: "service", label: "Écran cuisine par catégorie" },
   { category: "operations", id: "inventaire", label: "Inventaire au gramme près" },
   { category: "croissance", id: "module-ventes", label: "Module ventes et publicité" },
@@ -96,7 +97,7 @@ export const features = [
     name: "Caisse restaurant",
     category: "commandes",
     icon: Wallet,
-    description: "Gardez le rythme pendant le rush. La caisse réunit les ventes du comptoir, de la salle et du site et vous permet de suivre chaque commande jusqu’à l’encaissement.",
+    description: "La caisse réunit les ventes du comptoir, de la salle et du site. En cas de coupure Internet, vous pouvez continuer à saisir vos commandes en caisse en mode hors ligne.",
     example: { label: "Commandes en cours", rows: [["#084 · Smash burger et frites", "À emporter"], ["#085 · Deux cafés et un cookie", "Table 04"], ["#086 · Formule déjeuner", "En ligne"]] },
   },
   {

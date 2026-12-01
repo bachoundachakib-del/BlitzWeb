@@ -8,6 +8,7 @@ import {
   Play,
   ShoppingBag,
   Target,
+  WifiOff,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +16,7 @@ import { BlitzMark, Brand } from "./brand";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
 import { OperationsSections } from "./operations-sections";
 import { PreviewHeader } from "./preview-header";
+import { ServiceCards } from "./service-cards";
 import { SalesSection, ServiceSection } from "./service-sections";
 import { ServiceIntro, ServiceStory } from "./service-story";
 import {
@@ -264,9 +266,10 @@ function Hero({ onDemo }: { onDemo: () => void }) {
         <p className="hero-description">
           Gardez le rythme en salle et en cuisine. BlitzPOS réunit les commandes sur place, à emporter et en ligne, jusqu’à l’encaissement.
         </p>
+        <p className="hero-offline"><WifiOff size={19} aria-hidden="true" /> Votre caisse fonctionne même hors ligne.</p>
         <div className="hero-actions">
           <DemoButton onClick={onDemo} />
-          <a className="text-link" href="#produits">Explorer les produits</a>
+          <a className="text-link" href="#offres">Explorer les produits</a>
         </div>
       </div>
       <div className="hero-media">
@@ -518,6 +521,7 @@ export function LandingPage() {
         <Hero onDemo={openDemo} />
         <Concepts selected={concept} onConcept={setConcept} onFeature={setFeature} />
         <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
+        <ServiceCards onFeature={setFeature} />
         <ServiceStory onFeature={setFeature} />
         <Products selected={feature} onFeature={setFeature} />
         <ServiceSection onFeature={setFeature} />
@@ -540,7 +544,7 @@ export function LandingPage() {
           <Brand />
           <nav aria-label="Navigation de pied de page">
             <a href="#restaurants">Restaurants</a>
-            <a href="#produits">Produits</a>
+            <a href="#offres">Produits</a>
             <a href="#tarifs">Tarifs</a>
           </nav>
           <a className="back-top" href="#accueil">Haut de page</a>

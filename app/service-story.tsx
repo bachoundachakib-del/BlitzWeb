@@ -45,8 +45,8 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-pilotage",
     title: "Pilotage à distance",
-    description: "Suivez vos ventes, vos commandes et vos opérations de caisse en ligne.",
-    caption: "Retrouvez les chiffres de vos établissements où que vous soyez.",
+    description: "Consultez le chiffre d’affaires, les rapports de fin de journée et les stocks.",
+    caption: "Retrouvez les chiffres de vos établissements où que vous soyez dans le monde.",
     image: "/images/blitz-pilotage.webp",
     alt: "Un restaurateur consulte un tableau de bord sur son ordinateur.",
     href: "#pilotage",

@@ -1,4 +1,4 @@
-import { Building2, ChefHat, Check, Scale, ShoppingBag, Smartphone } from "lucide-react";
+import { Building2, ChefHat, Check, ClipboardList, Package, Scale, Smartphone } from "lucide-react";
 import { formatDA } from "./offerings";
 import { PreviewHeader } from "./preview-header";
 
@@ -54,10 +54,10 @@ export function OperationsSections() {
           <div className="operations-copy">
             <p className="eyebrow"><span className="eyebrow-mark" /> PILOTAGE EN LIGNE</p>
             <h2 id="remote-title">Gardez un œil sur votre restaurant, où que vous soyez.</h2>
-            <p>Depuis votre téléphone ou votre ordinateur, ouvrez votre tableau de bord BlitzPOS pour suivre le chiffre d’affaires, les commandes et les opérations de caisse en cours de service.</p>
+            <p>Où que vous soyez dans le monde, consultez votre chiffre d’affaires, vos commandes et vos opérations de caisse depuis le tableau de bord BlitzPOS, sur téléphone ou ordinateur.</p>
             <ul className="operations-points">
-              <li><Check size={18} aria-hidden="true" /> Consultez les chiffres du jour sans vous déplacer.</li>
-              <li><Check size={18} aria-hidden="true" /> Retrouvez les remises, annulations et remboursements.</li>
+              <li><Check size={18} aria-hidden="true" /> Retrouvez le rapport de fin de journée après la clôture.</li>
+              <li><Check size={18} aria-hidden="true" /> Consultez votre inventaire et les produits à réapprovisionner.</li>
             </ul>
           </div>
           <div className="operations-visual remote-visual">
@@ -74,7 +74,8 @@ export function OperationsSections() {
                 </dl>
                 <ul className="remote-states">
                   <li><ChefHat size={17} aria-hidden="true" /> En cuisine <strong>8</strong></li>
-                  <li><ShoppingBag size={17} aria-hidden="true" /> Prêtes à retirer <strong>5</strong></li>
+                  <li><ClipboardList size={17} aria-hidden="true" /> Rapport de fin de journée <strong>Veille</strong></li>
+                  <li><Package size={17} aria-hidden="true" /> Articles à réapprovisionner <strong>2</strong></li>
                 </ul>
               </div>
             </div>

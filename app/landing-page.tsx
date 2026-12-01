@@ -9,7 +9,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { BlitzMark, BlitzOutline, Brand } from "./brand";
 import { ConceptsSection } from "./concepts-section";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
@@ -21,13 +21,16 @@ import { ServiceIntro, ServiceStory } from "./service-story";
 import { SiteFooter } from "./site-footer";
 import {
   categories,
+  conceptHref,
   concepts,
   demoViews,
   features,
+  homeHref,
   productSectionLinks,
   type ConceptId,
   type FeatureId,
   type OpenFeature,
+  type SitePage,
 } from "./offerings";
 
 type Feature = (typeof features)[number];
@@ -73,11 +76,13 @@ function LoginButton({ onOpen }: { onOpen: () => void }) {
 }
 
 function SiteHeader({
+  page,
   onConcept,
   onFeature,
   onDemo,
   onLogin,
 }: {
+  page: SitePage;
   onConcept: (id: ConceptId) => void;
   onFeature: OpenFeature;
   onDemo: () => void;
@@ -133,7 +138,7 @@ function SiteHeader({
   return (
     <header className="site-header" ref={headerRef}>
       <div className="container header-inner">
-        <Brand />
+        <Brand href={page === "home" ? "#accueil" : "/"} />
         <button
           className="mobile-toggle icon-button"
           type="button"
@@ -176,13 +181,13 @@ function SiteHeader({
                   <BlitzMark className="mega-mark" />
                   <strong>BlitzPOS pour la restauration</strong>
                   <p>Une caisse pour le comptoir, la salle et les commandes en ligne.</p>
-                  <a href="#restaurants" onClick={closeNavigation}>Voir les types de restaurants</a>
+                  <a href={homeHref(page, "restaurants")} onClick={closeNavigation}>Voir les types de restaurants</a>
                 </div>
                 <div className="mega-column">
                   <strong>Types de restaurants</strong>
                   <div className="mega-concepts">
                     {concepts.map(({ id, name, icon: Icon }) => (
-                      <a key={id} href="#restaurants" onClick={() => { onConcept(id); closeNavigation(); }}>
+                      <a key={id} href={conceptHref(page, id)} onClick={() => { onConcept(id); closeNavigation(); }}>
                         <Icon size={18} aria-hidden="true" /> {name}
                       </a>
                     ))}
@@ -190,9 +195,9 @@ function SiteHeader({
                 </div>
                 <div className="mega-column">
                   <strong>Pendant le service</strong>
-                  <a href="#services" onClick={closeNavigation}>Caisse et commandes</a>
-                  <a href="#service" onClick={closeNavigation}>Écran cuisine et gestion des tables</a>
-                  <a href="#multi-etablissements" onClick={closeNavigation}>Pilotage des chaînes</a>
+                  <a href={homeHref(page, "services")} onClick={closeNavigation}>Caisse et commandes</a>
+                  <a href={homeHref(page, "service")} onClick={closeNavigation}>Écran cuisine et gestion des tables</a>
+                  <a href={homeHref(page, "multi-etablissements")} onClick={closeNavigation}>Pilotage des chaînes</a>
                 </div>
               </div>
             </div>
@@ -219,13 +224,13 @@ function SiteHeader({
                   <BlitzMark className="mega-mark" />
                   <strong>Les produits BlitzPOS</strong>
                   <p>Suivez le parcours d’une commande, de la caisse à la cuisine.</p>
-                  <a href="#services" onClick={closeNavigation}>Parcourir les services</a>
+                  <a href={homeHref(page, "services")} onClick={closeNavigation}>Parcourir les services</a>
                 </div>
                 {categories.map(({ id, name }) => (
                   <div className="mega-column" key={id}>
                     <strong>{name}</strong>
                     {features.filter((feature) => feature.category === id).map((feature) => (
-                      <a key={feature.id} href="#produits" aria-haspopup="dialog" onClick={(event) => {
+                      <a key={feature.id} href={homeHref(page, "produits")} aria-haspopup="dialog" onClick={(event) => {
                         onFeature(feature.id, event);
                         if (event.defaultPrevented) {
                           const trigger = mobileOpen ? mobileTrigger.current : menuTriggers.current.produits;
@@ -237,13 +242,15 @@ function SiteHeader({
                       </a>
                     ))}
                     {productSectionLinks.filter((link) => link.category === id).map((link) => (
-                      <a key={link.id} href={`#${link.id}`} onClick={closeNavigation}>{link.label}</a>
+                      <a key={link.id} href={homeHref(page, link.id)} onClick={closeNavigation}>{link.label}</a>
                     ))}
                   </div>
                 ))}
               </div>
             </div>
           </div>
+          <a className="nav-link" href="/tarifs/" aria-current={page === "tarifs" ? "page" : undefined}>Tarifs</a>
+          <a className="nav-link" href="/materiel/" aria-current={page === "materiel" ? "page" : undefined}>Matériel</a>
           <div className="mobile-demo">
             <DemoButton
               onClick={() => {
@@ -431,14 +438,28 @@ function openDialog(dialog: HTMLDialogElement | null) {
   animateDialogEntrance(dialog);
 }
 
-export function LandingPage() {
+type SiteFrameProps = {
+  page: SitePage;
+  mainRef?: RefObject<HTMLElement | null>;
+  children: (actions: {
+    openDemo: () => void;
+    openFeature: OpenFeature;
+    concept: ConceptId;
+    setConcept: (id: ConceptId) => void;
+  }) => ReactNode;
+};
+
+export function SiteFrame({ page, mainRef, children }: SiteFrameProps) {
   const [concept, setConcept] = useState<ConceptId>("coffee-shop");
   const [featureId, setFeatureId] = useState<FeatureId | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const loginRef = useRef<HTMLDialogElement>(null);
-  const mainRef = useRef<HTMLElement>(null);
-
-  useLandingMotion(mainRef);
+  useEffect(() => {
+    if (page !== "home") return;
+    const id = new URLSearchParams(window.location.search).get("concept");
+    const match = concepts.find((entry) => entry.id === id);
+    if (match) setConcept(match.id);
+  }, [page]);
 
   const openDemo = () => openDialog(dialogRef.current);
   const openLogin = () => openDialog(loginRef.current);
@@ -452,26 +473,41 @@ export function LandingPage() {
   return (
     <div id="accueil">
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <SiteHeader onConcept={setConcept} onFeature={openFeature} onDemo={openDemo} onLogin={openLogin} />
+      <SiteHeader page={page} onConcept={setConcept} onFeature={openFeature} onDemo={openDemo} onLogin={openLogin} />
       <main id="contenu" ref={mainRef}>
-        <Hero onDemo={openDemo} />
-        <div className="product-suite" id="produits">
-          <ServiceCards onFeature={openFeature} />
-          <ServiceSection onFeature={openFeature} />
-          <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
-        </div>
-        <SaasShowcase onFeature={openFeature}>
-          <OperationsTabs demoButton={<DemoButton onClick={openDemo} />} />
-          <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
-        </SaasShowcase>
-        <ServiceStory onFeature={openFeature} />
-        <TestimonialsSection onFeature={openFeature} />
-        <ConceptsSection selected={concept} onConcept={setConcept} />
+        {children({ openDemo, openFeature, concept, setConcept })}
       </main>
-      <SiteFooter onConcept={setConcept} onFeature={openFeature} demoButton={<DemoButton onClick={openDemo} />} loginButton={<LoginButton onOpen={openLogin} />} />
+      <SiteFooter page={page} onConcept={setConcept} onFeature={openFeature} demoButton={<DemoButton onClick={openDemo} />} loginButton={<LoginButton onOpen={openLogin} />} />
       <FeatureDialog feature={featureId ? getFeature(featureId) : null} onClose={() => setFeatureId(null)} />
       <DemoDialog dialogRef={dialogRef} />
       {!loginUrl && <LoginDialog dialogRef={loginRef} />}
     </div>
+  );
+}
+
+export function LandingPage() {
+  const mainRef = useRef<HTMLElement>(null);
+  useLandingMotion(mainRef);
+
+  return (
+    <SiteFrame page="home" mainRef={mainRef}>
+      {({ openDemo, openFeature, concept, setConcept }) => (
+        <>
+          <Hero onDemo={openDemo} />
+          <div className="product-suite" id="produits">
+            <ServiceCards onFeature={openFeature} />
+            <ServiceSection onFeature={openFeature} />
+            <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
+          </div>
+          <SaasShowcase onFeature={openFeature}>
+            <OperationsTabs demoButton={<DemoButton onClick={openDemo} />} />
+            <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
+          </SaasShowcase>
+          <ServiceStory onFeature={openFeature} />
+          <TestimonialsSection onFeature={openFeature} />
+          <ConceptsSection selected={concept} onConcept={setConcept} />
+        </>
+      )}
+    </SiteFrame>
   );
 }

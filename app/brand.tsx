@@ -2,9 +2,9 @@ import Image from "next/image";
 
 const topShape = "M591 227.1H847C895 227.1 931 258.1 931 298.1S900 368.1 854 367.1L662 361.1Q655 361.1 651 354.1L580 246.1Q573 234.1 583 229.1Q586 227.1 591 227.1Z";
 
-export function Brand() {
+export function Brand({ href = "#accueil" }: { href?: string }) {
   return (
-    <a className="brand" href="#accueil" aria-label="BlitzPOS, accueil">
+    <a className="brand" href={href} aria-label="BlitzPOS, accueil">
       <Image src="/brand/Blitz-rounded.svg" alt="" width={145} height={51} />
     </a>
   );

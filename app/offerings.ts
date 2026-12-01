@@ -275,3 +275,12 @@ export const demoViews = [
 export type FeatureId = (typeof features)[number]["id"];
 export type ConceptId = (typeof concepts)[number]["id"];
 export type OpenFeature = (id: FeatureId, event: MouseEvent<HTMLAnchorElement>) => void;
+export type SitePage = "home" | "tarifs" | "materiel";
+
+export function homeHref(page: SitePage, section: string) {
+  return page === "home" ? `#${section}` : `/#${section}`;
+}
+
+export function conceptHref(page: SitePage, id: ConceptId) {
+  return page === "home" ? "#restaurants" : `/?concept=${id}#restaurants`;
+}

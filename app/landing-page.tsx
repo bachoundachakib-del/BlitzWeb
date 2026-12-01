@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
 import {
   categories,
   concepts,
@@ -60,7 +61,7 @@ function Brand() {
 
 function DemoButton({ onClick, compact = false }: { onClick: () => void; compact?: boolean }) {
   return (
-    <button className={compact ? "button button-dark" : "button button-lime"} onClick={onClick}>
+    <button className={compact ? "button button-dark" : "button button-brand"} onClick={onClick}>
       <span className="play-icon"><Play size={12} fill="currentColor" aria-hidden="true" /></span>
       Voir la démo
     </button>
@@ -79,8 +80,15 @@ function SiteHeader({
   const [menu, setMenu] = useState<NavMenu | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const restaurantsMenuRef = useRef<HTMLDivElement>(null);
+  const productsMenuRef = useRef<HTMLDivElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const menuTriggers = useRef<Partial<Record<NavMenu, HTMLButtonElement | null>>>({});
+
+  useDropdownMotion(restaurantsMenuRef, menu === "restaurants");
+  useDropdownMotion(productsMenuRef, menu === "produits");
+  useContentMotion(navRef, mobileOpen, ".nav-link, .mobile-demo");
 
   function closeNavigation() {
     setMenu(null);
@@ -132,6 +140,7 @@ function SiteHeader({
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
         <nav
+          ref={navRef}
           className={mobileOpen ? "main-navigation is-open" : "main-navigation"}
           id="main-navigation"
           aria-label="Navigation principale"
@@ -149,7 +158,13 @@ function SiteHeader({
             >
               Restaurants <ChevronDown size={14} aria-hidden="true" />
             </button>
-            <div className="mega-menu" id="restaurants-menu" hidden={menu !== "restaurants"}>
+            <div
+              className="mega-menu"
+              id="restaurants-menu"
+              ref={restaurantsMenuRef}
+              data-open={menu === "restaurants"}
+              inert={menu !== "restaurants"}
+            >
               <div className="mega-intro">
                 <span className="mega-icon"><Utensils size={22} /></span>
                 <strong>BlitzPOS pour la restauration</strong>
@@ -175,7 +190,13 @@ function SiteHeader({
             >
               Produits <ChevronDown size={14} aria-hidden="true" />
             </button>
-            <div className="mega-menu mega-products" id="produits-menu" hidden={menu !== "produits"}>
+            <div
+              className="mega-menu mega-products"
+              id="produits-menu"
+              ref={productsMenuRef}
+              data-open={menu === "produits"}
+              inert={menu !== "produits"}
+            >
               {categories.map(({ id, name }) => (
                 <div className="mega-column" key={id}>
                   <strong>{name}</strong>
@@ -251,6 +272,9 @@ function Concepts({
 }) {
   const concept = concepts.find(({ id }) => id === selected) ?? concepts[0];
   const ConceptIcon = concept.icon;
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  useContentMotion(detailRef, selected, ".concept-symbol, .concept-copy, .concept-links");
 
   return (
     <section className="concept-section" id="restaurants" aria-labelledby="concepts-title" tabIndex={-1}>
@@ -264,7 +288,7 @@ function Concepts({
             </button>
           ))}
         </div>
-        <div className="concept-detail" aria-live="polite">
+        <div className="concept-detail" ref={detailRef} aria-live="polite">
           <div className="concept-symbol"><ConceptIcon size={39} strokeWidth={1.55} aria-hidden="true" /></div>
           <div className="concept-copy">
             <h3>{concept.title}</h3>
@@ -308,6 +332,9 @@ function FeaturePreview({ feature }: { feature: Feature }) {
 function Products({ selected, onFeature }: { selected: FeatureId; onFeature: (id: FeatureId) => void }) {
   const feature = getFeature(selected);
   const categoryFeatures = features.filter(({ category }) => category === feature.category);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useContentMotion(gridRef, selected, ".feature-description, .product-preview");
 
   function selectCategory(id: CategoryId) {
     const first = features.find(({ category }) => category === id);
@@ -328,7 +355,7 @@ function Products({ selected, onFeature }: { selected: FeatureId; onFeature: (id
           </button>
         ))}
       </div>
-      <div className="product-grid">
+      <div className="product-grid" ref={gridRef}>
         <div className="feature-list" role="group" aria-label="Fonctionnalités">
           {categoryFeatures.map(({ id, name, description, icon: Icon }) => (
             <button className="feature-option" key={id} aria-pressed={selected === id} onClick={() => onFeature(id)}>
@@ -355,6 +382,8 @@ function DemoDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElemen
   const statuses = ["À valider", "En cuisine", "Prête"];
   const feature = getFeature(view);
   const [actionLabel, nextView, nextStatus] = demoActions[view][orderStatus];
+
+  useContentMotion(dialogRef, `${view}-${orderStatus}`, ".demo-ticket, .product-preview, .demo-conversion");
 
   return (
     <dialog
@@ -422,13 +451,23 @@ export function LandingPage() {
   const [concept, setConcept] = useState<ConceptId>("coffee-shop");
   const [feature, setFeature] = useState<FeatureId>("caisse");
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const openDemo = () => dialogRef.current?.showModal();
+  const mainRef = useRef<HTMLElement>(null);
+
+  useLandingMotion(mainRef);
+
+  function openDemo() {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+
+    dialog.showModal();
+    animateDialogEntrance(dialog);
+  }
 
   return (
     <div id="accueil">
       <a className="skip-link" href="#contenu">Aller au contenu</a>
       <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} />
-      <main id="contenu">
+      <main id="contenu" ref={mainRef}>
         <Hero onDemo={openDemo} />
         <Concepts selected={concept} onConcept={setConcept} onFeature={setFeature} />
         <Products selected={feature} onFeature={setFeature} />

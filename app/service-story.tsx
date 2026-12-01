@@ -11,6 +11,7 @@ const slides: ReadonlyArray<{
   caption: string;
   image: string;
   alt: string;
+  objectPosition?: string;
   href: string;
   feature?: FeatureId;
 }> = [
@@ -20,6 +21,7 @@ const slides: ReadonlyArray<{
     caption: "Assistance technique à distance, 24 h/24 et 7 j/7.",
     image: "/images/blitz-support.webp",
     alt: "Un agent d’assistance BlitzPOS utilise un casque pendant un appel.",
+    objectPosition: "43% 30%",
     href: "#assistance",
   },
   {
@@ -28,6 +30,7 @@ const slides: ReadonlyArray<{
     caption: "Suivez vos stocks au gramme près, avant et après cuisson.",
     image: "/images/blitz-inventaire.webp",
     alt: "Une balance de cuisine mesure des ingrédients en préparation.",
+    objectPosition: "55% 25%",
     href: "#inventaire",
   },
   {
@@ -36,6 +39,7 @@ const slides: ReadonlyArray<{
     caption: "Préparez les retraits à l’heure choisie par vos clients.",
     image: "/images/service-au-comptoir.webp",
     alt: "Une restauratrice prépare un repas à retirer près de sa caisse tactile.",
+    objectPosition: "50% 34%",
     href: "#produits",
     feature: "click-collect",
   },
@@ -134,7 +138,7 @@ export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void
   }
 
   return (
-    <section className="service-story" id="services" aria-labelledby="story-title" tabIndex={-1}>
+    <section className="service-story" id="services" aria-labelledby="story-title">
       <div className="story-stage" ref={stageRef}>
         <div className="story-grid" onPointerLeave={() => setHovered(null)}>
           <div className="story-content">
@@ -163,9 +167,9 @@ export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void
             </div>
           </div>
           <figure className="story-visual">
-            {slides.map(({ id, image, alt }, index) => (
+            {slides.map(({ id, image, alt, objectPosition }, index) => (
               <div key={id} className="story-frame" data-active={shown === index} aria-hidden={shown !== index}>
-                <Image src={image} alt={alt} fill sizes="(max-width: 899px) 96vw, 42vw" />
+                <Image src={image} alt={alt} fill sizes="(max-width: 899px) 96vw, 42vw" style={{ objectPosition }} />
               </div>
             ))}
             <figcaption className="story-caption">

@@ -272,25 +272,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
   transition: background .19s ease, border-color .19s ease, color .19s ease;
 }
 .concept-select[data-preview="false"] button[aria-pressed="true"], .concept-select button[data-preview="true"] { border-color: var(--brand-action); color: var(--white); background: var(--brand-action); }
-.concept-detail {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(150px, 239px);
-  align-items: center;
-  gap: 26px;
-  min-height: 132px;
-  margin-top: clamp(22px, 4vw, 45px);
-  padding: 24px 26px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--paper);
-}
 .concept-mobile-photo { display: none; }
-.concept-symbol { display: grid; width: 70px; height: 70px; place-items: center; border: 1px solid var(--brand-line); border-radius: 14px; color: var(--brand-dark); background: var(--white); }
-.concept-copy h3 { margin-bottom: 4px; font-size: clamp(1.16rem, 2.05vw, 1.68rem); line-height: 1.2; }
-.concept-copy p { max-width: 610px; color: var(--muted); font-size: 1rem; }
-.concept-links { display: grid; justify-items: start; gap: 7px; padding-left: 23px; border-left: 1px solid var(--line); }
-.concept-links a { font-size: .875rem; font-weight: 780; text-decoration: underline; text-decoration-color: var(--brand-dark); text-underline-offset: 3px; }
-.concept-links a:hover { color: var(--brand-dark); }
 
 .service-intro { padding-top: clamp(42px, 6.4vw, 90px); }
 .service-intro-panel {
@@ -764,10 +746,8 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 899px) {
   .concept-photo-window { display: none; }
-  .concept-mobile-photo { position: relative; display: block; grid-column: 1 / -1; min-height: clamp(170px, 44vw, 270px); overflow: hidden; border-radius: 12px 19px 13px 16px; }
+  .concept-mobile-photo { position: relative; display: block; width: min(100%, 500px); min-height: clamp(170px, 44vw, 270px); margin: 18px auto 0; overflow: hidden; border-radius: 12px 19px 13px 16px; }
   .concept-mobile-photo img { object-fit: cover; object-position: center 42%; }
-  .concept-detail .concept-symbol { display: none; }
-  .concept-detail { grid-template-columns: minmax(0, 1fr) minmax(150px, 218px); }
   .story-grid { grid-template-columns: 1fr; border-radius: 20px 30px 22px 24px; }
   .story-content { padding: clamp(17px, 4vw, 34px); }
   .story-visual { min-height: clamp(228px, 59vw, 390px); border-radius: 18px 28px 22px 24px; }
@@ -806,10 +786,6 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .concepts-heading p { width: 100%; }
   .concept-select { gap: 6px; }
   .concept-select button { min-height: 43px; padding-inline: 12px; }
-  .concept-detail { grid-template-columns: 1fr; align-items: start; gap: 12px; padding: 17px; }
-  .concept-symbol { width: 51px; height: 51px; border-radius: 9px; }
-  .concept-symbol svg { width: 30px; height: 30px; }
-  .concept-links { display: flex; flex-wrap: wrap; gap: 7px 14px; padding: 9px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .service-intro-panel { grid-template-columns: 1fr; gap: 22px; border-radius: 21px 30px 23px 26px; }
   .service-intro-mark { right: -14%; bottom: -34%; width: 78%; }
   .service-intro-benefits { gap: 10px; }

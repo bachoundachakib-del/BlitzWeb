@@ -498,7 +498,7 @@ export function LandingPage() {
       <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} onLogin={openLogin} />
       <main id="contenu" ref={mainRef}>
         <Hero onDemo={openDemo} />
-        <ConceptsSection selected={concept} onConcept={setConcept} onFeature={setFeature} />
+        <ConceptsSection selected={concept} onConcept={setConcept} />
         <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
         <ServiceCards onFeature={setFeature} />
         <ServiceStory onFeature={setFeature} />

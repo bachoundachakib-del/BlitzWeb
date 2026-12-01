@@ -33,7 +33,6 @@ export function useLandingMotion(mainRef: RefObject<HTMLElement | null>) {
 
       const groups = [
         [".concept-select", ".concept-select button"],
-        [".concept-detail", ".concept-detail"],
         [".section-heading", ".section-heading > *"],
         [".product-grid", ".product-grid > *"],
         [".pricing-panel", ".pricing-panel"],

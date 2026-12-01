@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { useContentMotion } from "./motion";
-import { concepts, features, type ConceptId, type FeatureId } from "./offerings";
+import { concepts, type ConceptId } from "./offerings";
 
 const displayOrder: ConceptId[] = [
   "restaurant", "pizzeria", "fast-food", "sushi", "grillades", "gastronomie",
@@ -11,20 +11,19 @@ const displayOrder: ConceptId[] = [
 export function ConceptsSection({
   selected,
   onConcept,
-  onFeature,
 }: {
   selected: ConceptId;
   onConcept: (id: ConceptId) => void;
-  onFeature: (id: FeatureId) => void;
 }) {
   const [hovered, setHovered] = useState<ConceptId | null>(null);
   const [focused, setFocused] = useState<ConceptId | null>(null);
+  const [photoRequested, setPhotoRequested] = useState(false);
   const preview = hovered ?? focused;
-  const concept = concepts.find(({ id }) => id === selected) ?? concepts[0];
-  const ConceptIcon = concept.icon;
-  const detailRef = useRef<HTMLDivElement>(null);
+  const mobilePreview = preview ?? (photoRequested || selected !== concepts[0].id ? selected : null);
+  const mobilePhoto = concepts.find(({ id }) => id === mobilePreview)?.image;
+  const photoRef = useRef<HTMLDivElement>(null);
 
-  useContentMotion(detailRef, selected, ".concept-symbol, .concept-copy, .concept-links, .concept-mobile-photo");
+  useContentMotion(photoRef, mobilePhoto ?? false, "img");
 
   function clearPreview() {
     setHovered(null);
@@ -51,9 +50,11 @@ export function ConceptsSection({
               <button
                 key={id}
                 aria-pressed={selected === id}
-                aria-controls="concept-detail"
                 data-preview={preview === id}
-                onClick={() => onConcept(id)}
+                onClick={() => {
+                  setPhotoRequested(true);
+                  onConcept(id);
+                }}
                 onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(id); }}
                 onPointerLeave={() => setHovered(null)}
                 onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setFocused(id); }}
@@ -65,19 +66,11 @@ export function ConceptsSection({
             );
           })}
         </div>
-        <div className="concept-detail" id="concept-detail" ref={detailRef} aria-live="polite">
-          <div className="concept-symbol"><ConceptIcon size={39} strokeWidth={1.55} aria-hidden="true" /></div>
-          <div className="concept-mobile-photo" aria-hidden="true"><Image src={concept.image} alt="" fill sizes="(max-width: 760px) 90vw, 740px" /></div>
-          <div className="concept-copy">
-            <h3>{concept.title}</h3>
-            <p>{concept.description}</p>
+        {mobilePhoto && (
+          <div className="concept-mobile-photo" ref={photoRef} aria-hidden="true">
+            <Image src={mobilePhoto} alt="" fill sizes="(max-width: 550px) 90vw, 500px" />
           </div>
-          <div className="concept-links">
-            {concept.features.map((id) => (
-              <a key={id} href="#produits" onClick={() => onFeature(id)}>{features.find((feature) => feature.id === id)?.name}</a>
-            ))}
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

@@ -454,6 +454,55 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 .network-table tfoot th { border-radius: 0 0 0 6px; }
 .network-table tfoot td:last-child { border-radius: 0 0 6px 0; }
 
+.service-section { background: var(--sand); }
+.service-content { padding-block: clamp(45px, 6.5vw, 92px); }
+.service-row { padding-block: 0; }
+.kitchen-visual { background: #301f18; }
+.kitchen-tabs { margin-block: 15px 12px; gap: 5px; }
+.kitchen-tabs button { min-height: 39px; padding-inline: 9px; }
+.kitchen-board { display: grid; align-content: start; gap: 7px; }
+.kitchen-group { padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); }
+.kitchen-group h4 { margin: 0 0 4px; color: var(--brand-dark); font-size: .875rem; font-weight: 840; }
+.kitchen-group ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.kitchen-group li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; font-size: .875rem; line-height: 1.4; }
+.kitchen-group li span { color: var(--muted); }
+.service-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(22px, 3.3vw, 45px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--line);
+}
+.service-feature { padding: clamp(15px, 2.2vw, 26px); background: var(--paper); }
+.service-feature svg { color: var(--brand-dark); }
+.service-feature h3 { margin: 3px 0 5px; font-size: 1.16rem; font-weight: 810; }
+.service-feature h3 a { text-decoration: underline; text-decoration-color: var(--brand-dark); text-underline-offset: 4px; }
+.service-feature h3 a:hover { color: var(--brand-dark); }
+.service-feature p { color: var(--muted); }
+
+.sales-section { padding-bottom: clamp(46px, 6.2vw, 87px); }
+.sales-panel {
+  padding: clamp(18px, 4vw, 58px);
+  border-radius: 16px;
+  color: var(--white);
+  background: var(--brand-action);
+}
+.sales-copy .eyebrow-mark { background: currentColor; }
+.sales-copy > p:not(.eyebrow) { max-width: 48ch; color: inherit; }
+.sales-copy > p + p { margin-top: 11px; }
+.sales-copy .button { margin-top: 21px; border-color: var(--white); }
+.sales-copy .button:focus-visible { outline-color: var(--white); }
+.sales-preview { color: var(--ink); box-shadow: 0 15px 28px #30100633; }
+.sales-preview h3 { margin-top: 0; }
+.sales-steps { display: grid; margin: 13px 0 0; padding: 0; list-style: none; }
+.sales-steps li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 10px 0; }
+.sales-steps li + li { border-top: 1px solid var(--line); }
+.sales-steps li strong { display: block; font-size: .94rem; line-height: 1.4; }
+.sales-steps li p { margin-top: 2px; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+
 .pricing-section { padding-bottom: 86px; }
 .pricing-panel {
   position: relative;
@@ -571,6 +620,7 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .product-grid { grid-template-columns: 1fr; gap: 16px; }
   .product-stage { min-height: 0; padding-block: 21px; }
   .operations-row, .network-panel { grid-template-columns: 1fr; gap: 21px; }
+  .service-features { grid-template-columns: 1fr; }
   .operations-row-reverse .operations-copy, .operations-row-reverse .operations-visual { grid-area: auto; }
   .operations-copy h2 { max-width: 19ch; }
   .network-table :is(th, td) { padding-inline: 5px; }

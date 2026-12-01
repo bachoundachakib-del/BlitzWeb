@@ -25,8 +25,10 @@ export function formatDA(amount: number) {
   return `${dinarAmount.format(amount)}\u00a0DA`;
 }
 
-export const operationsLinks = [
+export const productSectionLinks = [
+  { category: "operations", id: "service", label: "Écran cuisine par catégorie" },
   { category: "operations", id: "inventaire", label: "Inventaire au gramme près" },
+  { category: "croissance", id: "module-ventes", label: "Module ventes et publicité" },
   { category: "croissance", id: "pilotage", label: "Pilotage à distance" },
   { category: "croissance", id: "multi-etablissements", label: "Suivi multi-établissements" },
 ] as const;
@@ -94,7 +96,7 @@ export const features = [
     name: "Caisse restaurant",
     category: "commandes",
     icon: Wallet,
-    description: "Réunissez les ventes du comptoir, de la salle et du site dans votre caisse pour suivre chaque commande jusqu’à l’encaissement.",
+    description: "Gardez le rythme pendant le rush. La caisse réunit les ventes du comptoir, de la salle et du site et vous permet de suivre chaque commande jusqu’à l’encaissement.",
     example: { label: "Commandes en cours", rows: [["#084 · Smash burger et frites", "À emporter"], ["#085 · Deux cafés et un cookie", "Table 04"], ["#086 · Formule déjeuner", "En ligne"]] },
   },
   {
@@ -110,7 +112,7 @@ export const features = [
     name: "Click & collect",
     category: "commandes",
     icon: ShoppingBag,
-    description: "Vos clients commandent en ligne et passent récupérer leur repas. Votre équipe suit les retraits depuis la caisse.",
+    description: "Vos clients commandent en ligne et récupèrent leur repas au comptoir. Votre équipe voit en caisse les heures de retrait et l’état de chaque commande.",
     example: { label: "Retraits au comptoir", rows: [["#084 · Retrait à 12 h 40", "En préparation"], ["#081 · Retrait à 12 h 30", "Prête"], ["#076 · Retrait à 12 h 15", "Retirée"]] },
   },
   {
@@ -134,7 +136,7 @@ export const features = [
     name: "Gestion des tables",
     category: "operations",
     icon: LayoutGrid,
-    description: "Suivez les tables occupées, les commandes en cours et les additions pour coordonner votre équipe en salle.",
+    description: "Repérez les tables libres ou occupées sur votre plan de salle. Suivez les plats à servir et les additions à encaisser pour coordonner votre équipe.",
     example: { label: "Plan de salle", rows: [["Table 03 · 2 couverts", "À servir"], ["Table 07 · 4 couverts", "Addition"], ["Table 09 · 2 couverts", "Disponible"]] },
   },
   {
@@ -142,8 +144,8 @@ export const features = [
     name: "Écran cuisine (KDS)",
     category: "operations",
     icon: ChefHat,
-    description: "Affichez les tickets de tous vos canaux sur un écran en cuisine et suivez la préparation à mesure que les plats avancent.",
-    example: { label: "Tickets cuisine", rows: [["#084 · Smash burger et frites", "À préparer"], ["#085 · Croque et salade", "En cours"], ["#081 · Deux menus déjeuner", "Prête"]] },
+    description: "Regroupez les commandes sur un écran cuisine, organisez les articles par catégorie et suivez leur préparation pendant le rush.",
+    example: { label: "Tickets cuisine", rows: [["#084 · Smash burger", "Grill"], ["#084 · Frites maison", "Accompagnements"], ["#085 · Citronnade", "Boissons"]] },
   },
   {
     id: "stocks",
@@ -158,7 +160,7 @@ export const features = [
     name: "Suivi et contrôle de caisse",
     category: "operations",
     icon: ShieldCheck,
-    description: "Identifiez qui a effectué une remise, une annulation ou un remboursement. L’historique vous aide à vérifier les écarts de caisse.",
+    description: "Identifiez qui a effectué une remise, une annulation ou un remboursement, et à quelle heure. Le journal de caisse vous aide à repérer les opérations inhabituelles et à vérifier les écarts.",
     example: { label: "Journal de caisse", rows: [["13 h 04 · Remise", "Camille"], ["12 h 51 · Annulation", "Nora"], ["12 h 18 · Remboursement", "Sami"]] },
   },
   {
@@ -174,7 +176,7 @@ export const features = [
     name: "Optimisation des campagnes",
     category: "croissance",
     icon: Target,
-    description: "Utilisez les commandes en ligne validées en caisse comme signaux de conversion pour aider vos campagnes sur les réseaux sociaux à trouver des clients qui achètent.",
+    description: "BlitzPOS suit vos commandes en ligne jusqu’à leur validation en caisse. Vos campagnes peuvent utiliser ces achats confirmés pour optimiser leur diffusion auprès de personnes plus susceptibles de commander.",
     example: { label: "Signaux de conversion", rows: [["Commande reçue via votre site", "Reçue"], ["Commande confirmée en caisse", "Validée"], ["Achat utilisable pour vos campagnes", "Conversion"]] },
   },
   {

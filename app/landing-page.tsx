@@ -15,12 +15,14 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
 import { OperationsSections } from "./operations-sections";
+import { PreviewHeader } from "./preview-header";
+import { SalesSection, ServiceSection } from "./service-sections";
 import {
   categories,
   concepts,
   demoViews,
   features,
-  operationsLinks,
+  productSectionLinks,
   type CategoryId,
   type ConceptId,
   type FeatureId,
@@ -207,7 +209,7 @@ function SiteHeader({
                       {feature.name}
                     </a>
                   ))}
-                  {operationsLinks.filter((link) => link.category === id).map((link) => (
+                  {productSectionLinks.filter((link) => link.category === id).map((link) => (
                     <a key={link.id} href={`#${link.id}`} onClick={closeNavigation}>{link.label}</a>
                   ))}
                 </div>
@@ -238,7 +240,7 @@ function Hero({ onDemo }: { onDemo: () => void }) {
         <p className="eyebrow hero-eyebrow"><Zap size={16} fill="currentColor" aria-hidden="true" /> LA CAISSE DES RESTAURATEURS</p>
         <h1 id="hero-title">La caisse qui<br /> tient <span className="hero-highlight">le rush.</span></h1>
         <p className="hero-description">
-          De la première commande au dernier encaissement, BlitzPOS relie votre caisse, votre cuisine et vos ventes en ligne.
+          Gardez le rythme en salle et en cuisine. BlitzPOS réunit les commandes sur place, à emporter et en ligne, jusqu’à l’encaissement.
         </p>
         <div className="hero-actions">
           <DemoButton onClick={onDemo} />
@@ -313,10 +315,7 @@ function FeaturePreview({ feature }: { feature: Feature }) {
   const Icon = feature.icon;
   return (
     <div className="product-preview">
-      <div className="preview-header">
-        <span className="preview-brand"><Zap size={15} fill="currentColor" aria-hidden="true" /> BlitzPOS</span>
-        <span>Données de démonstration</span>
-      </div>
+      <PreviewHeader label="BlitzPOS" />
       <div className="preview-content">
         <span className="feature-symbol"><Icon size={23} strokeWidth={1.8} aria-hidden="true" /></span>
         <h3>{feature.example.label}</h3>
@@ -475,7 +474,9 @@ export function LandingPage() {
         <Hero onDemo={openDemo} />
         <Concepts selected={concept} onConcept={setConcept} onFeature={setFeature} />
         <Products selected={feature} onFeature={setFeature} />
+        <ServiceSection onFeature={setFeature} />
         <OperationsSections />
+        <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
         <section className="container pricing-section" id="tarifs" aria-labelledby="pricing-title" tabIndex={-1}>
           <div className="pricing-panel">
             <div>

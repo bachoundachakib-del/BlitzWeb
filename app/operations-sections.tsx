@@ -1,5 +1,6 @@
-import { Building2, ChefHat, Check, Scale, ShoppingBag, Smartphone, Zap } from "lucide-react";
+import { Building2, ChefHat, Check, Scale, ShoppingBag, Smartphone } from "lucide-react";
 import { formatDA } from "./offerings";
+import { PreviewHeader } from "./preview-header";
 
 const locations = [
   { name: "Alger Centre", sales: 86400, potatoesKg: 18.6 },
@@ -11,15 +12,6 @@ const networkSales = locations.reduce((total, location) => total + location.sale
 const networkPotatoes = locations.reduce((total, location) => total + location.potatoesKg, 0);
 const kilos = new Intl.NumberFormat("fr-DZ", { style: "unit", unit: "kilogram" });
 
-function OperationsPreviewHeader({ label }: { label: string }) {
-  return (
-    <div className="preview-header">
-      <span className="preview-brand"><Zap size={15} fill="currentColor" aria-hidden="true" /> {label}</span>
-      <span>Données de démonstration</span>
-    </div>
-  );
-}
-
 export function OperationsSections() {
   return (
     <div className="operations-sections">
@@ -28,7 +20,7 @@ export function OperationsSections() {
           <div className="operations-copy">
             <p className="eyebrow"><span className="eyebrow-mark" /> GESTION DE L’INVENTAIRE</p>
             <h2 id="inventory-title">Vos stocks, au gramme près.</h2>
-            <p>Suivez vos ingrédients de la réception à l’assiette. BlitzPOS comptabilise les variations de poids à la cuisson et vous aide à repérer les écarts qui pèsent sur vos marges.</p>
+            <p>Maîtrisez vos pertes de la réception à l’assiette. BlitzPOS comptabilise les variations de poids à la cuisson pour vous aider à distinguer la perte de cuisson d’un écart de stock.</p>
             <ul className="operations-points">
               <li><Check size={18} aria-hidden="true" /> Comparez le stock théorique au stock réel.</li>
               <li><Check size={18} aria-hidden="true" /> Comptabilisez les quantités utilisées par recette.</li>
@@ -36,7 +28,7 @@ export function OperationsSections() {
           </div>
           <div className="operations-visual inventory-visual">
             <div className="product-preview">
-              <OperationsPreviewHeader label="Inventaire BlitzPOS" />
+              <PreviewHeader label="Inventaire BlitzPOS" />
               <div className="preview-content operations-preview">
                 <div className="operations-preview-title">
                   <span className="feature-symbol"><Scale size={21} aria-hidden="true" /></span>
@@ -70,7 +62,7 @@ export function OperationsSections() {
           </div>
           <div className="operations-visual remote-visual">
             <div className="product-preview">
-              <OperationsPreviewHeader label="Tableau de bord BlitzPOS" />
+              <PreviewHeader label="Tableau de bord BlitzPOS" />
               <div className="preview-content operations-preview">
                 <div className="operations-preview-title">
                   <span className="feature-symbol"><Smartphone size={21} aria-hidden="true" /></span>
@@ -98,7 +90,7 @@ export function OperationsSections() {
             <p>Comparez le chiffre d’affaires de chaque adresse et retrouvez le total de la chaîne. Suivez aussi les quantités utilisées pour chaque produit, par restaurant et pour l’ensemble de vos établissements.</p>
           </div>
           <div className="product-preview network-preview">
-            <OperationsPreviewHeader label="Chiffres de la chaîne" />
+            <PreviewHeader label="Chiffres de la chaîne" />
             <div className="network-table-wrap">
               <table className="network-table">
                 <caption>Aujourd’hui · Ventes et consommation de pommes de terre</caption>

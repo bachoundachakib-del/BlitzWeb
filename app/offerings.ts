@@ -19,6 +19,18 @@ import {
   Wallet,
 } from "lucide-react";
 
+const dinarAmount = new Intl.NumberFormat("fr-DZ");
+
+export function formatDA(amount: number) {
+  return `${dinarAmount.format(amount)}\u00a0DA`;
+}
+
+export const operationsLinks = [
+  { category: "operations", id: "inventaire", label: "Inventaire au gramme près" },
+  { category: "croissance", id: "pilotage", label: "Pilotage à distance" },
+  { category: "croissance", id: "multi-etablissements", label: "Suivi multi-établissements" },
+] as const;
+
 export const concepts = [
   {
     id: "coffee-shop",
@@ -41,7 +53,7 @@ export const concepts = [
     name: "Chaînes de restaurants",
     icon: Building2,
     title: "Gardez une vue d’ensemble sur vos restaurants.",
-    description: "Comparez l’activité de vos établissements, repérez les services les plus chargés et suivez les opérations de caisse.",
+    description: "Comparez le chiffre d’affaires par établissement et suivez la consommation des produits à l’échelle de toute votre chaîne.",
     features: ["analytics", "stocks", "suivi-caisse"],
   },
   {
@@ -138,7 +150,7 @@ export const features = [
     name: "Gestion des stocks",
     category: "operations",
     icon: Package,
-    description: "Suivez votre inventaire et repérez les ingrédients à réapprovisionner avant le prochain service.",
+    description: "Suivez vos ingrédients au gramme près, enregistrez les poids avant et après cuisson et repérez les écarts de stock.",
     example: { label: "Inventaire", rows: [["Pains briochés", "18 unités"], ["Café en grains", "6 kg"], ["Pommes de terre", "À réapprovisionner"]] },
   },
   {
@@ -171,7 +183,7 @@ export const features = [
     category: "croissance",
     icon: BarChart3,
     description: "Repérez vos services les plus chargés et comparez la marge de vos plats pour savoir lesquels vous rapportent le plus et lesquels vous coûtent de l’argent.",
-    example: { label: "Performance du menu", rows: [["Smash burger", "Marge + 6,20 €"], ["Citronnade maison", "Marge + 2,40 €"], ["Formule du midi", "Marge − 0,60 €"]] },
+    example: { label: "Performance du menu", rows: [["Smash burger", `Marge + ${formatDA(320)}`], ["Citronnade maison", `Marge + ${formatDA(180)}`], ["Formule du midi", `Marge − ${formatDA(70)}`]] },
   },
 ] as const;
 

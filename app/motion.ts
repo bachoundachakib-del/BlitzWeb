@@ -24,8 +24,8 @@ export function useLandingMotion(mainRef: RefObject<HTMLElement | null>) {
         .fromTo(".hero-photo", { opacity: 0.75, y: 18 }, {
           opacity: 1, y: 0, duration: 0.66, clearProps: "opacity,transform",
         }, 0.06)
-        .fromTo(".hero-highlight", { "--highlight-width": 0.3 }, {
-          "--highlight-width": 1, duration: 0.5, clearProps: "--highlight-width",
+        .fromTo(".hero-highlight", { scale: 0.97, y: 4 }, {
+          scale: 1, y: 0, duration: 0.5, clearProps: "transform",
         }, 0.24)
         .fromTo(".order-toast", { opacity: 0, y: 12, scale: 0.97 }, {
           opacity: 1, y: 0, scale: 1, duration: 0.46, clearProps: "opacity,transform",
@@ -37,6 +37,7 @@ export function useLandingMotion(mainRef: RefObject<HTMLElement | null>) {
         [".section-heading", ".section-heading > *"],
         [".product-grid", ".product-grid > *"],
         [".pricing-panel", ".pricing-panel"],
+        ...Array.from(main.querySelectorAll("[data-scroll-reveal]"), (group) => [group, group.children] as const),
       ] as const;
 
       for (const [trigger, targets] of groups) {

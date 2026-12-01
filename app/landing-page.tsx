@@ -14,11 +14,13 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
+import { OperationsSections } from "./operations-sections";
 import {
   categories,
   concepts,
   demoViews,
   features,
+  operationsLinks,
   type CategoryId,
   type ConceptId,
   type FeatureId,
@@ -59,9 +61,9 @@ function Brand() {
   );
 }
 
-function DemoButton({ onClick, compact = false }: { onClick: () => void; compact?: boolean }) {
+function DemoButton({ onClick }: { onClick: () => void }) {
   return (
-    <button className={compact ? "button button-dark" : "button button-brand"} onClick={onClick}>
+    <button className="button button-brand" onClick={onClick}>
       <span className="play-icon"><Play size={12} fill="currentColor" aria-hidden="true" /></span>
       Voir la démo
     </button>
@@ -205,6 +207,9 @@ function SiteHeader({
                       {feature.name}
                     </a>
                   ))}
+                  {operationsLinks.filter((link) => link.category === id).map((link) => (
+                    <a key={link.id} href={`#${link.id}`} onClick={closeNavigation}>{link.label}</a>
+                  ))}
                 </div>
               ))}
             </div>
@@ -217,11 +222,10 @@ function SiteHeader({
                 closeNavigation();
                 onDemo();
               }}
-              compact
             />
           </div>
         </nav>
-        <div className="header-demo"><DemoButton onClick={onDemo} compact /></div>
+        <div className="header-demo"><DemoButton onClick={onDemo} /></div>
       </div>
     </header>
   );
@@ -437,7 +441,7 @@ function DemoDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElemen
           </div>
         )}
         <div className="demo-actions">
-          <button className="button button-dark" onClick={() => { setOrderStatus(nextStatus); setView(nextView); }}>
+          <button className="button button-brand" onClick={() => { setOrderStatus(nextStatus); setView(nextView); }}>
             {actionLabel}
           </button>
           {view !== "analytics" && <p>Données de démonstration</p>}
@@ -471,6 +475,7 @@ export function LandingPage() {
         <Hero onDemo={openDemo} />
         <Concepts selected={concept} onConcept={setConcept} onFeature={setFeature} />
         <Products selected={feature} onFeature={setFeature} />
+        <OperationsSections />
         <section className="container pricing-section" id="tarifs" aria-labelledby="pricing-title" tabIndex={-1}>
           <div className="pricing-panel">
             <div>

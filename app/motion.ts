@@ -131,16 +131,23 @@ export function useServiceScroll(
     motion.add(`(min-width: 900px) and (min-height: 620px) and ${motionAllowed}`, () => {
       panel.dataset.pinned = "true";
       const last = count - 1;
+      let active = -1;
       let reveal: gsap.core.Tween | undefined;
       reveal = gsap.fromTo(list, { y: 0 }, {
         y: () => -(list.firstElementChild?.getBoundingClientRect().height ?? 0) * last,
         ease: "none",
-        onUpdate: () => { if (reveal) onActive(Math.round(reveal.progress() * last)); },
+        onUpdate: () => {
+          if (!reveal) return;
+          const index = Math.round(reveal.progress() * last);
+          if (index === active) return;
+          active = index;
+          onActive(index);
+        },
         scrollTrigger: {
           trigger: panel,
           start: () => {
             const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 70;
-            return `top ${header + 13}px`;
+            return `top ${header}px`;
           },
           end: () => `+=${last * Math.max(145, Math.min(window.innerHeight * 0.21, 215))}`,
           pin: true,
@@ -201,6 +208,51 @@ export function useContentMotion(
     });
     return () => motion.revert();
   }, [scopeRef, selection, selector]);
+}
+
+export function useShowcaseProgress(
+  panelRef: RefObject<HTMLDivElement | null>,
+  ringRef: RefObject<SVGCircleElement | null>,
+  active: number,
+  playing: boolean,
+  onComplete: () => void,
+) {
+  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const playingRef = useRef(playing);
+  const visibleRef = useRef(false);
+
+  useLayoutEffect(() => {
+    playingRef.current = playing;
+    tweenRef.current?.paused(!playing || !visibleRef.current);
+  }, [playing]);
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    const ring = ringRef.current;
+    if (!panel || !ring) return;
+
+    ScrollTrigger.refresh(true);
+    const motion = gsap.matchMedia();
+    motion.add(motionAllowed, () => {
+      visibleRef.current = false;
+      const tween = gsap.fromTo(ring, { strokeDashoffset: 100 }, {
+        strokeDashoffset: 0, duration: 6.5, ease: "none", paused: true, onComplete,
+      });
+      tweenRef.current = tween;
+      const observer = new IntersectionObserver(([entry]) => {
+        visibleRef.current = entry.intersectionRatio >= 0.35;
+        tween.paused(!playingRef.current || !visibleRef.current);
+      }, { threshold: 0.35 });
+      observer.observe(panel);
+
+      return () => {
+        observer.disconnect();
+        tweenRef.current = null;
+        visibleRef.current = false;
+      };
+    });
+    return () => motion.revert();
+  }, [active, onComplete, panelRef, ringRef]);
 }
 
 export function animateDialogEntrance(dialog: HTMLDialogElement) {

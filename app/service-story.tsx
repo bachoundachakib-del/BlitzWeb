@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
+import { useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { BlitzMark } from "./brand";
 import { useServiceScroll } from "./motion";
 import type { FeatureId } from "./offerings";
@@ -7,7 +8,6 @@ import type { FeatureId } from "./offerings";
 const slides: ReadonlyArray<{
   id: string;
   title: string;
-  description: string;
   caption: string;
   image: string;
   alt: string;
@@ -15,60 +15,63 @@ const slides: ReadonlyArray<{
   feature?: FeatureId;
 }> = [
   {
-    id: "apercu-hors-ligne",
-    title: "Mode hors ligne",
-    description: "Saisissez vos commandes en caisse même pendant une coupure Internet.",
-    caption: "Votre caisse reste utilisable même sans Internet.",
-    image: "/images/cartes/caisse.webp",
-    alt: "Une caisse tactile sur le comptoir d’un restaurant.",
-    href: "#produits",
-    feature: "caisse",
-  },
-  {
     id: "apercu-assistance",
-    title: "Assistance 24/7",
-    description: "Notre équipe peut intervenir à distance depuis BlitzPOS si vous êtes bloqué.",
-    caption: "Recevez une aide technique à distance, de jour comme de nuit.",
+    title: "Support à distance",
+    caption: "Notre équipe peut intervenir à distance sur BlitzPOS, 24 h/24 et 7 j/7.",
     image: "/images/blitz-support.webp",
     alt: "Un agent d’assistance BlitzPOS utilise un casque pendant un appel.",
     href: "#assistance",
   },
   {
-    id: "apercu-cuisine",
-    title: "Écran cuisine",
-    description: "Regroupez les tickets et filtrez les articles par catégorie pendant le rush.",
-    caption: "Du grill aux boissons, chaque cuisinier voit ce qu’il doit préparer.",
-    image: "/images/blitz-cuisine.webp",
-    alt: "Un cuisinier prépare une commande près de l’écran cuisine.",
-    href: "#service",
+    id: "apercu-inventaire",
+    title: "Gestion de l’inventaire",
+    caption: "Suivez vos stocks au gramme près, du poids cru au poids après cuisson.",
+    image: "/images/blitz-inventaire.webp",
+    alt: "Une balance de cuisine mesure des ingrédients en préparation.",
+    href: "#inventaire",
   },
   {
     id: "apercu-retraits",
     title: "Click & collect",
-    description: "Les commandes du site arrivent en caisse avec leur heure de retrait.",
-    caption: "Votre équipe prépare chaque retrait avant l’arrivée du client.",
+    caption: "Préparez chaque commande à emporter pour l’heure de retrait choisie par le client.",
     image: "/images/service-au-comptoir.webp",
     alt: "Une restauratrice prépare un repas à retirer près de sa caisse tactile.",
     href: "#produits",
     feature: "click-collect",
   },
   {
-    id: "apercu-inventaire",
-    title: "Inventaire au gramme près",
-    description: "Comparez vos quantités en stock, jusqu’au poids avant et après cuisson.",
-    caption: "Distinguez les écarts de stock de la perte de poids à la cuisson.",
-    image: "/images/blitz-inventaire.webp",
-    alt: "Une balance de cuisine mesure des ingrédients en préparation.",
-    href: "#inventaire",
+    id: "apercu-commande-en-ligne",
+    title: "Commande en ligne",
+    caption: "Recevez les commandes du site dans le même outil que vos commandes en salle.",
+    image: "/images/cartes/enligne.webp",
+    alt: "Une commande en ligne affichée sur un téléphone près d’un sac à emporter.",
+    href: "#produits",
+    feature: "commande-en-ligne",
   },
   {
     id: "apercu-pilotage",
-    title: "Pilotage à distance",
-    description: "Consultez le chiffre d’affaires, les rapports de fin de journée et les stocks.",
-    caption: "Retrouvez les chiffres de vos établissements où que vous soyez dans le monde.",
+    title: "Gestion à distance",
+    caption: "Consultez vos ventes, vos stocks et vos rapports de clôture où que vous soyez.",
     image: "/images/blitz-pilotage.webp",
     alt: "Un restaurateur consulte un tableau de bord sur son ordinateur.",
     href: "#pilotage",
+  },
+  {
+    id: "apercu-fidelite",
+    title: "Système de fidélité",
+    caption: "Suivez les visites de vos habitués et récompensez leur fidélité.",
+    image: "/images/blitz-fidelite.webp",
+    alt: "Un client présente sa carte de fidélité sur son téléphone au comptoir d’un café.",
+    href: "#produits",
+    feature: "fidelite",
+  },
+  {
+    id: "apercu-acquisition",
+    title: "Acquisition client",
+    caption: "Utilisez vos achats confirmés pour trouver de nouveaux clients sur Facebook Ads et Instagram Ads.",
+    image: "/images/cartes/optimisation.webp",
+    alt: "Une commande confirmée reliée aux logos Facebook et Instagram.",
+    href: "#module-ventes",
   },
 ];
 
@@ -102,12 +105,18 @@ export function ServiceIntro({ demoButton }: { demoButton: ReactNode }) {
 
 export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void }) {
   const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const slide = slides[active];
+  const shown = hovered ?? active;
+  const slide = slides[shown];
   const { feature } = slide;
-  const selectStep = useServiceScroll(panelRef, listRef, slides.length, setActive);
+  const syncActive = useCallback((index: number) => {
+    setHovered(null);
+    setActive(index);
+  }, []);
+  const selectStep = useServiceScroll(panelRef, listRef, slides.length, syncActive);
 
   function handleKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const last = slides.length - 1;
@@ -125,44 +134,44 @@ export function ServiceStory({ onFeature }: { onFeature: (id: FeatureId) => void
   }
 
   return (
-    <section className="container service-story" id="services" aria-labelledby="story-title" tabIndex={-1}>
-      <div className="story-grid" ref={panelRef}>
+    <section className="service-story" id="services" aria-labelledby="story-title" tabIndex={-1}>
+      <div className="story-grid" ref={panelRef} onPointerLeave={() => setHovered(null)}>
         <div className="story-content">
           <div className="story-heading">
             <h2 id="story-title">Pensé pour ce qui arrive en plein service.</h2>
-            <p>De la coupure Internet au ticket qui s’accumule, BlitzPOS vous aide à garder le service en mouvement.</p>
+            <p>De la première commande aux clients qui reviennent, retrouvez les outils qui vous accompagnent pendant le service.</p>
           </div>
           <div className="story-window">
             <ol className="story-list" ref={listRef} aria-label="Services à explorer">
               {slides.map(({ id, title }, index) => (
-                <li className="story-step" key={id} data-active={active === index}>
+                <li className="story-step" key={id} data-active={shown === index}>
                   <button
                     ref={(node) => { buttonRefs.current[index] = node; }}
                     type="button"
                     aria-pressed={active === index}
                     tabIndex={active === index ? 0 : -1}
                     onClick={() => selectStep(index)}
+                    onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(index); }}
                     onKeyDown={(event) => handleKey(event, index)}
                   >
-                    <span>{title}</span><BlitzMark />
+                    <span>{title}</span><ArrowRight aria-hidden="true" />
                   </button>
                 </li>
               ))}
             </ol>
           </div>
-          <div className="story-detail">
-            <p>{slide.description}</p>
-            <a href={slide.href} onClick={feature ? () => onFeature(feature) : undefined}>Voir le service</a>
-          </div>
         </div>
-        <div className="story-visual">
-          {slides.map(({ id, image, alt, caption }, index) => (
-            <figure key={id} className="story-frame" data-active={active === index} aria-hidden={active !== index}>
-              <Image src={image} alt={alt} fill sizes="(max-width: 899px) 92vw, 690px" />
-              <figcaption><BlitzMark /> <span>{caption}</span></figcaption>
-            </figure>
+        <figure className="story-visual">
+          {slides.map(({ id, image, alt }, index) => (
+            <div key={id} className="story-frame" data-active={shown === index} aria-hidden={shown !== index}>
+              <Image src={image} alt={alt} fill sizes="(max-width: 899px) 96vw, 53vw" />
+            </div>
           ))}
-        </div>
+          <figcaption className="story-caption">
+            <span>{slide.caption}</span>
+            <a href={slide.href} onClick={feature ? () => onFeature(feature) : undefined}>Voir le service</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

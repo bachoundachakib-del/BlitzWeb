@@ -108,7 +108,7 @@ export function ServiceSection({ onFeature }: { onFeature: (id: FeatureId) => vo
 const salesSteps = [
   { icon: ShoppingBag, label: "Commande reçue en ligne", description: "La commande du site arrive directement dans votre caisse." },
   { icon: Check, label: "Achat confirmé en caisse", description: "Votre équipe valide la commande." },
-  { icon: Target, label: "Signal d’achat pour vos campagnes", description: "La plateforme publicitaire peut utiliser l’achat confirmé pour ajuster la diffusion." },
+  { icon: Target, label: "Signal d’achat pour Meta Ads", description: "Facebook Ads et Instagram Ads peuvent utiliser l’achat confirmé pour ajuster la diffusion." },
 ];
 
 export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
@@ -119,7 +119,7 @@ export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
           <p className="eyebrow"><span className="eyebrow-mark" /> MODULE VENTES</p>
           <h2 id="sales-title">Donnez à vos campagnes un signal d’achat.</h2>
           <p>Une zone géographique et des centres d’intérêt donnent un point de départ. Une commande confirmée vous indique qu’un client a réellement acheté.</p>
-          <p>BlitzPOS suit les commandes en ligne jusqu’à leur validation en caisse. Ces achats alimentent les algorithmes publicitaires pour les aider à toucher des personnes plus susceptibles de commander chez vous.</p>
+          <p>BlitzPOS suit les commandes en ligne jusqu’à leur validation en caisse. Ces achats envoient un signal de conversion à Meta Ads pour aider vos campagnes Facebook et Instagram à toucher des personnes plus susceptibles de commander.</p>
           {demoButton}
         </div>
         <div className="product-preview sales-preview">

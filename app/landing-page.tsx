@@ -15,6 +15,7 @@ import { BlitzMark, BlitzOutline, Brand } from "./brand";
 import { ConceptsSection } from "./concepts-section";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
 import { OperationsSections } from "./operations-sections";
+import { SaasShowcase, TestimonialsSection } from "./saas-showcase";
 import { ServiceCards } from "./service-cards";
 import { SalesSection, ServiceSection } from "./service-sections";
 import { ServiceIntro, ServiceStory } from "./service-story";
@@ -46,6 +47,7 @@ const featureImages: Record<FeatureId, string> = {
   "suivi-caisse": "/images/blitz-pilotage.webp",
   "avis-qr": "/images/blitz-avis.webp",
   optimisation: "/images/cartes/optimisation.webp",
+  fidelite: "/images/blitz-fidelite.webp",
   analytics: "/images/cartes/analytics.webp",
 };
 
@@ -424,7 +426,7 @@ function DemoDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElemen
                 <br />
                 {orderStatus === 0
                   ? "Le signal d’achat sera disponible après validation de la commande web."
-                  : "L’achat validé est disponible comme signal de conversion pour vos campagnes."}
+                  : "L’achat validé sert de signal de conversion pour vos campagnes Facebook et Instagram."}
               </p>
             </div>
           </>
@@ -498,26 +500,31 @@ export function LandingPage() {
       <SiteHeader onConcept={setConcept} onFeature={setFeature} onDemo={openDemo} onLogin={openLogin} />
       <main id="contenu" ref={mainRef}>
         <Hero onDemo={openDemo} />
-        <ConceptsSection selected={concept} onConcept={setConcept} />
-        <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
-        <ServiceCards onFeature={setFeature} />
-        <ServiceStory onFeature={setFeature} />
-        <Products selected={feature} onFeature={setFeature} />
-        <ServiceSection onFeature={setFeature} />
-        <OperationsSections />
-        <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
-        <SupportSection demoButton={<DemoButton onClick={openDemo} />} />
-        <section className="container pricing-section" id="tarifs" aria-labelledby="pricing-title" tabIndex={-1}>
-          <div className="pricing-panel">
-            <div>
-              <p className="eyebrow"><span className="eyebrow-mark" /> TARIFS</p>
-              <h2 id="pricing-title">Votre établissement,<br /> vos besoins.</h2>
-              <p>Explorez les modules qui vous intéressent, de la caisse du comptoir au suivi de plusieurs restaurants.</p>
-              <DemoButton onClick={openDemo} />
+        <div className="product-suite">
+          <ServiceCards onFeature={setFeature} />
+          <Products selected={feature} onFeature={setFeature} />
+          <ServiceSection onFeature={setFeature} />
+          <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
+          <section className="container pricing-section" id="tarifs" aria-labelledby="pricing-title" tabIndex={-1}>
+            <div className="pricing-panel">
+              <div>
+                <p className="eyebrow"><span className="eyebrow-mark" /> TARIFS</p>
+                <h2 id="pricing-title">Votre établissement,<br /> vos besoins.</h2>
+                <p>Explorez les modules qui vous intéressent, de la caisse du comptoir au suivi de plusieurs restaurants.</p>
+                <DemoButton onClick={openDemo} />
+              </div>
+              <div className="pricing-motif" aria-hidden="true"><BlitzMark /></div>
             </div>
-            <div className="pricing-motif" aria-hidden="true"><BlitzMark /></div>
-          </div>
-        </section>
+          </section>
+        </div>
+        <SaasShowcase onFeature={setFeature}>
+          <OperationsSections />
+          <SalesSection demoButton={<DemoButton onClick={openDemo} />} />
+          <SupportSection demoButton={<DemoButton onClick={openDemo} />} />
+        </SaasShowcase>
+        <ServiceStory onFeature={setFeature} />
+        <TestimonialsSection onFeature={setFeature} />
+        <ConceptsSection selected={concept} onConcept={setConcept} />
       </main>
       <SiteFooter onConcept={setConcept} onFeature={setFeature} demoButton={<DemoButton onClick={openDemo} />} loginButton={<LoginButton onOpen={openLogin} />} />
       <DemoDialog dialogRef={dialogRef} />

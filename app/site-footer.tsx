@@ -92,6 +92,7 @@ export function SiteFooter({
                 <li><a href="#pilotage">Tableau de bord</a></li>
                 <li><a href="#multi-etablissements">Chaînes de restaurants</a></li>
                 <li><a href="#module-ventes">Optimisation des ventes</a></li>
+              <li><a href="#saas">Technologie BlitzPOS</a></li>
               </ul>
             </div>
             <div>
@@ -99,6 +100,7 @@ export function SiteFooter({
               <ul>
                 <li>{loginButton}</li>
                 <li><a href="#assistance">Assistance 24/7</a></li>
+              <li><a href="#temoignages">Témoignages</a></li>
                 <li><a href="#tarifs">Tarifs</a></li>
               </ul>
             </div>

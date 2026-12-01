@@ -48,7 +48,7 @@ const cards: readonly ServiceCard[] = [
   {
     image: "optimisation",
     title: "Optimisation des ventes",
-    description: "Utilisez les achats confirmés pour orienter vos campagnes.",
+    description: "Utilisez vos achats confirmés dans Facebook Ads et Instagram Ads.",
     href: "#module-ventes",
   },
   {

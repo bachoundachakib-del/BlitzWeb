@@ -370,23 +370,86 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
   .service-card-affordance { opacity: 1; transform: none; }
 }
 
-.service-story { padding-top: clamp(47px, 7vw, 100px); }
+.product-suite > .service-intro { padding-bottom: clamp(36px, 5vw, 72px); }
+.product-suite > .pricing-section { padding-bottom: clamp(40px, 6vw, 80px); }
+
+.saas-showcase { background: var(--white); }
+.saas-overview { padding-block: clamp(48px, 7vw, 100px) clamp(50px, 7vw, 96px); }
+.saas-heading { display: grid; justify-items: center; gap: 13px; margin-bottom: clamp(32px, 5vw, 66px); text-align: center; }
+.saas-heading-mark { width: 36px; height: 29px; color: var(--brand); }
+.saas-heading h2 { max-width: 25ch; font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.08; text-wrap: balance; }
+.saas-heading p { max-width: 62ch; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.18rem); }
+.saas-deck { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: clamp(23px, 4.6vw, 70px); }
+.saas-dashboard { min-width: 0; border: 1px solid var(--brand-line); border-radius: 18px 26px 23px 20px; background: var(--white); box-shadow: var(--panel-shadow); }
+.saas-tabs-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.saas-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.saas-tabs button { display: flex; align-items: center; gap: 6px; min-height: 39px; padding: 6px 11px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: .875rem; font-weight: 670; }
+.saas-tabs button[aria-selected="true"] { color: var(--brand-dark); background: #fff2e9; }
+.saas-tabs button:hover { color: var(--brand-dark); }
+.saas-tabs svg { flex: none; }
+.saas-player { width: 39px; height: 39px; border-radius: 50%; color: var(--brand-dark); }
+.saas-dashboard-panel { min-height: clamp(290px, 29vw, 375px); }
+.saas-preview-content { padding: clamp(15px, 2.6vw, 34px); }
+.saas-preview-content h3 { margin-bottom: 16px; font-size: clamp(1.38rem, 2.2vw, 2rem); line-height: 1.15; }
+.saas-ads-preview { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(126px, .92fr); align-items: center; gap: 15px; }
+.saas-ads-photo { position: relative; align-self: stretch; min-height: 260px; overflow: hidden; border-radius: 12px 17px 12px 14px; background: var(--sand); }
+.saas-ads-photo img { object-fit: cover; object-position: center 43%; }
+.saas-flow, .saas-status { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.saas-flow li, .saas-status li { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; color: var(--muted); line-height: 1.38; }
+.saas-flow svg, .saas-status svg { flex: none; color: var(--brand-dark); }
+.saas-platforms { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 15px; }
+.saas-platforms span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 20px; font-size: .81rem; font-weight: 700; }
+.saas-platforms span::before { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #0866ff; content: ""; }
+.saas-platforms span:last-child::before { background: #c13584; }
+.saas-review-preview { display: grid; grid-template-columns: minmax(96px, .7fr) minmax(0, 1.3fr); align-items: center; gap: 15px; }
+.saas-ticket { display: grid; justify-items: center; align-content: center; gap: 6px; padding: 13px 8px; border: 1px dashed var(--brand-line); border-radius: 8px; color: var(--brand-dark); background: var(--paper); text-align: center; }
+.saas-ticket small { color: var(--muted); line-height: 1.35; }
+.saas-review-questions strong { display: block; line-height: 1.35; }
+.saas-review-questions ul { display: grid; gap: 6px; margin: 9px 0 0; padding-left: 17px; color: var(--muted); font-size: .92rem; }
+.saas-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.saas-metrics div { padding: 10px 12px; border-radius: 10px; background: var(--sand); }
+.saas-metrics dt { color: var(--muted); font-size: .875rem; line-height: 1.3; }
+.saas-metrics dd { margin: 3px 0 0; font-size: clamp(1.13rem, 2vw, 1.68rem); font-weight: 730; }
+.saas-status li { border-bottom: 1px solid var(--line); font-size: .92rem; }
+.saas-status strong { margin-left: auto; color: var(--ink); white-space: nowrap; }
+.saas-steps { min-width: 0; }
+.saas-steps h3 { margin-bottom: 17px; font-size: clamp(1.82rem, 3.4vw, 3.04rem); font-weight: 550; line-height: 1.08; }
+.saas-steps ol { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.saas-steps button { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 47px; padding: 3px 0; border: 0; background: transparent; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.32rem); font-weight: 610; line-height: 1.2; text-align: left; }
+.saas-steps button:hover, .saas-steps button[aria-pressed="true"] { color: var(--ink); }
+.saas-step-number { position: relative; display: grid; width: 43px; height: 43px; flex: none; place-items: center; color: var(--brand-dark); font-size: .94rem; font-weight: 760; }
+.saas-step-number > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+.saas-step-number circle { fill: none; stroke: var(--brand-line); stroke-width: 1.45; }
+.saas-step-number circle.saas-progress { stroke: var(--brand-action); stroke-width: 2.6; stroke-linecap: round; }
+.saas-step-description { min-height: 54px; margin-top: 12px; color: var(--muted); }
+.saas-steps .text-link { color: var(--brand-dark); }
+
+.testimonials-section { padding-block: clamp(50px, 7vw, 96px); }
+.testimonials-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: clamp(23px, 4vw, 52px); border-radius: 22px 34px 26px 25px; background: var(--white); box-shadow: var(--panel-shadow); }
+.testimonials-panel h2 { margin: 9px 0 6px; font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.08; }
+.testimonials-panel p:last-child { color: var(--muted); }
+.testimonials-action { display: flex; align-items: center; gap: 10px; color: var(--brand-dark); }
+.testimonials-action svg { flex: none; }
+
+.service-story { padding-top: clamp(38px, 5vw, 73px); }
 .story-grid {
   display: grid;
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   align-items: stretch;
-  border-radius: 28px 40px 36px 32px;
-  background: var(--white);
+  width: 100%;
+  border-radius: clamp(20px, 3.25vw, 48px);
+  background: var(--paper);
   box-shadow: 0 16px 46px #4a261219;
 }
-.story-content { min-width: 0; padding: clamp(23px, 2.7vw, 40px); }
+.story-content { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(24px, 4.5vw, 66px); }
 .story-heading { margin-bottom: 15px; }
 .story-heading h2 { max-width: 23ch; font-size: clamp(2.08rem, 3.45vw, 3.15rem); text-wrap: balance; }
 .story-heading p { max-width: 51ch; margin-top: 10px; color: var(--muted); font-size: 1rem; }
 .story-visual {
   position: relative;
   min-width: 0;
-  min-height: 452px;
+  min-height: 490px;
+  margin: clamp(8px, 1.22vw, 18px) clamp(9px, 1.22vw, 18px) clamp(8px, 1.22vw, 18px) 0;
   overflow: hidden;
   border-radius: 30px 40px 36px 26px;
   background: var(--sand);
@@ -400,38 +463,39 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 }
 .story-frame[data-active="true"] { opacity: 1; }
 .story-frame img { object-fit: cover; object-position: center 51%; }
-.story-frame figcaption {
+.story-caption {
   position: absolute;
   inset: auto 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
   padding: 34px clamp(13px, 2.4vw, 30px) clamp(13px, 2vw, 22px);
   background: linear-gradient(transparent, #190d08d9 65%);
   color: var(--white);
   font-size: clamp(.875rem, 1.37vw, 1.13rem);
-  font-weight: 790;
+  font-weight: 650;
   line-height: 1.35;
+  text-align: center;
 }
-.story-frame figcaption svg { width: 20px; height: 17px; flex: none; }
+.story-caption a { font-size: .87rem; text-decoration: underline; text-underline-offset: 3px; }
+.story-caption a:focus-visible { outline-color: var(--white); }
 .story-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .story-step button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 50px; background: var(--white); font-size: .94rem; font-weight: 650; line-height: 1.15; }
-.story-step button svg { display: none; width: 25px; height: 20px; flex: none; }
+.story-step button svg { display: none; width: 27px; height: 27px; flex: none; padding: 5px; border: 1px solid currentColor; border-radius: 50%; }
 .story-step[data-active="true"] button { border-color: var(--brand-action); color: var(--white); background: var(--brand-action); }
 .story-step button:focus-visible { outline-offset: -3px; }
 .story-step[data-active="true"] button:focus-visible { outline-color: var(--white); }
-.story-grid[data-pinned="true"] { --story-row: clamp(55px, 5vw, 63px); min-height: 462px; }
-.story-grid[data-pinned="true"] .story-window { height: calc(var(--story-row) * 3); overflow: clip; mask-image: linear-gradient(transparent, #000 23%, #000 74%, transparent); }
-.story-grid[data-pinned="true"] .story-list { display: block; padding-block: var(--story-row); }
+.story-grid[data-pinned="true"] { --story-row: clamp(40px, 6.65svh, 69px); min-height: calc(100svh - var(--header-height)); }
+.story-grid[data-pinned="true"] .story-content { padding-block: clamp(18px, 3.65svh, 48px); }
+.story-grid[data-pinned="true"] .story-visual { min-height: 0; }
+.story-grid[data-pinned="true"] .story-window { height: calc(var(--story-row) * 5); overflow: clip; mask-image: linear-gradient(transparent, #000 16%, #000 74%, transparent); }
+.story-grid[data-pinned="true"] .story-list { display: block; padding-block: var(--story-row) calc(var(--story-row) * 3); }
 .story-grid[data-pinned="true"] .story-step { height: var(--story-row); }
 .story-grid[data-pinned="true"] .story-step button { height: 100%; padding-inline: 0 10px; border: 0; border-radius: 10px; color: #70645c; background: transparent; font-size: clamp(1.6rem, 3vw, 2.62rem); font-weight: 520; letter-spacing: -.028em; text-align: left; }
 .story-grid[data-pinned="true"] .story-step[data-active="true"] button { color: var(--ink); font-weight: 610; }
 .story-grid[data-pinned="true"] .story-step button:hover { color: var(--brand-dark); }
 .story-grid[data-pinned="true"] .story-step[data-active="true"] button svg { display: block; color: var(--brand); }
 .story-grid[data-pinned="true"] .story-step button:focus-visible { outline-color: var(--brand-dark); }
-.story-detail { display: grid; min-height: 57px; align-content: start; gap: 4px; margin-top: 12px; color: var(--muted); font-size: .94rem; }
-.story-detail a { justify-self: start; color: var(--brand-dark); font-weight: 790; text-decoration: underline; text-underline-offset: 3px; }
 
 .products-section { padding-block: 94px 100px; }
 .section-heading { margin-bottom: 32px; }
@@ -748,9 +812,10 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .concept-photo-window { display: none; }
   .concept-mobile-photo { position: relative; display: block; width: min(100%, 500px); min-height: clamp(170px, 44vw, 270px); margin: 18px auto 0; overflow: hidden; border-radius: 12px 19px 13px 16px; }
   .concept-mobile-photo img { object-fit: cover; object-position: center 42%; }
-  .story-grid { grid-template-columns: 1fr; border-radius: 20px 30px 22px 24px; }
-  .story-content { padding: clamp(17px, 4vw, 34px); }
-  .story-visual { min-height: clamp(228px, 59vw, 390px); border-radius: 18px 28px 22px 24px; }
+  .saas-deck { grid-template-columns: 1fr; }
+  .story-grid { grid-template-columns: 1fr; min-height: calc(100svh - var(--header-height)); }
+  .story-content { padding: clamp(17px, 4vw, 34px) clamp(17px, 4vw, 34px) 24px; }
+  .story-visual { min-height: clamp(245px, 64vw, 440px); margin: 0 10px 10px; border-radius: 18px 28px 22px 24px; }
 }
 
 @media (max-width: 760px) {
@@ -816,6 +881,16 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .footer-banner-copy { width: 100%; }
   .footer-banner-media img { object-position: 72% 38%; }
   .footer-banner-media::after { background: linear-gradient(0deg, #a52d07 0%, #8f2207ed 43%, #a92d0673 71%, transparent 100%); }
+  .testimonials-panel { grid-template-columns: 1fr; gap: 8px; }
+}
+
+@media (max-width: 520px) {
+  .saas-tabs-row { padding: 7px; }
+  .saas-tabs button { padding-inline: 7px; }
+  .saas-tabs svg { display: none; }
+  .saas-ads-preview { grid-template-columns: 1fr; }
+  .saas-ads-photo { min-height: 170px; }
+  .saas-ads-photo img { object-position: center 44%; }
 }
 
 @media (max-width: 365px) {
@@ -834,4 +909,6 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .service-card-link:is(:hover, :focus-visible), .service-card-link:is(:hover, :focus-visible) img { transform: none; }
+  .saas-player { display: none; }
+  .saas-step-number circle.saas-progress { stroke-dashoffset: 0; }
 }

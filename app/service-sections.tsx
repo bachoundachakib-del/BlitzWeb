@@ -85,7 +85,6 @@ export function ServiceSection({ onFeature }: { onFeature: (id: FeatureId) => vo
       <div className="container service-content">
         <div className="operations-row service-row" data-scroll-reveal>
           <div className="operations-copy">
-            <p className="eyebrow"><span className="eyebrow-mark" /> LA CAISSE ET L’ÉCRAN CUISINE</p>
             <h2 id="service-title">En cuisine, gardez le fil du rush.</h2>
             <p>Les tickets du comptoir, des tables et du site arrivent sur l’écran cuisine (KDS). Organisez les articles par catégorie, du grill aux boissons, pour que chaque cuisinier voie d’un coup d’œil ce qu’il doit préparer.</p>
           </div>
@@ -116,7 +115,6 @@ export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
     <section className="container sales-section" id="module-ventes" aria-labelledby="sales-title" tabIndex={-1}>
       <div className="operations-row sales-panel" data-scroll-reveal>
         <div className="operations-copy sales-copy">
-          <p className="eyebrow"><span className="eyebrow-mark" /> MODULE VENTES</p>
           <h2 id="sales-title">Donnez à vos campagnes un signal d’achat.</h2>
           <p>Une zone géographique et des centres d’intérêt donnent un point de départ. Une commande confirmée vous indique qu’un client a réellement acheté.</p>
           <p>BlitzPOS suit les commandes en ligne jusqu’à leur validation en caisse. Ces achats envoient un signal de conversion à Meta Ads pour aider vos campagnes Facebook et Instagram à toucher des personnes plus susceptibles de commander.</p>

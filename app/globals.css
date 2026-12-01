@@ -177,7 +177,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 }
 .hero-layout { position: relative; z-index: 2; display: grid; min-height: inherit; align-items: center; padding-block: clamp(52px, 7vw, 94px); }
 .hero-copy { width: min(760px, 70%); }
-.eyebrow { display: flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 680; line-height: 1.45; letter-spacing: .087em; }
 .hero h1 {
   font-size: clamp(3.05rem, 5.4vw, 5.03rem);
   font-weight: 590;
@@ -313,8 +312,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 
 .service-catalog { padding-top: clamp(47px, 7vw, 100px); }
 .catalog-heading { margin-bottom: clamp(21px, 3vw, 38px); }
-.catalog-heading h2 { max-width: 18ch; margin-top: 9px; text-wrap: balance; }
-.catalog-heading svg { width: 17px; height: 14px; color: var(--brand-dark); }
+.catalog-heading h2 { max-width: 18ch; text-wrap: balance; }
 .service-card-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.55vw, 24px); padding: 0; margin: 0; list-style: none; }
 .service-card-link {
   position: relative;
@@ -427,7 +425,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 
 .testimonials-section { padding-block: clamp(50px, 7vw, 96px); }
 .testimonials-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: clamp(23px, 4vw, 52px); border-radius: 22px 34px 26px 25px; background: var(--white); box-shadow: var(--panel-shadow); }
-.testimonials-panel h2 { margin: 9px 0 6px; font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.08; }
+.testimonials-panel h2 { margin-bottom: 6px; font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.08; }
 .testimonials-panel p:last-child { color: var(--muted); }
 .testimonials-action { display: flex; align-items: center; gap: 10px; color: var(--brand-dark); }
 .testimonials-action svg { flex: none; }
@@ -541,13 +539,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 
 .products-section { padding-block: 94px 100px; }
 .section-heading { margin-bottom: 32px; }
-.eyebrow-mark { width: 14px; height: 10px; flex: none; background: var(--brand); mask: url("/brand/blitz-sweep.svg") center / 100% 100% no-repeat; }
 .section-heading h2, .pricing-panel h2 {
-  margin-block: 10px 12px;
+  margin-bottom: 12px;
   font-size: clamp(2.62rem, 5.4vw, 4.55rem);
   line-height: 1.07;
 }
-.section-heading > p:last-child { color: var(--muted); font-weight: 580; font-size: 1.1rem; }
+.section-heading > p { color: var(--muted); font-weight: 580; font-size: 1.1rem; }
 .category-select { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-bottom: 21px; }
 .category-select button {
   display: flex;
@@ -621,11 +618,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 .operations-row-reverse .operations-visual { grid-area: 1 / 1; }
 .operations-copy h2 {
   max-width: 15ch;
-  margin-block: 12px 15px;
+  margin-bottom: 15px;
   font-size: clamp(2.3rem, 4.35vw, 3.8rem);
   line-height: 1.07;
 }
-.operations-copy > p:not(.eyebrow) { max-width: 54ch; color: var(--muted); font-size: 1.06rem; }
+.operations-copy > p { max-width: 54ch; color: var(--muted); font-size: 1.06rem; }
 .operations-points { display: grid; gap: 8px; margin: 21px 0 0; padding: 0; list-style: none; }
 .operations-points li { display: flex; align-items: flex-start; gap: 8px; font-weight: 740; line-height: 1.5; }
 .operations-points svg { flex: none; margin-top: 3px; color: var(--brand-dark); }
@@ -708,8 +705,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
   color: var(--white);
   background: var(--brand-action);
 }
-.sales-copy .eyebrow-mark { background: currentColor; }
-.sales-copy > p:not(.eyebrow) { max-width: 48ch; color: inherit; }
+.sales-copy > p { max-width: 48ch; color: inherit; }
 .sales-copy > p + p { margin-top: 11px; }
 .sales-copy .button { margin-top: 21px; border-color: var(--white); }
 .sales-copy .button:focus-visible { outline-color: var(--white); }
@@ -723,7 +719,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 
 .support-section { padding-bottom: clamp(46px, 6.2vw, 87px); }
 .support-panel { padding: clamp(24px, 4vw, 53px); border-radius: 22px 35px 29px 23px; background: var(--white); box-shadow: var(--panel-shadow); }
-.support-panel .eyebrow svg { width: 16px; height: 14px; color: var(--brand-dark); }
 .support-panel .button { margin-top: 21px; }
 .support-photo { position: relative; min-height: clamp(230px, 32vw, 410px); overflow: hidden; border-radius: 18px 27px 20px 22px; background: var(--sand); }
 .support-photo img { object-fit: cover; object-position: center 45%; }
@@ -742,7 +737,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
   box-shadow: var(--panel-shadow);
 }
 .pricing-panel h2 { font-size: clamp(2.45rem, 4.8vw, 4.1rem); }
-.pricing-panel p:not(.eyebrow) { max-width: 510px; color: var(--muted); font-size: 1.06rem; }
+.pricing-panel p { max-width: 510px; color: var(--muted); font-size: 1.06rem; }
 .pricing-panel .button { margin-top: 23px; }
 .pricing-motif {
   position: absolute;
@@ -915,7 +910,7 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .network-table tbody svg { display: none; }
   .pricing-section { padding-bottom: 50px; }
   .pricing-panel { min-height: 314px; }
-  .pricing-panel p:not(.eyebrow) { max-width: 350px; }
+  .pricing-panel p { max-width: 350px; }
   .pricing-motif { right: -60px; top: auto; bottom: -91px; opacity: .35; transform: rotate(-12deg); }
   .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 13px; }
   .footer-panel { border-radius: 22px 31px 26px 28px; }

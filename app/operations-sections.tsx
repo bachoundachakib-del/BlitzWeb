@@ -17,7 +17,6 @@ export function OperationsSections() {
       <section className="operations-band" id="inventaire" aria-labelledby="inventory-title" tabIndex={-1}>
         <div className="container operations-row" data-scroll-reveal>
           <div className="operations-copy">
-            <p className="eyebrow"><span className="eyebrow-mark" /> GESTION DE L’INVENTAIRE</p>
             <h2 id="inventory-title">Vos stocks, au gramme près.</h2>
             <p>Maîtrisez vos pertes de la réception à l’assiette. BlitzPOS comptabilise les variations de poids à la cuisson pour vous aider à distinguer la perte de cuisson d’un écart de stock.</p>
             <ul className="operations-points">
@@ -50,7 +49,6 @@ export function OperationsSections() {
       <section className="operations-band remote-band" id="pilotage" aria-labelledby="remote-title" tabIndex={-1}>
         <div className="container operations-row operations-row-reverse" data-scroll-reveal>
           <div className="operations-copy">
-            <p className="eyebrow"><span className="eyebrow-mark" /> PILOTAGE EN LIGNE</p>
             <h2 id="remote-title">Gardez un œil sur votre restaurant, où que vous soyez.</h2>
             <p>Où que vous soyez dans le monde, consultez votre chiffre d’affaires, vos commandes et vos opérations de caisse depuis le tableau de bord BlitzPOS, sur téléphone ou ordinateur.</p>
             <ul className="operations-points">
@@ -84,7 +82,6 @@ export function OperationsSections() {
       <section className="container network-section" id="multi-etablissements" aria-labelledby="network-title" tabIndex={-1}>
         <div className="network-panel" data-scroll-reveal>
           <div className="operations-copy">
-            <p className="eyebrow"><span className="eyebrow-mark" /> CHAÎNES DE RESTAURANTS</p>
             <h2 id="network-title">Toute votre chaîne, dans une seule vue.</h2>
             <p>Comparez le chiffre d’affaires de chaque adresse et retrouvez le total de la chaîne. Suivez aussi les quantités utilisées pour chaque produit, par restaurant et pour l’ensemble de vos établissements.</p>
           </div>

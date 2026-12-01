@@ -238,7 +238,6 @@ export function TestimonialsSection({ onFeature }: { onFeature: (id: FeatureId) 
     <section className="container testimonials-section" id="temoignages" aria-labelledby="testimonials-title" tabIndex={-1}>
       <div className="testimonials-panel" data-scroll-reveal>
         <div>
-          <p className="eyebrow"><span className="eyebrow-mark" /> TÉMOIGNAGES</p>
           <h2 id="testimonials-title">La parole aux restaurateurs.</h2>
           <p>Témoignages à venir.</p>
         </div>

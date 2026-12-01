@@ -336,7 +336,6 @@ function Products({ selected, onFeature }: { selected: FeatureId; onFeature: (id
   return (
     <section className="container products-section" id="produits" aria-labelledby="products-title" tabIndex={-1}>
       <div className="section-heading">
-        <p className="eyebrow"><span className="eyebrow-mark" /> LES PRODUITS BLITZPOS</p>
         <h2 id="products-title">Le service, de bout en bout.</h2>
         <p>Retrouvez les commandes, le suivi du service et vos chiffres au même endroit.</p>
       </div>
@@ -403,10 +402,7 @@ function DemoDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLDialogElemen
     >
       <div className="demo-shell">
         <div className="demo-heading">
-          <div>
-            <p className="eyebrow"><span className="eyebrow-mark" /> DÉMO INTERACTIVE</p>
-            <h2 id="demo-title">Une commande, de la caisse à la cuisine.</h2>
-          </div>
+          <h2 id="demo-title">Une commande, de la caisse à la cuisine.</h2>
           <button className="icon-button demo-close" aria-label="Fermer la démo" onClick={() => dialogRef.current?.close()}><X size={23} /></button>
         </div>
         <div className="category-select demo-tabs" role="group" aria-label="Vues de démonstration">
@@ -508,7 +504,6 @@ export function LandingPage() {
           <section className="container pricing-section" id="tarifs" aria-labelledby="pricing-title" tabIndex={-1}>
             <div className="pricing-panel">
               <div>
-                <p className="eyebrow"><span className="eyebrow-mark" /> TARIFS</p>
                 <h2 id="pricing-title">Votre établissement,<br /> vos besoins.</h2>
                 <p>Explorez les modules qui vous intéressent, de la caisse du comptoir au suivi de plusieurs restaurants.</p>
                 <DemoButton onClick={openDemo} />

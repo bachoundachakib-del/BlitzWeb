@@ -16,7 +16,6 @@ export function SupportSection({ demoButton }: { demoButton: ReactNode }) {
     <section className="container support-section" id="assistance" aria-labelledby="support-title" tabIndex={-1}>
       <div className="operations-row support-panel" data-scroll-reveal>
         <div className="operations-copy">
-          <p className="eyebrow"><BlitzMark /> ASSISTANCE 24/7</p>
           <h2 id="support-title">Un problème en plein service ? On intervient à distance.</h2>
           <p>Si une opération vous bloque, l’équipe BlitzPOS est joignable 24 heures sur 24, 7 jours sur 7. Depuis notre plateforme en ligne, nous pouvons diagnostiquer le problème technique et intervenir à distance avec vous pour vous aider à reprendre le service.</p>
           <ul className="operations-points support-points">

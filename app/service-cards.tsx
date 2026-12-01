@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { BlitzMark } from "./brand";
 import type { FeatureId } from "./offerings";
 
 type ServiceCard = {
@@ -70,7 +69,6 @@ export function ServiceCards({ onFeature }: { onFeature: (id: FeatureId) => void
   return (
     <section className="container service-catalog" id="offres" aria-labelledby="catalog-title" tabIndex={-1}>
       <div className="catalog-heading" data-scroll-reveal>
-        <p className="eyebrow"><BlitzMark /> PRODUITS BLITZPOS</p>
         <h2 id="catalog-title">Tout ce qui fait tourner votre restaurant.</h2>
       </div>
       <ul className="service-card-list">

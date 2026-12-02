@@ -9,7 +9,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { BlitzMark, BlitzOutline, Brand } from "./brand";
 import { ConceptsSection } from "./concepts-section";
 import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingMotion } from "./motion";
@@ -34,8 +34,36 @@ import {
 } from "./offerings";
 
 type Feature = (typeof features)[number];
-type NavMenu = "restaurants" | "produits";
+type CatalogMenu = "produits" | "services";
+type NavMenu = "restaurants" | CatalogMenu;
 type DemoView = (typeof demoViews)[number]["id"];
+
+const catalogMenus = [
+  {
+    id: "produits",
+    label: "Produits",
+    title: "Les produits BlitzPOS",
+    description: "Suivez le parcours d’une commande, de la caisse à la cuisine.",
+    link: "Parcourir les services",
+  },
+  {
+    id: "services",
+    label: "Services",
+    title: "Les services BlitzPOS",
+    description: "Retrouvez les services pour prendre les commandes, piloter votre restaurant et développer vos ventes.",
+    link: "Voir les services en action",
+  },
+] as const;
+
+const serviceDestinations: Partial<Record<FeatureId, string>> = {
+  kds: "service",
+  stocks: "inventaire",
+  optimisation: "module-ventes",
+};
+
+const extraServiceLinks = productSectionLinks.filter(({ id }) => (
+  id === "pilotage" || id === "multi-etablissements" || id === "assistance"
+));
 
 const loginUrl = process.env.NEXT_PUBLIC_BLITZPOS_LOGIN_URL;
 
@@ -94,16 +122,27 @@ function SiteHeader({
   const navRef = useRef<HTMLElement>(null);
   const restaurantsMenuRef = useRef<HTMLDivElement>(null);
   const productsMenuRef = useRef<HTMLDivElement>(null);
+  const servicesMenuRef = useRef<HTMLDivElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const menuTriggers = useRef<Partial<Record<NavMenu, HTMLButtonElement | null>>>({});
 
   useDropdownMotion(restaurantsMenuRef, menu === "restaurants");
   useDropdownMotion(productsMenuRef, menu === "produits");
+  useDropdownMotion(servicesMenuRef, menu === "services");
   useContentMotion(navRef, mobileOpen, ".nav-link, .mobile-demo");
 
   function closeNavigation() {
     setMenu(null);
     setMobileOpen(false);
+  }
+
+  function openMenuFeature(id: FeatureId, event: MouseEvent<HTMLAnchorElement>, currentMenu: CatalogMenu) {
+    onFeature(id, event);
+    if (event.defaultPrevented) {
+      const trigger = mobileOpen ? mobileTrigger.current : menuTriggers.current[currentMenu];
+      trigger?.focus({ preventScroll: true });
+      closeNavigation();
+    }
   }
 
   useEffect(() => {
@@ -202,53 +241,61 @@ function SiteHeader({
               </div>
             </div>
           </div>
-          <div className="nav-group">
-            <button
-              className="nav-link"
-              ref={(node) => { menuTriggers.current.produits = node; }}
-              aria-expanded={menu === "produits"}
-              aria-controls="produits-menu"
-              onClick={() => setMenu(menu === "produits" ? null : "produits")}
-            >
-              Produits <ChevronDown size={14} aria-hidden="true" />
-            </button>
-            <div
-              className="mega-menu mega-products"
-              id="produits-menu"
-              ref={productsMenuRef}
-              data-open={menu === "produits"}
-              inert={menu !== "produits"}
-            >
-              <div className="container mega-content mega-products-content">
-                <div className="mega-intro">
-                  <BlitzMark className="mega-mark" />
-                  <strong>Les produits BlitzPOS</strong>
-                  <p>Suivez le parcours d’une commande, de la caisse à la cuisine.</p>
-                  <a href={homeHref(page, "services")} onClick={closeNavigation}>Parcourir les services</a>
-                </div>
-                {categories.map(({ id, name }) => (
-                  <div className="mega-column" key={id}>
-                    <strong>{name}</strong>
-                    {features.filter((feature) => feature.category === id).map((feature) => (
-                      <a key={feature.id} href={homeHref(page, "produits")} aria-haspopup="dialog" onClick={(event) => {
-                        onFeature(feature.id, event);
-                        if (event.defaultPrevented) {
-                          const trigger = mobileOpen ? mobileTrigger.current : menuTriggers.current.produits;
-                          trigger?.focus({ preventScroll: true });
-                          closeNavigation();
-                        }
-                      }}>
-                        {feature.name}
-                      </a>
-                    ))}
-                    {productSectionLinks.filter((link) => link.category === id).map((link) => (
-                      <a key={link.id} href={homeHref(page, link.id)} onClick={closeNavigation}>{link.label}</a>
+          {catalogMenus.map(({ id: menuId, label, title, description, link }) => {
+            const isServices = menuId === "services";
+            const sectionLinks = isServices ? extraServiceLinks : productSectionLinks;
+
+            return (
+              <div className="nav-group" key={menuId}>
+                <button
+                  className="nav-link"
+                  ref={(node) => { menuTriggers.current[menuId] = node; }}
+                  aria-expanded={menu === menuId}
+                  aria-controls={`${menuId}-menu`}
+                  onClick={() => setMenu(menu === menuId ? null : menuId)}
+                >
+                  {label} <ChevronDown size={14} aria-hidden="true" />
+                </button>
+                <div
+                  className="mega-menu"
+                  id={`${menuId}-menu`}
+                  ref={isServices ? servicesMenuRef : productsMenuRef}
+                  data-open={menu === menuId}
+                  inert={menu !== menuId}
+                >
+                  <div className="container mega-content mega-products-content">
+                    <div className="mega-intro">
+                      <BlitzMark className="mega-mark" />
+                      <strong>{title}</strong>
+                      <p>{description}</p>
+                      <a href={homeHref(page, "services")} onClick={closeNavigation}>{link}</a>
+                    </div>
+                    {categories.map(({ id, name }) => (
+                      <div className="mega-column" key={id}>
+                        <strong>{name}</strong>
+                        {features.filter((feature) => feature.category === id).map((feature) => {
+                          const section = isServices ? serviceDestinations[feature.id] : undefined;
+                          return (
+                            <a
+                              key={feature.id}
+                              href={homeHref(page, section ?? "produits")}
+                              aria-haspopup={section ? undefined : "dialog"}
+                              onClick={section ? closeNavigation : (event) => openMenuFeature(feature.id, event, menuId)}
+                            >
+                              {isServices && feature.id === "caisse" ? "Caisse restaurant hors ligne" : feature.name}
+                            </a>
+                          );
+                        })}
+                        {sectionLinks.filter((entry) => entry.category === id).map((entry) => (
+                          <a key={entry.id} href={homeHref(page, entry.id)} onClick={closeNavigation}>{entry.label}</a>
+                        ))}
+                      </div>
                     ))}
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })}
           <a className="nav-link" href="/tarifs/" aria-current={page === "tarifs" ? "page" : undefined}>Tarifs</a>
           <a className="nav-link" href="/materiel/" aria-current={page === "materiel" ? "page" : undefined}>Matériel</a>
           <div className="mobile-demo">

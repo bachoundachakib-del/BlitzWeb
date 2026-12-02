@@ -71,6 +71,33 @@ const hardware = [
     alt: "Écran mural qui affiche les tickets de préparation en cuisine.",
     description: "Affichez les tickets du service et organisez la préparation par catégorie.",
   },
+  {
+    id: "imprimante",
+    name: "Imprimante de caisse",
+    unitPrice: null,
+    image: "/images/blitz-imprimante.webp",
+    position: "50% 53%",
+    alt: "Imprimante thermique de caisse avec un ticket blanc sur un comptoir.",
+    description: "Imprimez les tickets de caisse à remettre aux clients au comptoir.",
+  },
+  {
+    id: "borne",
+    name: "Borne de commande",
+    unitPrice: null,
+    image: "/images/blitz-borne.webp",
+    position: "50% 10%",
+    alt: "Borne tactile en libre-service affichant le menu d’un restaurant.",
+    description: "Laissez vos clients consulter le menu et composer leur commande en libre-service.",
+  },
+  {
+    id: "pointeuse",
+    name: "Pointeuse du personnel",
+    unitPrice: null,
+    image: "/images/blitz-pointeuse.webp",
+    position: "50% center",
+    alt: "Pointeuse fixée au mur près de la porte de service.",
+    description: "Enregistrez les arrivées et les départs pour suivre les heures de votre équipe.",
+  },
 ] as const;
 
 type PlanId = (typeof plans)[number]["id"];

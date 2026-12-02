@@ -873,7 +873,7 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .footer-brand p { max-width: none; }
 }
 
-@media (851px <= width <= 900px) {
+@media (941px <= width <= 1000px) {
   .header-inner { gap: 15px; }
   .main-navigation { gap: 5px; }
   .nav-link { padding-inline: 5px; }
@@ -892,7 +892,7 @@ body:has(.demo-dialog[open]) { overflow: hidden; }
   .story-visual { min-height: clamp(245px, 64vw, 440px); border-radius: 18px 28px 24px 24px; }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 940px) {
   :root { --header-height: 64px; }
   .header-inner { grid-template-columns: 1fr auto auto; gap: 9px; }
   .header-actions { grid-area: 1 / 2; }

@@ -39,7 +39,7 @@ export const productSectionLinks = [
   { category: "croissance", id: "module-ventes", label: "Module ventes et publicité" },
   { category: "croissance", id: "saas", label: "Technologie BlitzPOS" },
   { category: "croissance", id: "pilotage", label: "Pilotage à distance" },
-  { category: "croissance", id: "multi-etablissements", label: "Suivi multi-établissements" },
+  { category: "croissance", id: "multi-etablissements", label: "Chaînes de restauration" },
   { category: "croissance", id: "assistance", label: "Assistance 24/7" },
 ] as const;
 
@@ -275,7 +275,9 @@ export const demoViews = [
 export type FeatureId = (typeof features)[number]["id"];
 export type ConceptId = (typeof concepts)[number]["id"];
 export type OpenFeature = (id: FeatureId, event: MouseEvent<HTMLAnchorElement>) => void;
-export type SitePage = "home" | "tarifs" | "materiel";
+export type SitePage = "home" | "tarifs" | "materiel" | "chaines";
+
+export const chainsHref = "/chaines/";
 
 export function homeHref(page: SitePage, section: string) {
   return page === "home" ? `#${section}` : `/#${section}`;

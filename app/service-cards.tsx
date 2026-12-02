@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import type { FeatureId, OpenFeature } from "./offerings";
+import { chainsHref, type FeatureId, type OpenFeature } from "./offerings";
 
 type ServiceCard = {
   image: string;
@@ -62,7 +62,7 @@ const cards: readonly ServiceCard[] = [
     image: "/images/cartes/chaines.webp",
     title: "Chaînes de restaurants",
     description: "Comparez les ventes et la consommation de chaque adresse.",
-    href: "#multi-etablissements",
+    href: chainsHref,
   },
 ];
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CircleCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { BlitzMark, BlitzOutline, Brand } from "./brand";
-import { conceptHref, concepts, homeHref, type ConceptId, type OpenFeature, type SitePage } from "./offerings";
+import { chainsHref, conceptHref, concepts, homeHref, type ConceptId, type OpenFeature, type SitePage } from "./offerings";
 
 const footerConcepts: ConceptId[] = ["restaurant", "pizzeria", "fast-food", "sushi", "grillades", "gastronomie"];
 const footerBenefits = [
@@ -72,7 +72,7 @@ export function SiteFooter({
               <h2>Pilotage</h2>
               <ul>
                 <li><a href={homeHref(page, "pilotage")}>Tableau de bord</a></li>
-                <li><a href={homeHref(page, "multi-etablissements")}>Chaînes de restaurants</a></li>
+                <li><a href={chainsHref} aria-current={page === "chaines" ? "page" : undefined}>Chaînes de restauration</a></li>
                 <li><a href={homeHref(page, "module-ventes")}>Optimisation des ventes</a></li>
                 <li><a href={homeHref(page, "saas")}>Technologie BlitzPOS</a></li>
               </ul>

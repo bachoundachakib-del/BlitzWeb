@@ -635,6 +635,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
   border-left: 1px solid var(--line);
 }
 .operations-tab-panel .button { margin-top: 21px; }
+.operations-tab-panel .operations-copy > .text-link { display: inline-block; margin-top: 18px; }
 .operations-copy h2 {
   max-width: 15ch;
   margin-bottom: 15px;

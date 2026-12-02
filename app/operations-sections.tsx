@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Building2, Check, ClipboardList, Headphones, Package, Scale, Smartphone, Users, Wallet, Wrench } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useContentMotion } from "./motion";
-import { formatDA } from "./offerings";
+import { chainsHref, formatDA } from "./offerings";
 
 const tabs = [
   { id: "inventaire", label: "Inventaire", icon: Package },
@@ -166,6 +166,7 @@ export function OperationsTabs({ demoButton }: { demoButton: ReactNode }) {
           <div className="operations-copy">
             <h2 id="network-title">Toute votre chaîne, dans une seule vue.</h2>
             <p>Comparez le chiffre d’affaires de chaque adresse et retrouvez le total de la chaîne. Suivez aussi les quantités utilisées pour chaque produit, par restaurant et pour l’ensemble de vos établissements.</p>
+            <a className="text-link" href={chainsHref}>Découvrir le module Chaînes de restauration</a>
           </div>
           <div className="operations-visual">
             <div className="product-preview network-preview">

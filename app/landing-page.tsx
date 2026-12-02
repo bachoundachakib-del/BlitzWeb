@@ -21,6 +21,7 @@ import { ServiceIntro, ServiceStory } from "./service-story";
 import { SiteFooter } from "./site-footer";
 import {
   categories,
+  chainsHref,
   conceptHref,
   concepts,
   demoViews,
@@ -237,7 +238,7 @@ function SiteHeader({
                   <strong>Pendant le service</strong>
                   <a href={homeHref(page, "services")} onClick={closeNavigation}>Caisse et commandes</a>
                   <a href={homeHref(page, "service")} onClick={closeNavigation}>Écran cuisine et gestion des tables</a>
-                  <a href={homeHref(page, "multi-etablissements")} onClick={closeNavigation}>Pilotage des chaînes</a>
+                  <a href={chainsHref} aria-current={page === "chaines" ? "page" : undefined} onClick={closeNavigation}>Pilotage des chaînes</a>
                 </div>
               </div>
             </div>
@@ -288,7 +289,7 @@ function SiteHeader({
                           );
                         })}
                         {sectionLinks.filter((entry) => entry.category === id).map((entry) => (
-                          <a key={entry.id} href={homeHref(page, entry.id)} onClick={closeNavigation}>{entry.label}</a>
+                          <a key={entry.id} href={entry.id === "multi-etablissements" ? chainsHref : homeHref(page, entry.id)} aria-current={entry.id === "multi-etablissements" && page === "chaines" ? "page" : undefined} onClick={closeNavigation}>{entry.label}</a>
                         ))}
                       </div>
                     ))}

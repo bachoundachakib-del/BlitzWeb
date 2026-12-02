@@ -1,0 +1,97 @@
+.chains-page { background: var(--white); }
+.chain-hero {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 72px);
+  padding-block: clamp(42px, 6vw, 90px);
+}
+.chain-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(2.85rem, 5.8vw, 5.05rem);
+  line-height: 1.01;
+  letter-spacing: -.065em;
+}
+.chain-hero h1 span { display: block; color: var(--brand-dark); }
+.chain-hero-copy > p { max-width: 45ch; margin-top: 22px; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.165rem); }
+.chain-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 23px; margin-top: 28px; }
+.chain-hero-visual {
+  position: relative;
+  min-height: clamp(345px, 34vw, 505px);
+  overflow: hidden;
+  border-radius: 26px 85px 24px 24px;
+  background: var(--sand);
+  box-shadow: var(--panel-shadow);
+}
+.chain-hero-visual img { object-fit: cover; object-position: 61% center; }
+.chain-hero-mark {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  width: clamp(45px, 6vw, 80px);
+  height: auto;
+  padding: 10px;
+  border-radius: 32%;
+  color: var(--white);
+  background: var(--brand-action);
+  transform: rotate(-10deg);
+}
+
+.chain-dashboard { padding-block: clamp(39px, 6vw, 84px); background: var(--paper); }
+.chain-dashboard-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 11px 30px; margin-bottom: 26px; }
+.chains-page h2 { font-size: clamp(2rem, 4.05vw, 3.5rem); line-height: 1.08; }
+.chain-dashboard-intro p { max-width: 46ch; color: var(--muted); }
+.chain-dashboard-panel { overflow: hidden; padding: clamp(14px, 2.4vw, 31px); border-radius: 23px; background: var(--white); box-shadow: var(--panel-shadow); }
+.chain-dashboard-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 18px; margin-bottom: 18px; }
+.chain-dashboard-toolbar > span { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
+.chain-dashboard-toolbar svg, .chain-metrics svg, .chain-restaurant-list svg { flex: none; color: var(--brand-dark); }
+.chain-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.chain-filters button { min-height: 42px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); font-weight: 650; }
+.chain-filters button:hover { border-color: var(--brand-dark); }
+.chain-filters button[aria-pressed="true"] { border-color: var(--brand-action); color: var(--white); background: var(--brand-action); }
+.chain-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chain-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 14px); margin: 0; }
+.chain-metrics > div { display: grid; align-content: space-between; gap: 7px; padding: clamp(8px, 1.65vw, 20px); border-radius: 13px; background: var(--paper); }
+.chain-metrics dt { display: flex; align-items: flex-start; gap: 6px; color: var(--muted); font-size: .875rem; font-weight: 650; line-height: 1.35; }
+.chain-metrics dd { margin: 0; font-size: clamp(1.1rem, 2.8vw, 2.1rem); font-weight: 750; line-height: 1.12; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.chain-restaurant-list { margin: 14px 0 0; padding: 0; list-style: none; }
+.chain-restaurant-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 3.1fr);
+  align-items: center;
+  gap: 10px 18px;
+  padding: 13px 5px;
+  border-bottom: 1px solid var(--line);
+}
+.chain-restaurant-list > li:last-child { padding-bottom: 0; border-bottom: 0; }
+.chain-restaurant-list h3 { display: flex; align-items: center; gap: 7px; font-size: 1rem; }
+.chain-restaurant-list dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px 14px; margin: 0; }
+.chain-restaurant-list dt { color: var(--muted); font-size: .875rem; line-height: 1.35; }
+.chain-restaurant-list dd { margin: 0; font-weight: 720; font-variant-numeric: tabular-nums; }
+
+.chain-details { padding-block: clamp(38px, 7vw, 94px) clamp(26px, 5vw, 62px); }
+.chain-details > h2 { margin-bottom: clamp(21px, 3vw, 37px); }
+.chain-detail-layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: stretch; gap: clamp(21px, 4.4vw, 61px); }
+.chain-detail-photo { position: relative; min-height: 312px; overflow: hidden; border-radius: 24px; background: var(--sand); }
+.chain-detail-photo img { object-fit: cover; object-position: center 44%; }
+.chain-detail-items { display: grid; align-content: center; }
+.chain-detail-items article { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; padding: 16px 0; }
+.chain-detail-items article + article { border-top: 1px solid var(--line); }
+.chain-detail-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; color: var(--brand-dark); background: #fff0e7; }
+.chain-detail-items h3 { margin-bottom: 3px; font-size: clamp(1.12rem, 2.1vw, 1.46rem); }
+.chain-detail-items p, .chain-close p { color: var(--muted); }
+.chain-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: clamp(42px, 6vw, 80px); padding: clamp(20px, 3.2vw, 42px); border-radius: 23px; background: var(--sand); }
+.chain-close h2 { margin-bottom: 6px; font-size: clamp(1.85rem, 3.35vw, 2.8rem); }
+
+@media (max-width: 820px) {
+  .chain-hero, .chain-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  .chain-hero h1 { max-width: 17ch; }
+  .chain-hero-visual { min-height: auto; aspect-ratio: 3 / 2; border-radius: 20px 52px 20px 20px; }
+  .chain-detail-photo { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 620px) {
+  .chain-metrics, .chain-restaurant-list dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain-restaurant-list > li { grid-template-columns: minmax(0, 1fr); }
+  .chain-hero-mark { bottom: 10px; left: 10px; padding: 7px; }
+}

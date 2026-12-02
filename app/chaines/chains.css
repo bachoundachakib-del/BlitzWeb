@@ -70,6 +70,20 @@
 .chain-restaurant-list dt { color: var(--muted); font-size: .875rem; line-height: 1.35; }
 .chain-restaurant-list dd { margin: 0; font-weight: 720; font-variant-numeric: tabular-nums; }
 
+.chain-location { margin-top: 23px; }
+.chain-location h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; font-size: 1.25rem; }
+.chain-location h3 svg { flex: none; color: var(--brand-dark); }
+.chain-location-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 11px; }
+.chain-location-card { padding: 12px; border: 1px solid var(--line); border-radius: 13px; }
+.chain-location-card h4 { font-size: 1rem; }
+.chain-location-card dl { margin: 7px 0 0; }
+.chain-location-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px; padding-block: 8px; font-size: .875rem; line-height: 1.35; }
+.chain-location-row + .chain-location-row { border-top: 1px solid var(--line); }
+.chain-location-row:last-child { padding-bottom: 0; }
+.chain-location-row dt span { display: block; margin-top: 2px; color: var(--muted); }
+.chain-location-row dd { margin: 0; text-align: right; font-weight: 720; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chain-location-row [data-attention="true"] { color: var(--brand-dark); }
+
 .chain-details { padding-block: clamp(38px, 7vw, 94px) clamp(26px, 5vw, 62px); }
 .chain-details > h2 { margin-bottom: clamp(21px, 3vw, 37px); }
 .chain-detail-layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: stretch; gap: clamp(21px, 4.4vw, 61px); }
@@ -84,6 +98,13 @@
 .chain-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: clamp(42px, 6vw, 80px); padding: clamp(20px, 3.2vw, 42px); border-radius: 23px; background: var(--sand); }
 .chain-close h2 { margin-bottom: 6px; font-size: clamp(1.85rem, 3.35vw, 2.8rem); }
 
+@media (min-width: 1071px) {
+  .chain-location-card:nth-child(3) { grid-column: span 2; }
+  .chain-location-card:last-child { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (max-width: 1070px) {
+  .chain-location-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 820px) {
   .chain-hero, .chain-detail-layout { grid-template-columns: minmax(0, 1fr); }
   .chain-hero h1 { max-width: 17ch; }
@@ -94,4 +115,7 @@
   .chain-metrics, .chain-restaurant-list dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chain-restaurant-list > li { grid-template-columns: minmax(0, 1fr); }
   .chain-hero-mark { bottom: 10px; left: 10px; padding: 7px; }
+}
+@media (max-width: 530px) {
+  .chain-location-grid { grid-template-columns: minmax(0, 1fr); }
 }

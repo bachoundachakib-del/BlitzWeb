@@ -4,29 +4,81 @@ import Image from "next/image";
 import { Banknote, Clock3, MapPin, Package, Scale, Users } from "lucide-react";
 import { useRef, useState } from "react";
 import { BlitzMark } from "./brand";
+import { restaurants, type Restaurant } from "./chains-data";
 import { SiteFrame } from "./landing-page";
 import { useContentMotion } from "./motion";
 import { formatDA } from "./offerings";
 
-const restaurants = [
-  { name: "Alger Centre", sales: 86400, stockAlerts: 2, wasteGrams: 2400, present: 6, scheduled: 7 },
-  { name: "Oran", sales: 72600, stockAlerts: 1, wasteGrams: 1300, present: 5, scheduled: 5 },
-  { name: "Constantine", sales: 63000, stockAlerts: 3, wasteGrams: 1800, present: 4, scheduled: 5 },
-] as const;
-
-type Restaurant = (typeof restaurants)[number];
 type RestaurantName = Restaurant["name"];
 const allRestaurants = "Tout le réseau";
 const filters = [allRestaurants, ...restaurants.map(({ name }) => name)] as const;
 const emptyTotals = { sales: 0, stockAlerts: 0, wasteGrams: 0, present: 0, scheduled: 0 };
 const kilograms = new Intl.NumberFormat("fr-DZ", { style: "unit", unit: "kilogram" });
-const formatWaste = (grams: number) => kilograms.format(grams / 1000);
+const formatWeight = (grams: number) => kilograms.format(grams / 1000);
 const formatPresence = (present: number, scheduled: number) => `${present} sur ${scheduled}`;
+
+type LocationRow = { label: string; value: string; note?: string; attention?: boolean };
+
+function LocationDetails({ restaurant }: { restaurant: Restaurant }) {
+  const sections: { title: string; rows: LocationRow[] }[] = [
+    {
+      title: "Recettes par canal",
+      rows: [
+        { label: "En caisse", value: formatDA(restaurant.counterSales) },
+        { label: "En ligne", value: formatDA(restaurant.onlineSales) },
+      ],
+    },
+    {
+      title: "Inventaire par produit",
+      rows: restaurant.inventory.map(({ product, grams, minimum }) => ({
+        label: product,
+        value: formatWeight(grams),
+        note: grams < minimum ? "À réapprovisionner" : "Stock suffisant",
+        attention: grams < minimum,
+      })),
+    },
+    {
+      title: "Gaspillage par produit",
+      rows: restaurant.waste.map(({ product, grams, reason }) => ({ label: product, value: formatWeight(grams), note: reason })),
+    },
+    {
+      title: "Pointages du service",
+      rows: restaurant.shifts.map(({ role, arrived, scheduled }) => ({
+        label: role,
+        value: arrived ?? "Non pointé",
+        note: `Prévu à ${scheduled}`,
+        attention: arrived === null,
+      })),
+    },
+  ];
+
+  return (
+    <section className="chain-location" aria-labelledby="chain-location-title">
+      <h3 id="chain-location-title"><MapPin size={19} aria-hidden="true" />{restaurant.name}</h3>
+      <div className="chain-location-grid">
+        {sections.map(({ title, rows }) => (
+          <div className="chain-location-card" key={title}>
+            <h4>{title}</h4>
+            <dl>
+              {rows.map(({ label, value, note, attention }) => (
+                <div className="chain-location-row" key={label}>
+                  <dt>{label}{note ? <span data-attention={attention || undefined}>{note}</span> : null}</dt>
+                  <dd data-attention={attention || undefined}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function NetworkDashboard() {
   const [selected, setSelected] = useState<RestaurantName | typeof allRestaurants>(allRestaurants);
   const summaryRef = useRef<HTMLDivElement>(null);
-  const visibleRestaurants: readonly Restaurant[] = selected === allRestaurants ? restaurants : restaurants.filter(({ name }) => name === selected);
+  const selectedRestaurant = restaurants.find(({ name }) => name === selected);
+  const visibleRestaurants = selectedRestaurant ? [selectedRestaurant] : restaurants;
   const totals = visibleRestaurants.reduce<typeof emptyTotals>((sum, current) => ({
     sales: sum.sales + current.sales,
     stockAlerts: sum.stockAlerts + current.stockAlerts,
@@ -37,18 +89,18 @@ function NetworkDashboard() {
   const metrics = [
     { label: "Recettes du jour", value: formatDA(totals.sales), icon: Banknote },
     { label: "Articles à réapprovisionner", value: totals.stockAlerts, icon: Package },
-    { label: "Gaspillage enregistré", value: formatWaste(totals.wasteGrams), icon: Scale },
+    { label: "Gaspillage enregistré", value: formatWeight(totals.wasteGrams), icon: Scale },
     { label: "Équipe présente", value: formatPresence(totals.present, totals.scheduled), icon: Users },
   ];
 
-  useContentMotion(summaryRef, selected, ".chain-metrics > div, .chain-restaurant-list > li");
+  useContentMotion(summaryRef, selected, ".chain-metrics > div, .chain-restaurant-list > li, .chain-location-card");
 
   return (
     <section className="chain-dashboard" id="tableau-reseau" aria-labelledby="chain-dashboard-title">
       <div className="container">
         <div className="chain-dashboard-intro">
           <h2 id="chain-dashboard-title">Du réseau à chaque adresse.</h2>
-          <p>Comparez la journée de vos restaurants, puis sélectionnez une adresse pour consulter ses chiffres. Le tableau ci-dessous utilise des données d’exemple.</p>
+          <p>Comparez vos restaurants, puis sélectionnez une adresse pour voir les recettes par canal, l’inventaire, les pertes et le détail des pointages. Le tableau utilise des données d’exemple.</p>
         </div>
         <div className="chain-dashboard-panel">
           <div className="chain-dashboard-toolbar">
@@ -69,19 +121,21 @@ function NetworkDashboard() {
                 </div>
               ))}
             </dl>
-            <ul className="chain-restaurant-list" aria-label="Détail par restaurant">
-              {visibleRestaurants.map(({ name, sales, stockAlerts, wasteGrams, present, scheduled }) => (
-                <li key={name}>
-                  <h3><MapPin size={18} aria-hidden="true" />{name}</h3>
-                  <dl>
-                    <div><dt>Recettes du jour</dt><dd>{formatDA(sales)}</dd></div>
-                    <div><dt>Articles à réapprovisionner</dt><dd>{stockAlerts}</dd></div>
-                    <div><dt>Gaspillage</dt><dd>{formatWaste(wasteGrams)}</dd></div>
-                    <div><dt>Équipe présente</dt><dd>{formatPresence(present, scheduled)}</dd></div>
-                  </dl>
-                </li>
-              ))}
-            </ul>
+            {selectedRestaurant ? <LocationDetails restaurant={selectedRestaurant} /> : (
+              <ul className="chain-restaurant-list" aria-label="Comparaison des restaurants">
+                {restaurants.map(({ name, sales, stockAlerts, wasteGrams, present, scheduled }) => (
+                  <li key={name}>
+                    <h3><MapPin size={18} aria-hidden="true" />{name}</h3>
+                    <dl>
+                      <div><dt>Recettes du jour</dt><dd>{formatDA(sales)}</dd></div>
+                      <div><dt>Articles à réapprovisionner</dt><dd>{stockAlerts}</dd></div>
+                      <div><dt>Gaspillage</dt><dd>{formatWeight(wasteGrams)}</dd></div>
+                      <div><dt>Équipe présente</dt><dd>{formatPresence(present, scheduled)}</dd></div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>

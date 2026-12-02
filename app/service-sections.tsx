@@ -104,11 +104,59 @@ export function ServiceSection({ onFeature }: { onFeature: OpenFeature }) {
   );
 }
 
+const orderJourneys = [
+  {
+    title: "Par messages et appels",
+    steps: [
+      "Le client découvre votre restaurant sur Instagram ou Facebook.",
+      "Il cherche le menu dans vos stories, puis vous écrit pour savoir si vous servez des pizzas et à quel prix.",
+      "En plein service, le message peut passer inaperçu. Le client finit par appeler pour commander.",
+      "Votre équipe ressaisit la commande. Une option mal comprise peut créer une erreur à la remise du repas.",
+    ],
+  },
+  {
+    title: "Avec votre page BlitzPOS",
+    steps: [
+      "Le client clique sur le lien de commande dans votre publicité ou sur votre profil.",
+      "Il voit le menu, les prix et les options, puis passe sa commande.",
+      "La commande arrive directement sur votre caisse, dans le restaurant.",
+      "Votre caissier ou votre serveur appelle le client pour confirmer, puis valide la commande en caisse.",
+    ],
+  },
+] as const;
+
+export function OnlineOrderingSection() {
+  return (
+    <section className="operations-band" id="commande-en-ligne" aria-labelledby="online-ordering-title">
+      <div className="container service-content" data-scroll-reveal>
+        <div className="operations-copy ordering-copy">
+          <h2 id="online-ordering-title">Du clic à la commande.</h2>
+          <p>Dirigez vos publicités vers la page de commande que BlitzPOS vous fournit. Vos clients retrouvent votre menu et passent commande au même endroit. Vous gardez votre propre canal de vente, sans commission de plateforme sur les commandes directes, et pouvez réinvestir cette économie dans vos campagnes.</p>
+        </div>
+        <div className="ordering-journeys">
+          {orderJourneys.map(({ title, steps }) => (
+            <article className="product-preview ordering-journey" key={title}>
+              <h3>{title}</h3>
+              <ol>
+                {steps.map((step) => <li key={step}>{step}</li>)}
+              </ol>
+            </article>
+          ))}
+        </div>
+        <div className="ordering-notes">
+          <p>En plein rush, un message oublié, un appel manqué et une commande mal comprise peuvent vous coûter trois ventes.</p>
+          <p><strong>Le client sait quand sa commande est prête.</strong> Avec l’<a className="text-link" href="#service">écran cuisine (KDS)</a>, il suit son statut en temps réel sur sa page, à mesure que votre équipe la fait passer d’« En préparation » à « Prête ».</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const salesSteps = [
-  { icon: ShoppingBag, label: "Commande en ligne", description: "BlitzPOS suit la commande depuis votre site jusqu’à la caisse." },
-  { icon: Check, label: "Achat confirmé en caisse", description: "Votre équipe valide la commande et BlitzPOS enregistre l’achat." },
-  { icon: Target, label: "Signal envoyé à Meta Ads", description: "Le module transmet la confirmation de l’achat à Meta." },
-  { icon: TrendingUp, label: "Diffusion optimisée pour les ventes", description: "Facebook et Instagram s’appuient sur ces signaux pour ajuster la diffusion de vos annonces." },
+  { icon: ShoppingBag, label: "La publicité mène à votre menu", description: "Le client commande sur la page fournie par BlitzPOS. La commande arrive dans votre caisse." },
+  { icon: Check, label: "Votre équipe confirme la commande", description: "Le caissier ou le serveur vérifie la commande avec le client, puis la valide en caisse." },
+  { icon: Target, label: "BlitzPOS signale l’achat à Meta Ads", description: "Une fois Meta Ads connecté, BlitzPOS transmet l’achat confirmé et les données client autorisées qui aident Meta à le rapprocher d’une publicité." },
+  { icon: TrendingUp, label: "Meta optimise la diffusion pour les achats", description: "Avec l’objectif Ventes, Meta utilise les achats confirmés pour diffuser vos annonces Facebook et Instagram auprès de personnes plus susceptibles de commander." },
 ];
 
 export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
@@ -118,13 +166,13 @@ export function SalesSection({ demoButton }: { demoButton: ReactNode }) {
         <span className="sales-instagram" aria-hidden="true" />
         <div className="operations-copy sales-copy">
           <h2 id="sales-title">Ne sponsorisez plus au hasard</h2>
-          <p>BlitzPOS suit vos commandes en ligne, de votre site jusqu’à leur validation en caisse. Lorsqu’une commande est confirmée, le module transmet un signal d’achat à Meta Ads.</p>
-          <p>Les algorithmes publicitaires de Facebook et Instagram utilisent ces achats réels pour diffuser vos annonces auprès de personnes plus susceptibles de commander. L’objectif est de générer plus de ventes avec votre budget publicitaire.</p>
+          <p>La zone géographique et les centres d’intérêt définissent votre audience. Si votre campagne vise l’engagement, Meta cherche des personnes susceptibles d’aimer votre page ou d’interagir avec elle. Pour générer des commandes, donnez à Meta un signal d’achat réel.</p>
+          <p>Sponsorisez la page de commande fournie par BlitzPOS. Quand votre équipe valide une commande en caisse, le module transmet un événement d’achat à Meta Ads. Vous donnez ainsi à Facebook et Instagram un signal concret pour orienter chaque dinar investi vers l’acquisition de clients.</p>
           {demoButton}
         </div>
         <div className="product-preview sales-preview">
           <div className="preview-content operations-preview">
-            <h3>Le parcours d’une commande web</h3>
+            <h3>De la publicité à l’achat confirmé</h3>
             <ol className="sales-steps">
               {salesSteps.map(({ icon: Icon, label, description }) => (
                 <li key={label}>

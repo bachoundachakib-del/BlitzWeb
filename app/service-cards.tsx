@@ -36,9 +36,8 @@ const cards: readonly ServiceCard[] = [
   {
     image: "/images/cartes/enligne.webp",
     title: "Commande en ligne",
-    description: "Les commandes de votre site arrivent directement en caisse.",
-    href: "#produits",
-    feature: "commande-en-ligne",
+    description: "Votre page de commande directe, reliée à votre caisse.",
+    href: "#commande-en-ligne",
   },
   {
     image: "/images/cartes/inventaire.webp",

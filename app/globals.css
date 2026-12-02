@@ -690,6 +690,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-dark); ou
 .service-section { background: var(--sand); }
 .service-content { padding-block: clamp(45px, 6.5vw, 92px); }
 .service-row { padding-block: 0; }
+.ordering-copy h2, .ordering-copy > p { max-width: 68ch; }
+.ordering-journeys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: clamp(14px, 2.4vw, 28px);
+  margin-top: clamp(24px, 3vw, 38px);
+}
+.ordering-journey { padding: clamp(17px, 2.5vw, 30px); }
+.ordering-journey:last-child { border-top: 3px solid var(--brand); }
+.ordering-journey h3 { margin-bottom: 14px; font-size: clamp(1.24rem, 2.2vw, 1.6rem); }
+.ordering-journey ol { display: grid; gap: 11px; margin: 0; padding-inline-start: 1.45em; }
+.ordering-journey li { padding-inline-start: 5px; }
+.ordering-journey li::marker { color: var(--brand-dark); font-weight: 750; }
+.ordering-notes { display: grid; max-width: 74ch; gap: 9px; margin-top: 24px; color: var(--muted); }
+.ordering-notes strong { color: var(--ink); }
 .kitchen-tabs { margin-block: 15px 12px; gap: 5px; }
 .kitchen-tabs button { min-height: 39px; padding-inline: 9px; }
 .kitchen-board { display: grid; align-content: start; gap: 7px; }

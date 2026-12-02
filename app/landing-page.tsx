@@ -16,7 +16,7 @@ import { animateDialogEntrance, useContentMotion, useDropdownMotion, useLandingM
 import { OperationsTabs } from "./operations-sections";
 import { SaasShowcase, TestimonialsSection } from "./saas-showcase";
 import { ServiceCards } from "./service-cards";
-import { SalesSection, ServiceSection } from "./service-sections";
+import { OnlineOrderingSection, SalesSection, ServiceSection } from "./service-sections";
 import { ServiceIntro, ServiceStory } from "./service-story";
 import { SiteFooter } from "./site-footer";
 import {
@@ -56,6 +56,7 @@ const catalogMenus = [
 ] as const;
 
 const serviceDestinations: Partial<Record<FeatureId, string>> = {
+  "commande-en-ligne": "commande-en-ligne",
   kds: "service",
   stocks: "inventaire",
   optimisation: "module-ventes",
@@ -274,7 +275,7 @@ function SiteHeader({
                       <div className="mega-column" key={id}>
                         <strong>{name}</strong>
                         {features.filter((feature) => feature.category === id).map((feature) => {
-                          const section = isServices ? serviceDestinations[feature.id] : undefined;
+                          const section = isServices || feature.id === "commande-en-ligne" ? serviceDestinations[feature.id] : undefined;
                           return (
                             <a
                               key={feature.id}
@@ -543,6 +544,7 @@ export function LandingPage() {
           <Hero onDemo={openDemo} />
           <div className="product-suite" id="produits">
             <ServiceCards onFeature={openFeature} />
+            <OnlineOrderingSection />
             <ServiceSection onFeature={openFeature} />
             <ServiceIntro demoButton={<DemoButton onClick={openDemo} />} />
           </div>

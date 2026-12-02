@@ -46,11 +46,10 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-commande-en-ligne",
     title: "Commande en ligne",
-    caption: "Recevez vos commandes en ligne directement en caisse.",
+    caption: "Votre page de commande directe envoie chaque commande en caisse.",
     image: "/images/cartes/enligne.webp",
     alt: "Une commande en ligne affichée sur un téléphone près d’un sac à emporter.",
-    href: "#produits",
-    feature: "commande-en-ligne",
+    href: "#commande-en-ligne",
   },
   {
     id: "apercu-commande-qr",
@@ -75,7 +74,7 @@ const slides: ReadonlyArray<{
   {
     id: "apercu-pilotage",
     title: "Gestion à distance",
-    caption: "Consultez vos ventes, clôtures et stocks où que vous soyez.",
+    caption: "Suivez les ventes, les pertes, les pointages et les écarts de caisse depuis votre téléphone.",
     image: "/images/blitz-pilotage.webp",
     alt: "Un restaurateur consulte un tableau de bord sur son ordinateur.",
     href: "#pilotage",

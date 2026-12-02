@@ -11,6 +11,8 @@ import {
   ReceiptText,
   Store,
   Target,
+  Users,
+  Wallet,
 } from "lucide-react";
 import { useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { BlitzMark } from "./brand";
@@ -23,7 +25,7 @@ const steps = [
     tab: "Ventes",
     icon: Target,
     title: "Optimisez vos campagnes",
-    description: "Une commande en ligne validée en caisse envoie un signal d’achat à Meta Ads pour orienter vos campagnes Facebook et Instagram.",
+    description: "Sponsorisez votre page de commande BlitzPOS. Les achats validés en caisse guident vos campagnes Facebook et Instagram vers les personnes les plus susceptibles de commander.",
     href: "#module-ventes",
   },
   {
@@ -40,7 +42,7 @@ const steps = [
     tab: "Pilotage",
     icon: Store,
     title: "Gérez votre restaurant à distance",
-    description: "Consultez le chiffre d’affaires, la clôture de journée et les stocks sur téléphone ou ordinateur, où que vous soyez.",
+    description: "Suivez le chiffre d’affaires, le gaspillage, les pointages et les écarts de caisse depuis votre téléphone, où que vous soyez.",
     href: "#pilotage",
   },
   {
@@ -114,8 +116,10 @@ function SaasPreview({ step }: { step: StepId }) {
             <div><dt>Commandes du jour</dt><dd>124</dd></div>
           </dl>
           <ul className="saas-status">
+            <li><Package size={19} aria-hidden="true" /> Gaspillage enregistré <strong>2,4 kg</strong></li>
+            <li><Users size={19} aria-hidden="true" /> Employés présents <strong>6 sur 7</strong></li>
+            <li><Wallet size={19} aria-hidden="true" /> Écart de caisse <strong>{formatDA(-850)}</strong></li>
             <li><ClipboardList size={19} aria-hidden="true" /> Rapport de fin de journée <strong>Disponible</strong></li>
-            <li><Package size={19} aria-hidden="true" /> Articles à réapprovisionner <strong>2</strong></li>
           </ul>
           <p className="preview-note">Exemple de tableau de bord.</p>
         </div>

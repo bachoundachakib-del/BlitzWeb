@@ -165,8 +165,8 @@ export const features = [
     name: "Commande en ligne",
     category: "commandes",
     icon: Globe2,
-    description: "Proposez votre menu sur le web. Chaque commande passée en ligne arrive directement dans la caisse.",
-    example: { label: "Commandes du site", rows: [["#086 · Formule déjeuner", "À valider"], ["#082 · Burger végétarien", "Validée"], ["#079 · Menu du jour", "Terminée"]] },
+    description: "BlitzPOS vous fournit votre propre page de commande directe, sans commission de plateforme. Vos clients commandent depuis votre menu. Votre équipe reçoit la commande en caisse, la confirme par téléphone et la valide. Avec le KDS, le client suit l’avancement en temps réel.",
+    example: { label: "Commandes du site", rows: [["#086 · Formule déjeuner", "À confirmer"], ["#082 · Burger végétarien", "En préparation"], ["#079 · Menu du jour", "Prête"]] },
   },
   {
     id: "click-collect",
@@ -245,8 +245,8 @@ export const features = [
     name: "Optimisation des campagnes",
     category: "croissance",
     icon: Target,
-    description: "BlitzPOS suit vos commandes en ligne jusqu’à leur validation en caisse. Chaque achat confirmé peut servir de signal de conversion pour optimiser vos campagnes Facebook Ads et Instagram Ads.",
-    example: { label: "Signaux de conversion Meta Ads", rows: [["Commande reçue via votre site", "Reçue"], ["Commande confirmée en caisse", "Validée"], ["Achat transmis à Facebook et Instagram", "Conversion"]] },
+    description: "Sponsorisez la page de commande fournie par BlitzPOS. Quand votre équipe confirme une commande en caisse, le module transmet un événement d’achat à Meta Ads si le compte est connecté. Vos campagnes Facebook et Instagram peuvent alors viser les achats confirmés.",
+    example: { label: "Signaux de conversion Meta Ads", rows: [["Commande reçue via votre page BlitzPOS", "Reçue"], ["Commande confirmée en caisse", "Validée"], ["Événement d’achat transmis à Meta Ads", "Conversion"]] },
   },
   {
     id: "fidelite",

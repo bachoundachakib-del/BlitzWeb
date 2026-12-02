@@ -62,7 +62,7 @@ export function SiteFooter({
                 <li><a href={homeHref(page, "offres")}>Galerie des services</a></li>
                 <li><a href={homeHref(page, "produits")} aria-haspopup="dialog" onClick={(event) => onFeature("caisse", event)}>Caisse hors ligne</a></li>
                 <li><a href={homeHref(page, "service")}>Écran cuisine (KDS)</a></li>
-                <li><a href={homeHref(page, "produits")} aria-haspopup="dialog" onClick={(event) => onFeature("commande-en-ligne", event)}>Commandes en ligne</a></li>
+                <li><a href={homeHref(page, "commande-en-ligne")}>Commandes en ligne</a></li>
                 <li><a href={homeHref(page, "inventaire")}>Gestion de l’inventaire</a></li>
                 <li><a href="/tarifs/" aria-current={page === "tarifs" ? "page" : undefined}>Tarifs</a></li>
                 <li><a href="/materiel/" aria-current={page === "materiel" ? "page" : undefined}>Matériel</a></li>

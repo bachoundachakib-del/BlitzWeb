@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Building2, ChefHat, Check, ClipboardList, Headphones, Package, Scale, Smartphone, Wrench } from "lucide-react";
+import { Building2, Check, ClipboardList, Headphones, Package, Scale, Smartphone, Users, Wallet, Wrench } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useContentMotion } from "./motion";
 import { formatDA } from "./offerings";
@@ -131,10 +131,12 @@ export function OperationsTabs({ demoButton }: { demoButton: ReactNode }) {
         <div {...panelProps("pilotage")}>
           <div className="operations-copy">
             <h2 id="remote-title">Gardez un œil sur votre restaurant, où que vous soyez.</h2>
-            <p>Où que vous soyez dans le monde, consultez votre chiffre d’affaires, vos commandes et vos opérations de caisse depuis le tableau de bord BlitzPOS, sur téléphone ou ordinateur.</p>
+            <p>Depuis votre téléphone, suivez votre restaurant où que vous soyez. La caisse continue d’enregistrer les ventes en cas de coupure Internet. Le tableau de bord affiche les dernières données synchronisées et se met à jour au retour de la connexion.</p>
             <ul className="operations-points">
-              <li><Check size={18} aria-hidden="true" /> Retrouvez le rapport de fin de journée après la clôture.</li>
-              <li><Check size={18} aria-hidden="true" /> Consultez votre inventaire et les produits à réapprovisionner.</li>
+              <li><Check size={18} aria-hidden="true" /> Consultez les recettes, le chiffre d’affaires et le rapport de fin de journée.</li>
+              <li><Check size={18} aria-hidden="true" /> Suivez les stocks, les pertes et le gaspillage enregistré.</li>
+              <li><Check size={18} aria-hidden="true" /> Vérifiez les arrivées et les départs de l’équipe grâce aux pointages.</li>
+              <li><Check size={18} aria-hidden="true" /> Comparez les espèces comptées au solde attendu et repérez les écarts de caisse.</li>
             </ul>
           </div>
           <div className="operations-visual">
@@ -149,7 +151,9 @@ export function OperationsTabs({ demoButton }: { demoButton: ReactNode }) {
                   <div><dt>Commandes du jour</dt><dd>124</dd></div>
                 </dl>
                 <ul className="remote-states">
-                  <li><ChefHat size={17} aria-hidden="true" /> En cuisine <strong>8</strong></li>
+                  <li><Package size={17} aria-hidden="true" /> Gaspillage enregistré <strong>2,4 kg</strong></li>
+                  <li><Users size={17} aria-hidden="true" /> Employés présents <strong>6 sur 7</strong></li>
+                  <li><Wallet size={17} aria-hidden="true" /> Écart de caisse <strong>{formatDA(-850)}</strong></li>
                   <li><ClipboardList size={17} aria-hidden="true" /> Rapport de fin de journée <strong>Veille</strong></li>
                   <li><Package size={17} aria-hidden="true" /> Articles à réapprovisionner <strong>2</strong></li>
                 </ul>
